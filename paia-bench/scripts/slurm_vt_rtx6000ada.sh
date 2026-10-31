@@ -46,23 +46,31 @@ fi
 run() { echo; echo "##### $(date -Is) $*"; "$@"; local rc=$?; echo "##### rc=$rc $(date -Is)"; return $rc; }
 sess() { run $R python -m bench.run --phase "$1" --session "$2" --platform-tag $TAG --contact "$CONTACT" --no-tmux-check "${@:3}"; }
 
-pick_python() {   # first python >= 3.10, else the cluster module
-  local c p f
-  for c in python3.12 python3.11 python3.10; do
-    p=$(command -v $c 2>/dev/null) && "$p" -c 'import sys;sys.exit(sys.version_info<(3,10))' && { echo "$p"; return 0; }
+init_modules() {   # make the `module` command available in a batch shell
+  type module >/dev/null 2>&1 && return 0
+  local f
+  for f in /etc/profile.d/modules.sh /etc/profile.d/lmod.sh /usr/share/Modules/init/bash /usr/share/lmod/lmod/init/bash; do
+    [[ -f $f ]] && { source "$f" >/dev/null 2>&1; break; }
   done
-  if ! type module >/dev/null 2>&1; then
-    for f in /etc/profile.d/modules.sh /etc/profile.d/lmod.sh /usr/share/Modules/init/bash /usr/share/lmod/lmod/init/bash; do
-      [[ -f $f ]] && { source "$f" >/dev/null 2>&1; break; }
-    done
-  fi
-  if type module >/dev/null 2>&1; then
+  type module >/dev/null 2>&1
+}
+
+PY=""; PYMOD=""
+pick_python() {   # sets PY (python >= 3.10) and PYMOD (module to load, or empty): cluster module first, then system pythons
+  local c p
+  if init_modules; then
     module load u22/python/3.12.4 >/dev/null 2>&1
-    p=$(command -v python3.12 || command -v python3) || return 1
-    "$p" -c 'import sys;sys.exit(sys.version_info<(3,10))' 2>/dev/null && { echo "$p"; return 0; }
+    p=$(command -v python3.12) && "$p" -c 'import sys;sys.exit(sys.version_info<(3,10))' && { PY=$p; PYMOD=u22/python/3.12.4; return 0; }
+    module unload u22/python/3.12.4 >/dev/null 2>&1
   fi
+  for c in python3.12 python3.11 python3.10; do
+    p=$(command -v $c 2>/dev/null) && "$p" -c 'import sys;sys.exit(sys.version_info<(3,10))' && { PY=$p; PYMOD=""; return 0; }
+  done
   return 1
 }
+
+# a venv built on a module python needs that module's environment in every later job too
+if [[ -f ${PAIA_VENV}.module ]] && init_modules; then module load "$(cat ${PAIA_VENV}.module)" >/dev/null 2>&1; fi
 
 rm_own_stale_lock() {   # the dev sweep refuses on any lock; remove only our own lock whose process is gone
   local L=/tmp/paia_bench.lock pid
@@ -84,11 +92,17 @@ do_pass() {   # one full set of gated sessions; n = 1 or 2
 for step in $STEPS; do
   case $step in
     venv)
-      if [[ ! -x $PAIA_VENV/bin/python ]]; then
-        PY=$(pick_python) || { echo "ABORT: no Python >= 3.10 on $(hostname)"; exit 4; }
-        echo "using python $PY ($($PY --version))"
-        mkdir -p "$(dirname "$PAIA_VENV")"; export PIP_CACHE_DIR=/scratch/$USER/paia/pipcache
-        run "$PY" -m venv "$PAIA_VENV" || exit 4
+      if [[ ! -x $PAIA_VENV/bin/pip ]]; then   # a half-built venv (no pip) is rebuilt
+        pick_python || { echo "ABORT: no Python >= 3.10 on $(hostname)"; exit 4; }
+        echo "using python $PY ($($PY --version)) module='${PYMOD}'"
+        rm -rf "$PAIA_VENV"; mkdir -p "$(dirname "$PAIA_VENV")"; export PIP_CACHE_DIR=/scratch/$USER/paia/pipcache
+        if ! run "$PY" -m venv "$PAIA_VENV"; then   # e.g. no ensurepip: make the venv without pip and bootstrap pip
+          rm -rf "$PAIA_VENV"
+          run "$PY" -m venv --without-pip "$PAIA_VENV" || exit 4
+          curl -sS -m 60 https://bootstrap.pypa.io/get-pip.py -o /scratch/$USER/paia/get-pip.py || exit 4
+          run "$PAIA_VENV/bin/python" /scratch/$USER/paia/get-pip.py || exit 4
+        fi
+        [[ -n "$PYMOD" ]] && echo "$PYMOD" > "${PAIA_VENV}.module"
         run "$PAIA_VENV/bin/python" -m pip install --upgrade pip || exit 4
         run "$PAIA_VENV/bin/pip" install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128 || exit 4
         run "$PAIA_VENV/bin/pip" install numpy==2.2.6 pandas==2.3.3 matplotlib==3.10.9 psutil==7.2.2 PyYAML==6.0.3 scipy nvidia-ml-py || exit 4

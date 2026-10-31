@@ -113,7 +113,8 @@ import torch
 assert torch.cuda.is_available(), "torch sees no GPU"
 arch = torch.cuda.get_arch_list()
 print("torch", torch.__version__, "cuda", torch.version.cuda, torch.cuda.get_device_name(0), "arch", arch)
-assert "sm_89" in arch, "no sm_89 code in this torch build"
+cc = torch.cuda.get_device_capability()
+assert any(a.startswith("sm_") and a[3:].isdigit() and divmod(int(a[3:]), 10)[0] == cc[0] and divmod(int(a[3:]), 10)[1] <= cc[1] for a in arch), f"no compatible SASS for sm_{cc[0]}{cc[1]} in {arch}"
 x = torch.randn(1024, 1024, device="cuda"); print("matmul ok", bool(torch.isfinite(x @ x).all()))
 PY
       ;;

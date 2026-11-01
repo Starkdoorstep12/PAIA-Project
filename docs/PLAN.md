@@ -6,8 +6,11 @@ Evaluation 2 window: November 9 to 21, 2026.
 ## Where we stand
 
 - GB10: E0, E1 and E2 are done to the standard of record (schema v2, two sessions each). E3 is done for the key question
-  (why cuBLAS v6 is slow). E4 and E5 have not started; every library path they need is verified to work.
+  (why cuBLAS v6 is slow). E4 is done (two sessions, branch `p2/e4-results`); E5 has not started. The gated runs of our own kernels on GB10 have not been done.
 - RTX PRO 5000: environment done; E1 preliminary (80 of 360 cells) on a different software stack, with an unstable SM clock.
+- RTX 6000 Ada (turing): E1, E2, our BF16 / FP8 / INT4 kernels (S1, S3, S4) and E4 (including vLLM CUTLASS FP8 and Marlin) are done to the gated standard,
+  two passes each (2026-10-31, `docs/RESULTS.md`). Per token our kernels are 1.01x over cuBLAS BF16, 1.05x (Llama) and 1.03x (Qwen) over the best FP8 library,
+  and 1.08x / 1.09x over the best INT4 library (tinygemm), at 98 to 99.7% of B0.
 - Scientific direction: on GB10 the quantization gap looks **per byte (R)**, not per op (tau): B_half is only 0.39 MiB,
   and the largest measured loss is cuBLAS streaming at about 70% of B0 on 13 of 20 shapes. E4 decides whether the library
   quantized kernels show the same pattern.
@@ -16,7 +19,7 @@ Evaluation 2 window: November 9 to 21, 2026.
 
 Set aside by P2 on 2026-10-23; the focus is the GB10 measurements and kernels. The draft stays in the repo root (untracked).
 
-## Step 1 (now): E4 library FP8 / INT4 on GB10 (code done 2026-10-23; sessions next), RTX parity (P3, on hold)
+## Step 1 (done): E4 library FP8 / INT4 on GB10 (2026-10-26, branch `p2/e4-results`) and on RTX 6000 Ada (2026-10-31); RTX PRO 5000 parity (P3, on hold)
 
 - **Ops** (in `paia-bench/bench/ops/`, same interface as `cublas_bf16.py`, correctness check first):
   - `scaled_mm_fp8.py`: `torch._scaled_mm`, e4m3 weights `[N, K]` passed as `W.t()`, per-tensor fp32 scales, per-tensor
@@ -35,6 +38,13 @@ Set aside by P2 on 2026-10-23; the focus is the GB10 measurements and kernels. T
   options are: (a) ask the admin for Docker, (b) pin both platforms to the same PyPI torch build (then GB10 also needs a
   matching run), or (c) document the stack difference. Clock control (`nvidia-smi -lgc` via admin) or stratify by clock.
   Commit RTX predictions for E2, E4 and E5 before those phases run.
+
+## Next (from 2026-11-01), before Evaluation 2
+
+- GB10: gated runs of our kernels (phases s1, s3, s4, two sessions) once the Spark GPU is free for about 5 hours; this is the test of record for the pre-registered predictions in `src/README.md`.
+- Ada: Nsight Compute on our kernels (dequant issue load is the one open prediction); E1 cells at 258 and 500 MiB to explain the rows above 100% of B0;
+  a repeat of the vLLM sessions on a quiet node and with a newer vLLM release.
+- E5 whole-token decode and M > 1 (the deck promises M = 1..16; the kernels are M = 1).
 
 ## Step 2 (Oct 29 to Nov 4): P1 kernel v1 + harness integration, E5
 

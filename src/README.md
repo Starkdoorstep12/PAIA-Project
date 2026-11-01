@@ -57,7 +57,7 @@ reduction; one bf16 store per row; no split-K, no shared memory, no atomics. Kno
    it allocate what the batch needs (123 registers). H is therefore a sweep dimension. A few INT4 variants with H=0 and R>=4 spill 4 to 24 bytes
    (R=8,U=2,W=4; R=4,U=2,W=4 and 8; R=4,U=4,W=4); the H=1 variants do not spill. The `need*` column of `nvrtc_check.py` is the BF16 formula and is only a
    rough guide for FP8 and INT4.
-2. **Dev benchmark on an RTX 6000 Ada [dev, BF16 only so far].** Dev read probe B0 = 891 GB/s (93% of 960 spec). S1 reaches 96 to 99% of B0 on shapes of
+2. **Dev benchmark on an RTX 6000 Ada [dev; the gated run in the last section of this file supersedes it].** Dev read probe B0 = 891 GB/s (93% of 960 spec). S1 reaches 96 to 99% of B0 on shapes of
    24 MiB or more and is 1.00 to 1.13x over `cublasGemmEx` (n=1); the fixed cost per op (time minus bytes/B0) is about 0.8 to 1.3 us for S1 against 1.8 to
    3.6 us for cuBLAS. On Ada cuBLAS's loss is per op; on GB10 P2 measured it per byte (gemvx v6). `cublasGemmEx` is not the `F.linear` path.
 
@@ -70,10 +70,10 @@ reduction; one bf16 store per row; no split-K, no shared memory, no atomics. Kno
 | e4m3 decode exact for all finite codes; nibble decode exact; kernel dataflow equals the dequantized reference | verified (bit-exact numpy port of the device code) |
 | Host quantizers: round trips, nearest code, ties to even, fp16 conversion over all 65536 patterns | verified (CPU self-test) |
 | BF16: all 96 variants correct on RTX 6000 Ada, worst relative error 3.1e-3 | verified (GPU) |
-| FP8 and INT4: correctness on a GPU (`gemv_check --quant`) | **not verified** |
-| Any performance of FP8 and INT4 | **not verified** |
+| FP8 and INT4: correctness on a GPU (`gemv_check --quant`) | verified on RTX 6000 Ada (dev job 47537: FP8 worst 3.2e-3; INT4 fused and naive pass); in the gated Ada sessions every cell of ours is below 3.7e-3 relative error |
+| Any performance of FP8 and INT4 | verified on RTX 6000 Ada (gated, 2026-10-31, `docs/RESULTS.md`); **not verified on GB10** |
 | sm_121 build and any run on the Spark | **not verified** |
-| Harness phases s1, s3, s4 under P2's gate | **not verified** |
+| Harness phases s1, s3, s4 under the gate | verified on RTX 6000 Ada (two gated passes, 2026-10-31); **not run on GB10** |
 | That ptxas issues the loads back to back (SASS not inspected) | **not verified** |
 
 ## Build, test
@@ -138,3 +138,27 @@ Correctness: BF16 (96 variants) passes, worst relative error 3.1e-3. FP8 (36 var
 | Dequant issue load at most about 15% (ncu) | | not measured | open |
 
 Read-outs (dev, Ada only): INT4 fused reaches 98 to 100% of the bytes-ratio speedup on shapes of 112 MiB or more, so no per-byte loss remains there at batch 1. GEMV-only per layer: INT4 3.79x (Llama) and 3.77x (Qwen) over our best BF16, 3.84x and 3.83x over cuBLAS; FP8 1.96x. What remains is per-op: the effective fixed cost (time minus bytes over the dev read probe) is 1.0 to 1.7 us, and Qwen k/v with INT4 reaches 1.94x of an ideal 3.85x, but k/v are only 3.9 to 5.6% of an INT4 layer. The dev B0 probe is slightly low (INT4 reached 100.2% of it). Whether any of this holds on GB10, where P2 measured cuBLAS's loss per byte, is what the gated runs decide.
+
+## Result vs prediction: Ada gated run (turing, 2026-10-31 to 2026-11-01)
+
+Scope: the predictions above were registered for GB10, so this is still an out-of-platform comparison; the gated GB10 runs of these kernels have not been done and remain the test of record.
+The Ada run itself is a test of record for Ada: gated harness, two passes, B0 = 891.7 GB/s, cuBLAS BF16 as baseline (sessions `s1_vt*`, `s3_vt*`, `s4_vt*`; numbers and caveats in `docs/RESULTS.md`).
+Speedups below are over our BF16 kernel on the same shape, from the per-shape cells (ideal bytes ratio 1.99x for FP8 and 3.88x for INT4).
+
+| Item | Predicted | Observed (Ada, gated) | Verdict |
+|---|---|---|---|
+| FP8 vs our BF16, shapes of 24 MiB or more | 1.85 to 1.97x | Llama 1.94 to 2.01x, Qwen 1.91 to 2.01x (gate, gate_up and lm_head 1.98 to 2.01x) | lower part inside; top end up to 0.04x above the band, at or past the bytes ratio |
+| FP8 Llama k/v, Qwen k/v | 1.6 to 1.85x, 1.4 to 1.7x | 1.75x, 1.55x | inside |
+| INT4 fused vs our BF16, shapes of 24 MiB or more | 3.2 to 3.8x | Llama 3.60 to 4.01x (gate, down, gate_up, lm_head above 3.8x), Qwen 3.4 to 3.8x on the shapes checked (q, qkv, gate) | above the upper end on the large shapes |
+| INT4 fused Llama k/v, Qwen k/v | 2.4 to 3.1x, 1.8 to 2.4x | 2.81x, 1.92x | inside |
+| INT4 naive K1, per token vs our BF16 | 0.8 to 1.6x (large shapes) | 2.9x Llama, 3.0x Qwen (74 to 77% of ideal) | **wrong by about 2x**, as in the dev run |
+| INT4 unfused, per token vs our BF16 | 0.35 to 0.5x | 0.52x Llama, 0.49x Qwen | Qwen inside; Llama just above the band (per-token includes shapes whose scratch fits L2) |
+| Best INT4 variant uses R >= 2 | yes | R >= 2 on 13 of 14 shapes (R = 4 on 9, R = 8 on 3, R = 2 on 1, R = 1 on 1) | held; the dev run had R = 1 best on 7 of 10 shapes. Top variants of large shapes are near-ties |
+| Dequant issue load at most about 15% (ncu) | | not measured | open |
+
+Per token (graph, M = 1; Llama / Qwen): ours BF16 17.01 / 16.00 ms (cuBLAS 17.15 / 16.18), ours FP8 8.58 / 8.06 ms (best library 9.03 / 8.32), ours INT4 4.36 / 4.11 ms (best library 4.72 / 4.47).
+There was no registered Ada prediction for BF16 or for per-token totals. The BF16 gain over cuBLAS on Ada is small (1.01x per token, 1.12x on Llama k_proj), unlike the 1.30 to 1.45x
+predicted for GB10's gemvx v6 shapes, because Ada's cuBLAS already runs at 98% of B0.
+
+Read-outs: ours reaches 98 to 99.7% of B0 per token. INT4 on gate_up and lm_head reaches 102.8% and 102.9% of the E1 plateau, so the plateau is a bound only for sizes at or above 960 MiB (open test:
+E1 cells at 258 and 500 MiB). The remaining loss is per op on small shapes: Llama INT4 k_proj reaches 65.5% of B0, Qwen k_proj 38.9%, while those ops are a small share of a token.

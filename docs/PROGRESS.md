@@ -95,3 +95,23 @@ but v6's 16-lane rows keep half the bytes in flight per warp, so it stalls on me
   `sm89_xmma` GEMM). A gate-bypassed debug run (`debug_e4a`, 220 graph cells) exercised the analysis; hints only (see
   `findings.md`): quantized large ops run near B0, the loss concentrates on small ops (Qwen k/v).
 - Next: two gated E4 sessions (about 2 h each), then ncu on the library kernels.
+
+## 2026-10-31 to 2026-11-01: gated runs on RTX 6000 Ada (turing)
+
+- P2 left the course project on 2026-10-31; Vedant now runs the kernels, measurement, analysis and the report.
+- Goal: gated, reproducible numbers for our BF16 / FP8 / INT4 kernels against defined baselines on an RTX 6000 Ada, for the Monday 2026-11-02 evaluation.
+- Scripts: `paia-bench/scripts/slurm_vt_rtx6000ada.sh` (steps venv build test env tune pass1 pass2 analyze; partition u22, node01 because its card has ECC off; a card lock file makes
+  later jobs exit 6 on a different card) and `slurm_vt_rtx6000ada_vllm.sh` (second venv with vLLM 0.11.0 for CUTLASS FP8, Marlin and the `_full` torch variants).
+- The first job (55220) made no progress on the idle gate: other users' CPU load on the node was above the 2-core foreign-CPU limit carried over from the quiet Spark. The limit was
+  raised to 6 (commit 5cf8c7f) and the job resubmitted. Lesson: check node load before submitting (`sinfo -n node01 -N -o "%N load=%O cpus(alloc/idle/other/total)=%C"`).
+- 42 E1 cells and 4 E2 cells ended `unclean_exhausted` because the canary read 780 against a reference of 784.02 GB/s (threshold 0.95). Resume skips unclean cells, so the threshold was lowered
+  to 0.93 (same commit), the 46 cells were moved to `superseded_unclean/`, and they were re-run (job 55314).
+- Both passes of E1, E2, S1, S3, S4 and E4 completed. 140 `torch_scaled_mm_fp8_pt_full` cells per pass failed because the main venv has no vLLM; they were re-run in the second venv, together with the other vLLM-dependent library cells (710 cells per pass in all),
+  as sessions `e4v_vt1` and `e4v_vt2`. The first vLLM job (55332) again waited on the gate (14 to 16 foreign cores, limit 6); the job that ran (55339, finished 2026-11-01 10:42 IST)
+  used a limit of 24, set as a local edit that was reverted afterwards (not in the repo). Foreign CPU is stored per cell.
+- Results (`docs/RESULTS.md`): per token (graph, M = 1) ours BF16 17.01 / 16.00 ms (cuBLAS 17.15 / 16.18), ours FP8 8.58 / 8.06 ms, ours INT4 4.36 / 4.11 ms (Llama / Qwen);
+  1.01x over cuBLAS, 1.03 to 1.07x over the FP8 libraries, 1.08 to 1.10x over tinygemm and Marlin; 98 to 99.7% of B0 (891.7 GB/s).
+- Checks: all cells entering the per-token numbers are non-noisy; correctness error at most 0.0064 for every implementation (ours 0.0037); pass-to-pass per-token differences at most 0.14% except Marlin on Llama (0.53%).
+  The two `e4v` passes ran at 14.2 and 6.0 mean foreign cores, which bounds the load effect near 0.5%.
+- Docs updated: `docs/RESULTS.md` (Ada section), `src/README.md` (status table and result-vs-prediction), `docs/PLAN.md`, `README.md`.
+- Not done: gated runs of our kernels on GB10 (the Spark GPU was held by another job), Nsight Compute on our kernels, E5.

@@ -1,0 +1,821 @@
+2026-10-31 22:10:25,706 INFO session e1_vt1_20261031 phase e1: 360 cells, 360 to run (resume skips clean cells)
+2026-10-31 22:10:30,238 INFO canary reference 825.45 GB/s (cv 0.0021)
+2026-10-31 22:10:32,432 INFO waiting 30s: foreign_cpu 2.31 cores >= 2 top=[('radhakrishna.de', 1.839), ('prometheus', 0.401)]
+2026-10-31 22:11:05,758 INFO triton read probe config: BLOCK=4096 warps=8 waves=8
+2026-10-31 22:11:12,208 INFO [1/360] 035ebcfe206064fe write torch_fill_ isolated N=2147483648 cold -> contaminated median 2412.96 us 890.0 GB/s reasons=["foreign_cpu 4.59 cores > 2 top=[('radhakrishna.de', 4.352), ('root', 0.226)]", 'canary_after 779.56 < 784.17 GB/s']
+2026-10-31 22:11:17,462 INFO [1/360] 035ebcfe206064fe write torch_fill_ isolated N=2147483648 cold -> clean median 2412.86 us 890.0 GB/s
+2026-10-31 22:11:22,782 INFO [2/360] ec827ae679059252 write torch_fill_ eager N=2147483648 hot -> clean median 2408.01 us 891.8 GB/s
+2026-10-31 22:11:27,385 INFO [3/360] fa2e139171942d64 read triton_read isolated N=67108864 cold -> clean median 87.30 us 768.8 GB/s
+2026-10-31 22:11:32,809 INFO [4/360] 199652a5df74ce1e copy torch_copy_ graph N=2147483648 hot -> contaminated median 5306.66 us 809.4 GB/s reasons=["foreign_cpu 2.15 cores > 2 top=[('prometheus', 1.067), ('radhakrishna.de', 1.0170000000000001)]"]
+2026-10-31 22:11:38,835 INFO [4/360] 199652a5df74ce1e copy torch_copy_ graph N=2147483648 hot -> contaminated median 5315.52 us 808.0 GB/s reasons=["foreign_cpu 2.41 cores > 2 top=[('radhakrishna.de', 2.362)]", "foreign_cpu 3.86 cores > 2 top=[('radhakrishna.de', 3.808)]", 'canary_after 780.44 < 784.17 GB/s']
+2026-10-31 22:11:44,858 INFO [4/360] 199652a5df74ce1e copy torch_copy_ graph N=2147483648 hot -> contaminated median 5316.42 us 807.9 GB/s reasons=["foreign_cpu 2.80 cores > 2 top=[('radhakrishna.de', 1.8860000000000001), ('root', 0.8490000000000001)]", "foreign_cpu 4.06 cores > 2 top=[('radhakrishna.de', 4.006)]", 'canary_after 780.32 < 784.17 GB/s']
+2026-10-31 22:11:50,878 INFO [4/360] 199652a5df74ce1e copy torch_copy_ graph N=2147483648 hot -> contaminated median 5311.63 us 808.6 GB/s reasons=['canary_after 780.19 < 784.17 GB/s']
+2026-10-31 22:11:56,905 INFO [4/360] 199652a5df74ce1e copy torch_copy_ graph N=2147483648 hot -> contaminated median 5308.30 us 809.1 GB/s reasons=['canary_after 780.12 < 784.17 GB/s']
+2026-10-31 22:12:02,926 INFO [4/360] 199652a5df74ce1e copy torch_copy_ graph N=2147483648 hot -> unclean_exhausted median 5314.14 us 808.2 GB/s reasons=["foreign_cpu 3.80 cores > 2 top=[('radhakrishna.de', 2.3659999999999997), ('prometheus', 1.217), ('root', 0.083)]", "foreign_cpu 2.86 cores > 2 top=[('radhakrishna.de', 2.669), ('root', 0.114)]", 'canary_after 780.64 < 784.17 GB/s']
+2026-10-31 22:12:09,561 INFO [5/360] 3225b07a8a9c4c47 write torch_fill_ eager N=4294967296 cold -> contaminated median 4816.20 us 891.8 GB/s reasons=["foreign_cpu 2.92 cores > 2 top=[('radhakrishna.de', 2.904)]", 'canary_after 780.05 < 784.17 GB/s']
+2026-10-31 22:12:16,397 INFO [5/360] 3225b07a8a9c4c47 write torch_fill_ eager N=4294967296 cold -> contaminated median 4816.09 us 891.8 GB/s reasons=['canary_after 780.50 < 784.17 GB/s']
+2026-10-31 22:12:22,360 INFO [5/360] 3225b07a8a9c4c47 write torch_fill_ eager N=4294967296 cold -> contaminated median 4816.09 us 891.8 GB/s reasons=['canary_after 780.15 < 784.17 GB/s']
+2026-10-31 22:12:28,358 INFO [5/360] 3225b07a8a9c4c47 write torch_fill_ eager N=4294967296 cold -> contaminated median 4816.13 us 891.8 GB/s reasons=["foreign_cpu 3.84 cores > 2 top=[('radhakrishna.de', 3.808)]", 'canary_after 780.23 < 784.17 GB/s']
+2026-10-31 22:12:34,552 INFO [5/360] 3225b07a8a9c4c47 write torch_fill_ eager N=4294967296 cold -> contaminated median 4816.13 us 891.8 GB/s reasons=["foreign_cpu 2.47 cores > 2 top=[('radhakrishna.de', 2.437)]", "foreign_cpu 2.10 cores > 2 top=[('radhakrishna.de', 2.0210000000000004)]", 'canary_after 780.10 < 784.17 GB/s']
+2026-10-31 22:12:41,559 INFO [5/360] 3225b07a8a9c4c47 write torch_fill_ eager N=4294967296 cold -> unclean_exhausted median 4816.02 us 891.8 GB/s reasons=["foreign_cpu 2.61 cores > 2 top=[('radhakrishna.de', 2.594)]", "foreign_cpu 2.38 cores > 2 top=[('radhakrishna.de', 2.3810000000000002)]", 'canary_after 780.34 < 784.17 GB/s']
+2026-10-31 22:12:47,417 INFO [6/360] 76eb716b2cdea884 read triton_read graph N=8388608 cold -> clean median 10.65 us 787.9 GB/s
+2026-10-31 22:12:50,029 INFO waiting 30s: foreign_cpu 2.35 cores >= 2 top=[('radhakrishna.de', 2.098), ('root', 0.222)]
+2026-10-31 22:13:26,472 INFO [7/360] cb6f61fa3b1e4860 copy torch_copy_ graph N=4294967296 hot -> contaminated median 10568.99 us 812.7 GB/s reasons=['canary_after 780.72 < 784.17 GB/s']
+2026-10-31 22:13:33,256 INFO [7/360] cb6f61fa3b1e4860 copy torch_copy_ graph N=4294967296 hot -> contaminated median 10572.26 us 812.5 GB/s reasons=["foreign_cpu 2.04 cores > 2 top=[('prometheus', 0.998), ('radhakrishna.de', 0.982)]", 'canary_after 780.59 < 784.17 GB/s']
+2026-10-31 22:13:40,284 INFO [7/360] cb6f61fa3b1e4860 copy torch_copy_ graph N=4294967296 hot -> contaminated median 10561.17 us 813.4 GB/s reasons=["foreign_cpu 3.85 cores > 2 top=[('radhakrishna.de', 3.784)]", 'canary_after 780.86 < 784.17 GB/s']
+2026-10-31 22:13:47,304 INFO [7/360] cb6f61fa3b1e4860 copy torch_copy_ graph N=4294967296 hot -> contaminated median 10563.55 us 813.2 GB/s reasons=["foreign_cpu 3.37 cores > 2 top=[('radhakrishna.de', 3.2860000000000005)]", 'canary_after 780.52 < 784.17 GB/s']
+2026-10-31 22:13:54,316 INFO [7/360] cb6f61fa3b1e4860 copy torch_copy_ graph N=4294967296 hot -> contaminated median 10565.70 us 813.0 GB/s reasons=["foreign_cpu 2.11 cores > 2 top=[('radhakrishna.de', 2.0460000000000003)]", "foreign_cpu 2.71 cores > 2 top=[('radhakrishna.de', 2.665)]", 'canary_after 780.74 < 784.17 GB/s']
+2026-10-31 22:14:01,323 INFO [7/360] cb6f61fa3b1e4860 copy torch_copy_ graph N=4294967296 hot -> unclean_exhausted median 10575.26 us 812.3 GB/s reasons=["foreign_cpu 2.73 cores > 2 top=[('radhakrishna.de', 2.698)]", "foreign_cpu 3.96 cores > 2 top=[('radhakrishna.de', 2.724), ('prometheus', 0.9990000000000001), ('root', 0.081)]", 'canary_after 780.41 < 784.17 GB/s']
+2026-10-31 22:14:06,680 INFO [8/360] 45e8f80f150e2070 write torch_fill_ graph N=2097152 cold -> clean median 2.38 us 881.7 GB/s
+2026-10-31 22:14:12,387 INFO [9/360] 33bd3210f712c493 copy torch_copy_ eager N=33554432 hot -> clean median 14.21 us 4722.8 GB/s
+2026-10-31 22:14:17,256 INFO [10/360] 907d455ea9d2d4a0 read triton_read eager N=67108864 cold -> contaminated median 77.15 us 869.9 GB/s reasons=["foreign_cpu 3.17 cores > 2 top=[('radhakrishna.de', 3.1249999999999996)]"]
+2026-10-31 22:14:22,291 INFO [10/360] 907d455ea9d2d4a0 read triton_read eager N=67108864 cold -> clean median 77.15 us 869.9 GB/s
+2026-10-31 22:14:25,105 INFO waiting 30s: foreign_cpu 2.29 cores >= 2 top=[('radhakrishna.de', 1.927), ('root', 0.321)]
+2026-10-31 22:14:57,309 INFO waiting 60s: foreign_cpu 2.14 cores >= 2 top=[('radhakrishna.de', 1.7870000000000001), ('root', 0.311)]
+2026-10-31 22:15:59,509 INFO waiting 120s: foreign_cpu 2.04 cores >= 2 top=[('radhakrishna.de', 2.009)]
+2026-10-31 22:18:04,041 INFO [11/360] cba499e2e1ac5548 read triton_read eager N=2097152 cold -> contaminated median 9.72 us 216.2 GB/s reasons=["foreign_cpu 3.65 cores > 2 top=[('radhakrishna.de', 3.6180000000000003)]"]
+2026-10-31 22:18:09,325 INFO [11/360] cba499e2e1ac5548 read triton_read eager N=2097152 cold -> clean median 9.64 us 218.1 GB/s
+2026-10-31 22:18:14,372 INFO [12/360] 38e51f66769860bc copy torch_copy_ eager N=16777216 hot -> clean median 7.57 us 4435.4 GB/s
+2026-10-31 22:18:19,726 INFO [13/360] 26dd643a12d437eb read torch_sum graph N=1048576 cold -> contaminated median 6.43 us 163.0 GB/s reasons=["foreign_cpu 2.25 cores > 2 top=[('radhakrishna.de', 2.187)]", "foreign_cpu 2.34 cores > 2 top=[('radhakrishna.de', 2.2560000000000002)]"]
+2026-10-31 22:18:25,691 INFO [13/360] 26dd643a12d437eb read torch_sum graph N=1048576 cold -> clean median 6.46 us 162.2 GB/s
+2026-10-31 22:18:31,957 INFO [14/360] 4390e6593d823ea5 read triton_read eager N=2147483648 cold -> contaminated median 2409.07 us 891.4 GB/s reasons=["foreign_cpu 2.51 cores > 2 top=[('prometheus', 1.359), ('radhakrishna.de', 0.996)]", 'canary_after 780.44 < 784.17 GB/s']
+2026-10-31 22:18:38,007 INFO [14/360] 4390e6593d823ea5 read triton_read eager N=2147483648 cold -> contaminated median 2409.05 us 891.4 GB/s reasons=['canary_after 780.32 < 784.17 GB/s']
+2026-10-31 22:18:43,856 INFO [14/360] 4390e6593d823ea5 read triton_read eager N=2147483648 cold -> contaminated median 2408.98 us 891.5 GB/s reasons=["foreign_cpu 3.67 cores > 2 top=[('radhakrishna.de', 3.617)]", 'canary_after 780.43 < 784.17 GB/s']
+2026-10-31 22:18:49,907 INFO [14/360] 4390e6593d823ea5 read triton_read eager N=2147483648 cold -> contaminated median 2409.07 us 891.4 GB/s reasons=["foreign_cpu 3.73 cores > 2 top=[('radhakrishna.de', 3.693)]", 'canary_after 780.64 < 784.17 GB/s']
+2026-10-31 22:18:55,956 INFO [14/360] 4390e6593d823ea5 read triton_read eager N=2147483648 cold -> contaminated median 2409.02 us 891.4 GB/s reasons=['canary_after 780.34 < 784.17 GB/s']
+2026-10-31 22:19:02,007 INFO [14/360] 4390e6593d823ea5 read triton_read eager N=2147483648 cold -> unclean_exhausted median 2409.05 us 891.4 GB/s reasons=["foreign_cpu 2.35 cores > 2 top=[('prometheus', 1.193), ('radhakrishna.de', 1.002)]", 'canary_after 780.90 < 784.17 GB/s']
+2026-10-31 22:19:07,928 INFO [15/360] 48a219cba531d106 read triton_read graph N=1073741824 cold -> contaminated median 1204.89 us 891.2 GB/s reasons=["foreign_cpu 3.80 cores > 2 top=[('radhakrishna.de', 3.725)]"]
+2026-10-31 22:19:13,760 INFO [15/360] 48a219cba531d106 read triton_read graph N=1073741824 cold -> clean median 1204.91 us 891.1 GB/s
+2026-10-31 22:19:19,454 INFO [16/360] 113196c654b6c91f write torch_fill_ eager N=4194304 cold -> clean median 4.71 us 890.1 GB/s
+2026-10-31 22:19:23,471 INFO [17/360] da18d1e81e047efa write torch_fill_ isolated N=262144 cold -> clean median 12.83 us 20.4 GB/s
+2026-10-31 22:19:28,658 INFO [18/360] caea8147e6085d80 write torch_fill_ graph N=1073741824 hot -> clean median 1204.18 us 891.7 GB/s
+2026-10-31 22:19:31,045 INFO waiting 30s: foreign_cpu 2.19 cores >= 2 top=[('radhakrishna.de', 1.7559999999999998), ('prometheus', 0.335)]
+2026-10-31 22:20:05,743 INFO [19/360] e2eb14e7040bb75e read triton_read eager N=524288 cold -> clean median 9.84 us 53.8 GB/s
+2026-10-31 22:20:11,629 INFO [20/360] 668ad1de7170f818 read triton_read isolated N=2147483648 hot -> clean median 2421.41 us 886.9 GB/s
+2026-10-31 22:20:15,426 INFO [21/360] af954d9f18f7368d read triton_read isolated N=33554432 hot -> clean median 18.88 us 1777.5 GB/s
+2026-10-31 22:20:20,629 INFO [22/360] db0249dfb36fee35 read triton_read graph N=16777216 hot -> clean median 4.40 us 3816.2 GB/s
+2026-10-31 22:20:25,646 INFO [23/360] 52bb5103b436c6b0 read triton_read eager N=268435456 cold -> contaminated median 303.20 us 885.3 GB/s reasons=["foreign_cpu 3.33 cores > 2 top=[('radhakrishna.de', 2.681), ('root', 0.618)]"]
+2026-10-31 22:20:30,474 INFO [23/360] 52bb5103b436c6b0 read triton_read eager N=268435456 cold -> contaminated median 303.21 us 885.3 GB/s reasons=["foreign_cpu 2.63 cores > 2 top=[('prometheus', 1.402), ('radhakrishna.de', 0.991), ('messagebus', 0.065)]"]
+2026-10-31 22:20:35,524 INFO [23/360] 52bb5103b436c6b0 read triton_read eager N=268435456 cold -> clean median 303.21 us 885.3 GB/s
+2026-10-31 22:20:40,883 INFO [24/360] 0e2ccfc16931ae6c write torch_fill_ eager N=2147483648 cold -> contaminated median 2408.07 us 891.8 GB/s reasons=["foreign_cpu 3.15 cores > 2 top=[('radhakrishna.de', 3.0820000000000003)]", "foreign_cpu 2.30 cores > 2 top=[('radhakrishna.de', 2.2459999999999996)]", 'canary_after 780.54 < 784.17 GB/s']
+2026-10-31 22:20:46,861 INFO [24/360] 0e2ccfc16931ae6c write torch_fill_ eager N=2147483648 cold -> contaminated median 2408.12 us 891.8 GB/s reasons=['canary_after 780.24 < 784.17 GB/s']
+2026-10-31 22:20:52,839 INFO [24/360] 0e2ccfc16931ae6c write torch_fill_ eager N=2147483648 cold -> contaminated median 2408.05 us 891.8 GB/s reasons=['canary_after 780.24 < 784.17 GB/s']
+2026-10-31 22:20:58,845 INFO [24/360] 0e2ccfc16931ae6c write torch_fill_ eager N=2147483648 cold -> contaminated median 2408.06 us 891.8 GB/s reasons=['canary_after 780.23 < 784.17 GB/s']
+2026-10-31 22:21:04,822 INFO [24/360] 0e2ccfc16931ae6c write torch_fill_ eager N=2147483648 cold -> contaminated median 2408.10 us 891.8 GB/s reasons=["foreign_cpu 3.34 cores > 2 top=[('radhakrishna.de', 3.323)]", 'canary_after 780.32 < 784.17 GB/s']
+2026-10-31 22:21:11,001 INFO [24/360] 0e2ccfc16931ae6c write torch_fill_ eager N=2147483648 cold -> unclean_exhausted median 2408.11 us 891.8 GB/s reasons=['canary_after 780.46 < 784.17 GB/s']
+2026-10-31 22:21:17,721 INFO [25/360] 992ddcb28c23be15 write torch_fill_ graph N=4294967296 cold -> contaminated median 4816.64 us 891.7 GB/s reasons=['canary_after 780.43 < 784.17 GB/s']
+2026-10-31 22:21:21,156 INFO waiting 30s: foreign_cpu 2.04 cores >= 2 top=[('radhakrishna.de', 1.9840000000000002)]
+2026-10-31 22:21:56,869 INFO [25/360] 992ddcb28c23be15 write torch_fill_ graph N=4294967296 cold -> contaminated median 4816.70 us 891.7 GB/s reasons=['canary_after 780.52 < 784.17 GB/s']
+2026-10-31 22:22:03,566 INFO [25/360] 992ddcb28c23be15 write torch_fill_ graph N=4294967296 cold -> contaminated median 4816.66 us 891.7 GB/s reasons=["foreign_cpu 2.29 cores > 2 top=[('prometheus', 1.159), ('radhakrishna.de', 0.993)]", 'canary_after 780.19 < 784.17 GB/s']
+2026-10-31 22:22:09,645 INFO [25/360] 992ddcb28c23be15 write torch_fill_ graph N=4294967296 cold -> contaminated median 4816.50 us 891.7 GB/s reasons=["foreign_cpu 3.56 cores > 2 top=[('radhakrishna.de', 3.241), ('root', 0.29)]", 'canary_after 780.66 < 784.17 GB/s']
+2026-10-31 22:22:15,722 INFO [25/360] 992ddcb28c23be15 write torch_fill_ graph N=4294967296 cold -> contaminated median 4816.59 us 891.7 GB/s reasons=["foreign_cpu 3.30 cores > 2 top=[('radhakrishna.de', 3.2860000000000005)]", 'canary_after 780.88 < 784.17 GB/s']
+2026-10-31 22:22:22,628 INFO [25/360] 992ddcb28c23be15 write torch_fill_ graph N=4294967296 cold -> unclean_exhausted median 4816.54 us 891.7 GB/s reasons=['canary_after 780.57 < 784.17 GB/s']
+2026-10-31 22:22:28,007 INFO [26/360] 3e31d11a3df5446d read torch_sum isolated N=4294967296 hot -> contaminated median 4842.77 us 886.9 GB/s reasons=['canary_after 780.06 < 784.17 GB/s']
+2026-10-31 22:22:31,242 INFO waiting 30s: foreign_cpu 2.22 cores >= 2 top=[('radhakrishna.de', 1.7330000000000003), ('prometheus', 0.36700000000000005)]
+2026-10-31 22:23:06,239 INFO [26/360] 3e31d11a3df5446d read torch_sum isolated N=4294967296 hot -> contaminated median 4844.21 us 886.6 GB/s reasons=['canary_after 780.46 < 784.17 GB/s']
+2026-10-31 22:23:12,032 INFO [26/360] 3e31d11a3df5446d read torch_sum isolated N=4294967296 hot -> contaminated median 4843.90 us 886.7 GB/s reasons=["foreign_cpu 3.25 cores > 2 top=[('radhakrishna.de', 3.238)]", 'canary_after 780.39 < 784.17 GB/s']
+2026-10-31 22:23:18,029 INFO [26/360] 3e31d11a3df5446d read torch_sum isolated N=4294967296 hot -> contaminated median 4844.13 us 886.6 GB/s reasons=["foreign_cpu 2.83 cores > 2 top=[('radhakrishna.de', 2.783)]", 'canary_after 780.10 < 784.17 GB/s']
+2026-10-31 22:23:24,024 INFO [26/360] 3e31d11a3df5446d read torch_sum isolated N=4294967296 hot -> contaminated median 4843.68 us 886.7 GB/s reasons=['canary_after 780.08 < 784.17 GB/s']
+2026-10-31 22:23:30,018 INFO [26/360] 3e31d11a3df5446d read torch_sum isolated N=4294967296 hot -> unclean_exhausted median 4840.96 us 887.2 GB/s reasons=['canary_after 780.30 < 784.17 GB/s']
+2026-10-31 22:23:35,869 INFO [27/360] 00e9cc903ae69daa write torch_fill_ graph N=1048576 cold -> clean median 1.25 us 842.0 GB/s
+2026-10-31 22:23:41,692 INFO [28/360] 18c5ebddaf398035 read triton_read graph N=134217728 hot -> contaminated median 151.89 us 883.7 GB/s reasons=["foreign_cpu 3.39 cores > 2 top=[('radhakrishna.de', 2.553), ('root', 0.807)]", "foreign_cpu 2.38 cores > 2 top=[('radhakrishna.de', 2.331)]"]
+2026-10-31 22:23:46,467 INFO [28/360] 18c5ebddaf398035 read triton_read graph N=134217728 hot -> clean median 151.89 us 883.7 GB/s
+2026-10-31 22:23:50,463 INFO [29/360] 972e9aadca196ab9 copy torch_copy_ isolated N=33554432 hot -> clean median 18.37 us 3653.6 GB/s
+2026-10-31 22:23:55,927 INFO [30/360] 62d7c515b296f577 read triton_read eager N=1073741824 cold -> clean median 1205.72 us 890.5 GB/s
+2026-10-31 22:24:01,722 INFO [31/360] c3a0c39eecb1d4fe read triton_read eager N=262144 cold -> contaminated median 9.79 us 27.3 GB/s reasons=["foreign_cpu 2.19 cores > 2 top=[('prometheus', 1.0959999999999999), ('radhakrishna.de', 1.013)]"]
+2026-10-31 22:24:06,693 INFO [31/360] c3a0c39eecb1d4fe read triton_read eager N=262144 cold -> contaminated median 9.75 us 27.4 GB/s reasons=["foreign_cpu 2.58 cores > 2 top=[('radhakrishna.de', 2.5479999999999996)]"]
+2026-10-31 22:24:11,654 INFO [31/360] c3a0c39eecb1d4fe read triton_read eager N=262144 cold -> contaminated median 9.79 us 27.2 GB/s reasons=["foreign_cpu 5.24 cores > 2 top=[('radhakrishna.de', 5.095000000000001), ('root', 0.146)]"]
+2026-10-31 22:24:16,782 INFO [31/360] c3a0c39eecb1d4fe read triton_read eager N=262144 cold -> clean median 9.82 us 27.2 GB/s
+2026-10-31 22:24:22,457 INFO [32/360] 2be2d9c1da639585 copy torch_copy_ isolated N=268435456 hot -> clean median 674.75 us 795.7 GB/s
+2026-10-31 22:24:26,629 INFO [33/360] 7f80cc4ed67b4ef6 read triton_read isolated N=524288 cold -> clean median 18.91 us 28.0 GB/s
+2026-10-31 22:24:31,497 INFO [34/360] f430bfed9fb91360 write torch_fill_ isolated N=1073741824 hot -> contaminated median 1207.82 us 889.0 GB/s reasons=["foreign_cpu 2.31 cores > 2 top=[('prometheus', 1.165), ('radhakrishna.de', 1.0170000000000001)]"]
+2026-10-31 22:24:36,382 INFO [34/360] f430bfed9fb91360 write torch_fill_ isolated N=1073741824 hot -> contaminated median 1207.90 us 888.9 GB/s reasons=["foreign_cpu 4.31 cores > 2 top=[('radhakrishna.de', 4.279)]"]
+2026-10-31 22:24:41,467 INFO [34/360] f430bfed9fb91360 write torch_fill_ isolated N=1073741824 hot -> clean median 1207.84 us 889.0 GB/s
+2026-10-31 22:24:45,422 INFO [35/360] bb50ed2af5f4adf6 copy torch_copy_ isolated N=8388608 hot -> clean median 13.82 us 1213.6 GB/s
+2026-10-31 22:24:50,838 INFO [36/360] ad58134c6f39b6b9 write torch_fill_ eager N=1073741824 cold -> contaminated median 1204.04 us 891.8 GB/s reasons=["foreign_cpu 3.16 cores > 2 top=[('radhakrishna.de', 2.4810000000000003), ('root', 0.664)]", "foreign_cpu 5.50 cores > 2 top=[('radhakrishna.de', 4.571), ('root', 0.927)]"]
+2026-10-31 22:24:56,850 INFO [36/360] ad58134c6f39b6b9 write torch_fill_ eager N=1073741824 cold -> clean median 1204.04 us 891.8 GB/s
+2026-10-31 22:25:02,724 INFO [37/360] b03d1cd803b00590 copy torch_copy_ graph N=268435456 cold -> clean median 670.34 us 800.9 GB/s
+2026-10-31 22:25:07,535 INFO [38/360] 99fa3249ae8cedbb copy torch_copy_ eager N=268435456 cold -> contaminated median 669.88 us 801.4 GB/s reasons=["foreign_cpu 2.73 cores > 2 top=[('radhakrishna.de', 2.713)]"]
+2026-10-31 22:25:12,555 INFO [38/360] 99fa3249ae8cedbb copy torch_copy_ eager N=268435456 cold -> clean median 669.00 us 802.5 GB/s
+2026-10-31 22:25:17,920 INFO [39/360] 3b8db3c73e44caed write torch_fill_ graph N=262144 cold -> clean median 0.75 us 350.2 GB/s
+2026-10-31 22:25:24,494 INFO [40/360] a0e85ca76efb4076 write torch_fill_ eager N=4294967296 hot -> contaminated median 4816.19 us 891.8 GB/s reasons=["foreign_cpu 2.57 cores > 2 top=[('radhakrishna.de', 2.516)]", "foreign_cpu 2.37 cores > 2 top=[('radhakrishna.de', 2.338)]", 'canary_after 780.26 < 784.17 GB/s']
+2026-10-31 22:25:30,650 INFO [40/360] a0e85ca76efb4076 write torch_fill_ eager N=4294967296 hot -> contaminated median 4816.02 us 891.8 GB/s reasons=["foreign_cpu 4.11 cores > 2 top=[('radhakrishna.de', 2.95), ('prometheus', 1.016)]", 'canary_after 780.37 < 784.17 GB/s']
+2026-10-31 22:25:36,584 INFO [40/360] a0e85ca76efb4076 write torch_fill_ eager N=4294967296 hot -> contaminated median 4816.29 us 891.8 GB/s reasons=['canary_after 779.99 < 784.17 GB/s']
+2026-10-31 22:25:42,517 INFO [40/360] a0e85ca76efb4076 write torch_fill_ eager N=4294967296 hot -> contaminated median 4816.04 us 891.8 GB/s reasons=['canary_after 780.35 < 784.17 GB/s']
+2026-10-31 22:25:48,453 INFO [40/360] a0e85ca76efb4076 write torch_fill_ eager N=4294967296 hot -> contaminated median 4816.08 us 891.8 GB/s reasons=["foreign_cpu 3.56 cores > 2 top=[('radhakrishna.de', 3.495)]", 'canary_after 780.35 < 784.17 GB/s']
+2026-10-31 22:25:54,605 INFO [40/360] a0e85ca76efb4076 write torch_fill_ eager N=4294967296 hot -> unclean_exhausted median 4816.00 us 891.8 GB/s reasons=["foreign_cpu 3.64 cores > 2 top=[('radhakrishna.de', 3.573)]", 'canary_after 780.35 < 784.17 GB/s']
+2026-10-31 22:25:58,590 INFO [41/360] 01b246b4f5ae8c69 copy torch_copy_ isolated N=67108864 hot -> clean median 159.97 us 839.0 GB/s
+2026-10-31 22:26:04,800 INFO [42/360] ec0801975b4fb19e read triton_read graph N=4294967296 cold -> contaminated median 4814.93 us 892.0 GB/s reasons=["foreign_cpu 3.24 cores > 2 top=[('radhakrishna.de', 3.2219999999999995)]", 'canary_after 779.56 < 784.17 GB/s']
+2026-10-31 22:26:11,836 INFO [42/360] ec0801975b4fb19e read triton_read graph N=4294967296 cold -> contaminated median 4814.74 us 892.0 GB/s reasons=["foreign_cpu 2.24 cores > 2 top=[('radhakrishna.de', 2.1919999999999997)]", "foreign_cpu 3.00 cores > 2 top=[('radhakrishna.de', 2.989)]", 'canary_after 780.23 < 784.17 GB/s']
+2026-10-31 22:26:18,873 INFO [42/360] ec0801975b4fb19e read triton_read graph N=4294967296 cold -> contaminated median 4814.74 us 892.0 GB/s reasons=["foreign_cpu 3.47 cores > 2 top=[('radhakrishna.de', 3.434)]", 'canary_after 779.47 < 784.17 GB/s']
+2026-10-31 22:26:25,908 INFO [42/360] ec0801975b4fb19e read triton_read graph N=4294967296 cold -> contaminated median 4814.81 us 892.0 GB/s reasons=["foreign_cpu 4.08 cores > 2 top=[('radhakrishna.de', 3.7760000000000002), ('root', 0.28300000000000003)]", 'canary_after 779.95 < 784.17 GB/s']
+2026-10-31 22:26:32,950 INFO [42/360] ec0801975b4fb19e read triton_read graph N=4294967296 cold -> contaminated median 4814.80 us 892.0 GB/s reasons=["foreign_cpu 2.40 cores > 2 top=[('prometheus', 1.246), ('radhakrishna.de', 1.012)]", "foreign_cpu 4.25 cores > 2 top=[('radhakrishna.de', 4.219)]", 'canary_after 780.43 < 784.17 GB/s']
+2026-10-31 22:26:39,785 INFO [42/360] ec0801975b4fb19e read triton_read graph N=4294967296 cold -> unclean_exhausted median 4814.79 us 892.0 GB/s reasons=['canary_after 779.97 < 784.17 GB/s']
+2026-10-31 22:26:46,722 INFO [43/360] 4c26b45f681818b6 read triton_read eager N=4294967296 hot -> contaminated median 4815.15 us 892.0 GB/s reasons=['canary_after 780.50 < 784.17 GB/s']
+2026-10-31 22:26:52,769 INFO [43/360] 4c26b45f681818b6 read triton_read eager N=4294967296 hot -> contaminated median 4815.50 us 891.9 GB/s reasons=['canary_after 779.68 < 784.17 GB/s']
+2026-10-31 22:26:59,657 INFO [43/360] 4c26b45f681818b6 read triton_read eager N=4294967296 hot -> contaminated median 4815.31 us 891.9 GB/s reasons=["foreign_cpu 3.02 cores > 2 top=[('radhakrishna.de', 2.6590000000000003), ('root', 0.344)]", 'canary_after 780.43 < 784.17 GB/s']
+2026-10-31 22:27:05,701 INFO [43/360] 4c26b45f681818b6 read triton_read eager N=4294967296 hot -> contaminated median 4815.35 us 891.9 GB/s reasons=["foreign_cpu 3.08 cores > 2 top=[('radhakrishna.de', 3.02)]", 'canary_after 780.23 < 784.17 GB/s']
+2026-10-31 22:27:11,745 INFO [43/360] 4c26b45f681818b6 read triton_read eager N=4294967296 hot -> contaminated median 4815.34 us 891.9 GB/s reasons=['canary_after 780.26 < 784.17 GB/s']
+2026-10-31 22:27:17,588 INFO [43/360] 4c26b45f681818b6 read triton_read eager N=4294967296 hot -> unclean_exhausted median 4815.50 us 891.9 GB/s reasons=['canary_after 779.99 < 784.17 GB/s']
+2026-10-31 22:27:22,451 INFO [44/360] 3eb057a2d07b737d read triton_read eager N=8388608 cold -> contaminated median 11.29 us 743.3 GB/s reasons=["foreign_cpu 3.75 cores > 2 top=[('radhakrishna.de', 3.6950000000000003)]"]
+2026-10-31 22:27:27,536 INFO [44/360] 3eb057a2d07b737d read triton_read eager N=8388608 cold -> clean median 11.29 us 743.3 GB/s
+2026-10-31 22:27:30,354 INFO waiting 30s: foreign_cpu 2.02 cores >= 2 top=[('radhakrishna.de', 1.7339999999999998), ('root', 0.12300000000000001), ('prometheus', 0.113)]
+2026-10-31 22:28:06,735 INFO [45/360] 246351bb3f476233 copy torch_copy_ eager N=4294967296 hot -> contaminated median 10721.47 us 801.2 GB/s reasons=['canary_after 780.06 < 784.17 GB/s']
+2026-10-31 22:28:09,328 INFO waiting 30s: foreign_cpu 2.18 cores >= 2 top=[('radhakrishna.de', 1.923), ('root', 0.223)]
+2026-10-31 22:28:45,710 INFO [45/360] 246351bb3f476233 copy torch_copy_ eager N=4294967296 hot -> contaminated median 10699.30 us 802.9 GB/s reasons=['canary_after 779.95 < 784.17 GB/s']
+2026-10-31 22:28:48,316 INFO waiting 30s: foreign_cpu 2.01 cores >= 2 top=[('radhakrishna.de', 1.7489999999999999), ('root', 0.213)]
+2026-10-31 22:29:24,703 INFO [45/360] 246351bb3f476233 copy torch_copy_ eager N=4294967296 hot -> contaminated median 10667.92 us 805.2 GB/s reasons=['canary_after 780.14 < 784.17 GB/s']
+2026-10-31 22:29:31,476 INFO [45/360] 246351bb3f476233 copy torch_copy_ eager N=4294967296 hot -> contaminated median 10710.99 us 802.0 GB/s reasons=["foreign_cpu 2.30 cores > 2 top=[('prometheus', 1.176), ('radhakrishna.de', 1.013)]", 'canary_after 780.39 < 784.17 GB/s']
+2026-10-31 22:29:38,455 INFO [45/360] 246351bb3f476233 copy torch_copy_ eager N=4294967296 hot -> contaminated median 10702.34 us 802.6 GB/s reasons=["foreign_cpu 2.72 cores > 2 top=[('radhakrishna.de', 2.621)]", 'canary_after 780.19 < 784.17 GB/s']
+2026-10-31 22:29:45,405 INFO [45/360] 246351bb3f476233 copy torch_copy_ eager N=4294967296 hot -> unclean_exhausted median 10684.90 us 803.9 GB/s reasons=["foreign_cpu 2.15 cores > 2 top=[('radhakrishna.de', 2.095)]", "foreign_cpu 2.74 cores > 2 top=[('radhakrishna.de', 2.707)]", 'canary_after 780.32 < 784.17 GB/s']
+2026-10-31 22:29:49,626 INFO [46/360] 5cd0dbe6eba51a4b read triton_read isolated N=134217728 hot -> clean median 162.48 us 826.1 GB/s
+2026-10-31 22:29:53,576 INFO [47/360] a6f41c1ebaa41449 copy torch_copy_ isolated N=1048576 cold -> clean median 14.05 us 149.3 GB/s
+2026-10-31 22:29:58,549 INFO [48/360] 1760e6aea034734a read torch_sum graph N=8388608 cold -> contaminated median 14.77 us 568.0 GB/s reasons=["foreign_cpu 2.44 cores > 2 top=[('radhakrishna.de', 2.4210000000000003)]"]
+2026-10-31 22:30:03,517 INFO [48/360] 1760e6aea034734a read torch_sum graph N=8388608 cold -> clean median 14.73 us 569.3 GB/s
+2026-10-31 22:30:08,766 INFO [49/360] 353eebd46777bebf write torch_fill_ eager N=134217728 cold -> clean median 150.56 us 891.5 GB/s
+2026-10-31 22:30:14,013 INFO [50/360] 50c6c4e5ddce4d3b copy torch_copy_ eager N=2147483648 cold -> contaminated median 5368.69 us 800.0 GB/s reasons=["foreign_cpu 4.76 cores > 2 top=[('radhakrishna.de', 4.725999999999999)]", 'canary_after 780.19 < 784.17 GB/s']
+2026-10-31 22:30:20,099 INFO [50/360] 50c6c4e5ddce4d3b copy torch_copy_ eager N=2147483648 cold -> contaminated median 5363.01 us 800.9 GB/s reasons=['canary_after 780.12 < 784.17 GB/s']
+2026-10-31 22:30:26,189 INFO [50/360] 50c6c4e5ddce4d3b copy torch_copy_ eager N=2147483648 cold -> contaminated median 5364.24 us 800.7 GB/s reasons=['canary_after 780.08 < 784.17 GB/s']
+2026-10-31 22:30:32,080 INFO [50/360] 50c6c4e5ddce4d3b copy torch_copy_ eager N=2147483648 cold -> contaminated median 5367.68 us 800.2 GB/s reasons=["foreign_cpu 2.99 cores > 2 top=[('radhakrishna.de', 2.955)]", "foreign_cpu 2.30 cores > 2 top=[('prometheus', 1.217), ('radhakrishna.de', 0.99)]", 'canary_after 780.17 < 784.17 GB/s']
+2026-10-31 22:30:38,185 INFO [50/360] 50c6c4e5ddce4d3b copy torch_copy_ eager N=2147483648 cold -> contaminated median 5365.46 us 800.5 GB/s reasons=["foreign_cpu 2.27 cores > 2 top=[('radhakrishna.de', 2.211)]", 'canary_after 780.35 < 784.17 GB/s']
+2026-10-31 22:30:44,071 INFO [50/360] 50c6c4e5ddce4d3b copy torch_copy_ eager N=2147483648 cold -> unclean_exhausted median 5367.07 us 800.2 GB/s reasons=['canary_after 780.28 < 784.17 GB/s']
+2026-10-31 22:30:50,837 INFO [51/360] 3c09f4e2cd4c8443 read triton_read eager N=4294967296 cold -> contaminated median 4815.43 us 891.9 GB/s reasons=['canary_after 780.37 < 784.17 GB/s']
+2026-10-31 22:30:57,808 INFO [51/360] 3c09f4e2cd4c8443 read triton_read eager N=4294967296 cold -> contaminated median 4815.42 us 891.9 GB/s reasons=['canary_after 780.17 < 784.17 GB/s']
+2026-10-31 22:31:01,246 INFO waiting 30s: foreign_cpu 2.35 cores >= 2 top=[('radhakrishna.de', 1.8359999999999999), ('prometheus', 0.405)]
+2026-10-31 22:31:37,013 INFO [51/360] 3c09f4e2cd4c8443 read triton_read eager N=4294967296 cold -> contaminated median 4815.58 us 891.9 GB/s reasons=['canary_after 780.52 < 784.17 GB/s']
+2026-10-31 22:31:43,784 INFO [51/360] 3c09f4e2cd4c8443 read triton_read eager N=4294967296 cold -> contaminated median 4815.33 us 891.9 GB/s reasons=["foreign_cpu 2.79 cores > 2 top=[('radhakrishna.de', 2.7560000000000002)]", 'canary_after 780.55 < 784.17 GB/s']
+2026-10-31 22:31:50,752 INFO [51/360] 3c09f4e2cd4c8443 read triton_read eager N=4294967296 cold -> contaminated median 4815.36 us 891.9 GB/s reasons=["foreign_cpu 2.83 cores > 2 top=[('radhakrishna.de', 2.796)]", 'canary_after 779.88 < 784.17 GB/s']
+2026-10-31 22:31:56,882 INFO [51/360] 3c09f4e2cd4c8443 read triton_read eager N=4294967296 cold -> unclean_exhausted median 4815.28 us 891.9 GB/s reasons=["foreign_cpu 3.15 cores > 2 top=[('radhakrishna.de', 3.1160000000000005)]", 'canary_after 780.23 < 784.17 GB/s']
+2026-10-31 22:32:02,832 INFO [52/360] 65a8010d5d3c7ac6 read torch_sum eager N=536870912 cold -> clean median 607.36 us 883.9 GB/s
+2026-10-31 22:32:07,482 INFO [53/360] 60c7d7d2f4e804fc copy torch_copy_ eager N=8388608 cold -> clean median 20.51 us 818.2 GB/s
+2026-10-31 22:32:12,440 INFO [54/360] ae21abb213fc6c68 write torch_fill_ isolated N=536870912 cold -> contaminated median 605.02 us 887.4 GB/s reasons=["foreign_cpu 3.70 cores > 2 top=[('radhakrishna.de', 3.65)]"]
+2026-10-31 22:32:17,394 INFO [54/360] ae21abb213fc6c68 write torch_fill_ isolated N=536870912 cold -> clean median 605.06 us 887.3 GB/s
+2026-10-31 22:32:22,384 INFO [55/360] 370173209f1892db write torch_fill_ eager N=524288 hot -> clean median 4.65 us 112.7 GB/s
+2026-10-31 22:32:26,404 INFO [56/360] 601925aef4b7a104 read triton_read isolated N=67108864 hot -> clean median 24.19 us 2774.2 GB/s
+2026-10-31 22:32:31,668 INFO [57/360] fd32d1fd7419133a copy torch_copy_ graph N=67108864 cold -> contaminated median 167.26 us 802.5 GB/s reasons=["foreign_cpu 2.28 cores > 2 top=[('prometheus', 1.15), ('radhakrishna.de', 1.004)]"]
+2026-10-31 22:32:36,724 INFO [57/360] fd32d1fd7419133a copy torch_copy_ graph N=67108864 cold -> contaminated median 167.12 us 803.1 GB/s reasons=["foreign_cpu 3.33 cores > 2 top=[('radhakrishna.de', 3.2409999999999997)]", "foreign_cpu 2.05 cores > 2 top=[('radhakrishna.de', 2.004)]"]
+2026-10-31 22:32:41,793 INFO [57/360] fd32d1fd7419133a copy torch_copy_ graph N=67108864 cold -> clean median 167.20 us 802.7 GB/s
+2026-10-31 22:32:46,462 INFO [58/360] 7068617557f8a437 read triton_read eager N=67108864 hot -> clean median 14.63 us 4587.0 GB/s
+2026-10-31 22:32:51,601 INFO [59/360] 68b0847b2a35a016 write torch_fill_ graph N=67108864 hot -> contaminated median 21.80 us 3078.6 GB/s reasons=["foreign_cpu 2.53 cores > 2 top=[('radhakrishna.de', 2.483)]"]
+2026-10-31 22:32:56,560 INFO [59/360] 68b0847b2a35a016 write torch_fill_ graph N=67108864 hot -> clean median 21.79 us 3079.2 GB/s
+2026-10-31 22:33:01,813 INFO [60/360] f82f4f55179ebec5 read triton_read graph N=536870912 hot -> contaminated median 603.16 us 890.1 GB/s reasons=["foreign_cpu 2.33 cores > 2 top=[('prometheus', 1.1159999999999999), ('radhakrishna.de', 1.006), ('root', 0.063)]"]
+2026-10-31 22:33:06,637 INFO [60/360] f82f4f55179ebec5 read triton_read graph N=536870912 hot -> clean median 603.15 us 890.1 GB/s
+2026-10-31 22:33:10,391 INFO [61/360] bfb1d84d0cdaff7b copy torch_copy_ isolated N=1048576 hot -> clean median 13.86 us 151.4 GB/s
+2026-10-31 22:33:15,482 INFO [62/360] 806970c773cc354b read triton_read eager N=4194304 cold -> contaminated median 9.71 us 432.2 GB/s reasons=["foreign_cpu 4.38 cores > 2 top=[('radhakrishna.de', 4.331)]"]
+2026-10-31 22:33:20,555 INFO [62/360] 806970c773cc354b read triton_read eager N=4194304 cold -> clean median 9.67 us 434.1 GB/s
+2026-10-31 22:33:25,673 INFO [63/360] 522fb630a55f3828 read torch_sum isolated N=1073741824 hot -> clean median 1219.04 us 880.8 GB/s
+2026-10-31 22:33:29,507 INFO [64/360] 1dbd8b62dfd206a1 copy torch_copy_ isolated N=16777216 cold -> clean median 45.18 us 742.6 GB/s
+2026-10-31 22:33:32,321 INFO waiting 30s: foreign_cpu 2.21 cores >= 2 top=[('radhakrishna.de', 1.805), ('prometheus', 0.349)]
+2026-10-31 22:34:07,210 INFO [65/360] cb569d9245302e2c write torch_fill_ isolated N=4294967296 hot -> contaminated median 4824.45 us 890.3 GB/s reasons=['canary_after 780.28 < 784.17 GB/s']
+2026-10-31 22:34:12,878 INFO [65/360] cb569d9245302e2c write torch_fill_ isolated N=4294967296 hot -> contaminated median 4824.42 us 890.3 GB/s reasons=['canary_after 779.99 < 784.17 GB/s']
+2026-10-31 22:34:18,968 INFO [65/360] cb569d9245302e2c write torch_fill_ isolated N=4294967296 hot -> contaminated median 4825.18 us 890.1 GB/s reasons=["foreign_cpu 2.51 cores > 2 top=[('radhakrishna.de', 2.494)]", 'canary_after 780.30 < 784.17 GB/s']
+2026-10-31 22:34:25,060 INFO [65/360] cb569d9245302e2c write torch_fill_ isolated N=4294967296 hot -> contaminated median 4824.72 us 890.2 GB/s reasons=['canary_after 780.61 < 784.17 GB/s']
+2026-10-31 22:34:30,950 INFO [65/360] cb569d9245302e2c write torch_fill_ isolated N=4294967296 hot -> contaminated median 4825.07 us 890.1 GB/s reasons=["foreign_cpu 2.22 cores > 2 top=[('prometheus', 1.16), ('radhakrishna.de', 0.9990000000000001)]", 'canary_after 780.34 < 784.17 GB/s']
+2026-10-31 22:34:37,043 INFO [65/360] cb569d9245302e2c write torch_fill_ isolated N=4294967296 hot -> unclean_exhausted median 4824.50 us 890.2 GB/s reasons=['canary_after 780.41 < 784.17 GB/s']
+2026-10-31 22:34:43,289 INFO [66/360] d3d844659e561bc2 read torch_sum isolated N=4294967296 cold -> contaminated median 4844.70 us 886.5 GB/s reasons=["foreign_cpu 2.38 cores > 2 top=[('root', 1.3489999999999998), ('radhakrishna.de', 0.9940000000000001)]", "foreign_cpu 3.25 cores > 2 top=[('radhakrishna.de', 3.2140000000000004)]", 'canary_after 780.30 < 784.17 GB/s']
+2026-10-31 22:34:49,326 INFO [66/360] d3d844659e561bc2 read torch_sum isolated N=4294967296 cold -> contaminated median 4843.31 us 886.8 GB/s reasons=["foreign_cpu 3.71 cores > 2 top=[('radhakrishna.de', 3.6900000000000004)]", 'canary_after 780.63 < 784.17 GB/s']
+2026-10-31 22:34:55,161 INFO [66/360] d3d844659e561bc2 read torch_sum isolated N=4294967296 cold -> contaminated median 4841.04 us 887.2 GB/s reasons=['canary_after 781.08 < 784.17 GB/s']
+2026-10-31 22:35:01,240 INFO [66/360] d3d844659e561bc2 read torch_sum isolated N=4294967296 cold -> contaminated median 4843.34 us 886.8 GB/s reasons=["foreign_cpu 2.16 cores > 2 top=[('prometheus', 1.0190000000000001), ('radhakrishna.de', 1.003)]", 'canary_after 780.26 < 784.17 GB/s']
+2026-10-31 22:35:07,291 INFO [66/360] d3d844659e561bc2 read torch_sum isolated N=4294967296 cold -> contaminated median 4843.62 us 886.7 GB/s reasons=["foreign_cpu 3.81 cores > 2 top=[('radhakrishna.de', 3.7920000000000003)]", 'canary_after 779.95 < 784.17 GB/s']
+2026-10-31 22:35:13,333 INFO [66/360] d3d844659e561bc2 read torch_sum isolated N=4294967296 cold -> unclean_exhausted median 4843.42 us 886.8 GB/s reasons=["foreign_cpu 3.04 cores > 2 top=[('radhakrishna.de', 3.0100000000000002)]", "foreign_cpu 2.42 cores > 2 top=[('radhakrishna.de', 1.899), ('root', 0.47600000000000003)]", "foreign_cpu 2.97 cores > 2 top=[('root', 1.995), ('radhakrishna.de', 0.977)]"]
+2026-10-31 22:35:20,192 INFO [67/360] 2e3f1a33b2c8bebd read torch_sum graph N=4294967296 cold -> contaminated median 4825.92 us 890.0 GB/s reasons=["foreign_cpu 3.55 cores > 2 top=[('radhakrishna.de', 3.4970000000000003)]", 'canary_after 780.66 < 784.17 GB/s']
+2026-10-31 22:35:27,054 INFO [67/360] 2e3f1a33b2c8bebd read torch_sum graph N=4294967296 cold -> contaminated median 4825.94 us 890.0 GB/s reasons=['canary_after 780.34 < 784.17 GB/s']
+2026-10-31 22:35:34,116 INFO [67/360] 2e3f1a33b2c8bebd read torch_sum graph N=4294967296 cold -> contaminated median 4825.94 us 890.0 GB/s reasons=['canary_after 780.28 < 784.17 GB/s']
+2026-10-31 22:35:41,178 INFO [67/360] 2e3f1a33b2c8bebd read torch_sum graph N=4294967296 cold -> contaminated median 4825.88 us 890.0 GB/s reasons=['canary_after 780.37 < 784.17 GB/s']
+2026-10-31 22:35:48,055 INFO [67/360] 2e3f1a33b2c8bebd read torch_sum graph N=4294967296 cold -> contaminated median 4825.99 us 890.0 GB/s reasons=["foreign_cpu 2.78 cores > 2 top=[('root', 1.69), ('radhakrishna.de', 1.0070000000000001)]", 'canary_after 780.23 < 784.17 GB/s']
+2026-10-31 22:35:55,115 INFO [67/360] 2e3f1a33b2c8bebd read torch_sum graph N=4294967296 cold -> unclean_exhausted median 4825.98 us 890.0 GB/s reasons=['canary_after 780.55 < 784.17 GB/s']
+2026-10-31 22:35:59,712 INFO [68/360] 09e2046b316433f2 copy torch_copy_ isolated N=4194304 hot -> contaminated median 13.89 us 604.0 GB/s reasons=["foreign_cpu 3.09 cores > 2 top=[('radhakrishna.de', 3.059)]", "foreign_cpu 2.21 cores > 2 top=[('radhakrishna.de', 2.192)]"]
+2026-10-31 22:36:03,684 INFO [68/360] 09e2046b316433f2 copy torch_copy_ isolated N=4194304 hot -> clean median 13.86 us 605.4 GB/s
+2026-10-31 22:36:08,945 INFO [69/360] fc4ca3871a53e3bb read torch_sum eager N=1048576 cold -> contaminated median 10.00 us 104.9 GB/s reasons=["foreign_cpu 2.98 cores > 2 top=[('radhakrishna.de', 2.9659999999999997)]"]
+2026-10-31 22:36:14,009 INFO [69/360] fc4ca3871a53e3bb read torch_sum eager N=1048576 cold -> clean median 10.00 us 104.8 GB/s
+2026-10-31 22:36:19,003 INFO [70/360] 0b35f59c8b31a95b copy torch_copy_ eager N=1073741824 cold -> contaminated median 2684.30 us 800.0 GB/s reasons=["foreign_cpu 2.52 cores > 2 top=[('root', 1.454), ('radhakrishna.de', 0.986)]", "foreign_cpu 2.53 cores > 2 top=[('root', 1.495), ('radhakrishna.de', 1.037)]", 'canary_after 780.39 < 784.17 GB/s']
+2026-10-31 22:36:23,993 INFO [70/360] 0b35f59c8b31a95b copy torch_copy_ eager N=1073741824 cold -> contaminated median 2683.52 us 800.2 GB/s reasons=["foreign_cpu 2.98 cores > 2 top=[('radhakrishna.de', 2.937)]", 'canary_after 780.26 < 784.17 GB/s']
+2026-10-31 22:36:29,004 INFO [70/360] 0b35f59c8b31a95b copy torch_copy_ eager N=1073741824 cold -> clean median 2684.79 us 799.9 GB/s
+2026-10-31 22:36:31,394 INFO waiting 30s: foreign_cpu 2.28 cores >= 2 top=[('radhakrishna.de', 1.911), ('prometheus', 0.307)]
+2026-10-31 22:37:04,799 INFO [71/360] 91b2b7af0886acba write torch_fill_ isolated N=16777216 hot -> clean median 13.12 us 1278.8 GB/s
+2026-10-31 22:37:09,835 INFO [72/360] c6922d9a51ac4a7e copy torch_copy_ graph N=33554432 hot -> contaminated median 13.60 us 4934.0 GB/s reasons=["foreign_cpu 2.63 cores > 2 top=[('radhakrishna.de', 2.628)]"]
+2026-10-31 22:37:14,889 INFO [72/360] c6922d9a51ac4a7e copy torch_copy_ graph N=33554432 hot -> clean median 13.53 us 4959.9 GB/s
+2026-10-31 22:37:19,744 INFO [73/360] e4a84aa44efb187e read torch_sum eager N=2097152 cold -> contaminated median 9.94 us 210.9 GB/s reasons=["foreign_cpu 2.46 cores > 2 top=[('radhakrishna.de', 2.414)]"]
+2026-10-31 22:37:24,813 INFO [73/360] e4a84aa44efb187e read torch_sum eager N=2097152 cold -> contaminated median 9.96 us 210.6 GB/s reasons=["foreign_cpu 2.43 cores > 2 top=[('root', 1.412), ('radhakrishna.de', 1.003)]"]
+2026-10-31 22:37:29,679 INFO [73/360] e4a84aa44efb187e read torch_sum eager N=2097152 cold -> clean median 9.97 us 210.4 GB/s
+2026-10-31 22:37:34,944 INFO [74/360] 301ddbb465eb4fee read triton_read graph N=8388608 hot -> contaminated median 2.62 us 3204.0 GB/s reasons=["foreign_cpu 3.65 cores > 2 top=[('radhakrishna.de', 3.6370000000000005)]"]
+2026-10-31 22:37:39,977 INFO [74/360] 301ddbb465eb4fee read triton_read graph N=8388608 hot -> clean median 2.62 us 3199.4 GB/s
+2026-10-31 22:37:45,033 INFO [75/360] 902841df07529c3f read torch_sum graph N=134217728 hot -> clean median 156.36 us 858.4 GB/s
+2026-10-31 22:37:49,867 INFO [76/360] 0454e2c9dea9d89e write torch_fill_ graph N=536870912 hot -> contaminated median 602.13 us 891.6 GB/s reasons=["foreign_cpu 3.01 cores > 2 top=[('radhakrishna.de', 2.963)]", "foreign_cpu 2.40 cores > 2 top=[('radhakrishna.de', 2.3569999999999998)]"]
+2026-10-31 22:37:54,883 INFO [76/360] 0454e2c9dea9d89e write torch_fill_ graph N=536870912 hot -> clean median 602.13 us 891.6 GB/s
+2026-10-31 22:37:57,443 INFO waiting 30s: foreign_cpu 2.26 cores >= 2 top=[('radhakrishna.de', 1.7160000000000002), ('root', 0.503)]
+2026-10-31 22:38:31,069 INFO [77/360] 389f78a4d403c7f3 write torch_fill_ isolated N=134217728 cold -> contaminated median 152.42 us 880.6 GB/s reasons=["foreign_cpu 2.57 cores > 2 top=[('radhakrishna.de', 1.0070000000000001), ('root', 0.937), ('prometheus', 0.578)]"]
+2026-10-31 22:38:35,893 INFO [77/360] 389f78a4d403c7f3 write torch_fill_ isolated N=134217728 cold -> contaminated median 152.45 us 880.4 GB/s reasons=["foreign_cpu 3.76 cores > 2 top=[('radhakrishna.de', 3.6550000000000002), ('root', 0.105)]"]
+2026-10-31 22:38:39,877 INFO [77/360] 389f78a4d403c7f3 write torch_fill_ isolated N=134217728 cold -> clean median 152.38 us 880.8 GB/s
+2026-10-31 22:38:44,864 INFO [78/360] 235722905d6f6d75 read triton_read eager N=536870912 hot -> contaminated median 604.04 us 888.8 GB/s reasons=["foreign_cpu 2.53 cores > 2 top=[('radhakrishna.de', 2.5)]", "foreign_cpu 2.36 cores > 2 top=[('radhakrishna.de', 2.3259999999999996)]"]
+2026-10-31 22:38:49,814 INFO [78/360] 235722905d6f6d75 read triton_read eager N=536870912 hot -> clean median 604.03 us 888.8 GB/s
+2026-10-31 22:38:54,810 INFO [79/360] d4cec0dc7409128f read triton_read graph N=134217728 cold -> clean median 151.88 us 883.7 GB/s
+2026-10-31 22:38:59,898 INFO [80/360] 7d56d4e0324b903c read torch_sum graph N=268435456 cold -> contaminated median 306.95 us 874.5 GB/s reasons=["foreign_cpu 2.78 cores > 2 top=[('radhakrishna.de', 2.765)]"]
+2026-10-31 22:39:05,181 INFO [80/360] 7d56d4e0324b903c read torch_sum graph N=268435456 cold -> clean median 306.96 us 874.5 GB/s
+2026-10-31 22:39:08,616 INFO waiting 30s: foreign_cpu 2.03 cores >= 2 top=[('radhakrishna.de', 1.6110000000000002), ('root', 0.363)]
+2026-10-31 22:39:43,098 INFO [81/360] 3538fc89e8823710 read triton_read eager N=1048576 hot -> clean median 9.59 us 109.8 GB/s
+2026-10-31 22:39:49,156 INFO [82/360] 36d7b09824993b26 copy torch_copy_ graph N=524288 cold -> clean median 2.19 us 479.1 GB/s
+2026-10-31 22:39:54,015 INFO [83/360] 2f0d4eedd8620a4c copy torch_copy_ isolated N=67108864 cold -> clean median 171.26 us 783.7 GB/s
+2026-10-31 22:40:00,599 INFO [84/360] 8174c751aeaa7d8c copy torch_copy_ graph N=4294967296 cold -> contaminated median 10567.09 us 812.9 GB/s reasons=["foreign_cpu 2.79 cores > 2 top=[('prometheus', 1.639), ('radhakrishna.de', 1.0190000000000001), ('messagebus', 0.066)]", 'canary_after 780.12 < 784.17 GB/s']
+2026-10-31 22:40:07,826 INFO [84/360] 8174c751aeaa7d8c copy torch_copy_ graph N=4294967296 cold -> contaminated median 10556.32 us 813.7 GB/s reasons=['canary_after 780.55 < 784.17 GB/s']
+2026-10-31 22:40:14,613 INFO [84/360] 8174c751aeaa7d8c copy torch_copy_ graph N=4294967296 cold -> contaminated median 10556.21 us 813.7 GB/s reasons=["foreign_cpu 2.88 cores > 2 top=[('radhakrishna.de', 2.832)]", "foreign_cpu 2.53 cores > 2 top=[('radhakrishna.de', 2.4850000000000003)]", 'canary_after 780.06 < 784.17 GB/s']
+2026-10-31 22:40:21,621 INFO [84/360] 8174c751aeaa7d8c copy torch_copy_ graph N=4294967296 cold -> contaminated median 10555.98 us 813.8 GB/s reasons=["foreign_cpu 2.48 cores > 2 top=[('radhakrishna.de', 2.4459999999999997)]", "foreign_cpu 2.62 cores > 2 top=[('radhakrishna.de', 2.568)]", 'canary_after 780.59 < 784.17 GB/s']
+2026-10-31 22:40:28,606 INFO [84/360] 8174c751aeaa7d8c copy torch_copy_ graph N=4294967296 cold -> contaminated median 10560.50 us 813.4 GB/s reasons=["foreign_cpu 2.24 cores > 2 top=[('radhakrishna.de', 2.21)]", "foreign_cpu 2.29 cores > 2 top=[('radhakrishna.de', 2.2289999999999996)]", 'canary_after 780.03 < 784.17 GB/s']
+2026-10-31 22:40:35,832 INFO [84/360] 8174c751aeaa7d8c copy torch_copy_ graph N=4294967296 cold -> unclean_exhausted median 10565.49 us 813.0 GB/s reasons=["foreign_cpu 3.22 cores > 2 top=[('radhakrishna.de', 3.167)]", 'canary_after 780.21 < 784.17 GB/s']
+2026-10-31 22:40:40,916 INFO [85/360] 9d0eefaf19471827 write torch_fill_ eager N=524288 cold -> clean median 4.67 us 112.2 GB/s
+2026-10-31 22:40:45,948 INFO [86/360] 936399369fcd0cd0 read torch_sum eager N=134217728 hot -> clean median 156.14 us 859.6 GB/s
+2026-10-31 22:40:51,425 INFO [87/360] aa0cbd51feb22a26 copy torch_copy_ graph N=2147483648 cold -> contaminated median 5301.95 us 810.1 GB/s reasons=["foreign_cpu 3.83 cores > 2 top=[('radhakrishna.de', 3.7799999999999994)]", 'canary_after 780.24 < 784.17 GB/s']
+2026-10-31 22:40:57,340 INFO [87/360] aa0cbd51feb22a26 copy torch_copy_ graph N=2147483648 cold -> contaminated median 5307.60 us 809.2 GB/s reasons=['canary_after 780.30 < 784.17 GB/s']
+2026-10-31 22:41:03,433 INFO [87/360] aa0cbd51feb22a26 copy torch_copy_ graph N=2147483648 cold -> contaminated median 5301.06 us 810.2 GB/s reasons=['canary_after 780.06 < 784.17 GB/s']
+2026-10-31 22:41:09,328 INFO [87/360] aa0cbd51feb22a26 copy torch_copy_ graph N=2147483648 cold -> contaminated median 5299.90 us 810.4 GB/s reasons=['canary_after 779.95 < 784.17 GB/s']
+2026-10-31 22:41:15,416 INFO [87/360] aa0cbd51feb22a26 copy torch_copy_ graph N=2147483648 cold -> contaminated median 5298.54 us 810.6 GB/s reasons=["foreign_cpu 4.00 cores > 2 top=[('radhakrishna.de', 3.2349999999999994), ('root', 0.698)]", 'canary_after 780.03 < 784.17 GB/s']
+2026-10-31 22:41:21,328 INFO [87/360] aa0cbd51feb22a26 copy torch_copy_ graph N=2147483648 cold -> unclean_exhausted median 5300.48 us 810.3 GB/s reasons=['canary_after 780.63 < 784.17 GB/s']
+2026-10-31 22:41:25,972 INFO [88/360] fb70e38d20b84de7 read torch_sum isolated N=134217728 hot -> clean median 164.22 us 817.3 GB/s
+2026-10-31 22:41:29,851 INFO [89/360] 3d13c475324d5f5b read torch_sum isolated N=33554432 cold -> contaminated median 51.17 us 655.8 GB/s reasons=["foreign_cpu 2.39 cores > 2 top=[('radhakrishna.de', 2.335)]", "foreign_cpu 2.52 cores > 2 top=[('radhakrishna.de', 2.4879999999999995)]"]
+2026-10-31 22:41:33,744 INFO [89/360] 3d13c475324d5f5b read torch_sum isolated N=33554432 cold -> clean median 50.94 us 658.7 GB/s
+2026-10-31 22:41:39,035 INFO [90/360] 916be3fe2dcf7948 read torch_sum isolated N=2147483648 hot -> contaminated median 2424.83 us 885.6 GB/s reasons=["foreign_cpu 3.10 cores > 2 top=[('radhakrishna.de', 3.056)]", "foreign_cpu 2.07 cores > 2 top=[('radhakrishna.de', 1.987)]"]
+2026-10-31 22:41:43,868 INFO [90/360] 916be3fe2dcf7948 read torch_sum isolated N=2147483648 hot -> contaminated median 2424.70 us 885.7 GB/s reasons=['canary_after 780.10 < 784.17 GB/s']
+2026-10-31 22:41:46,460 INFO waiting 30s: foreign_cpu 2.10 cores >= 2 top=[('radhakrishna.de', 1.8860000000000001), ('root', 0.147)]
+2026-10-31 22:42:21,150 INFO [90/360] 916be3fe2dcf7948 read torch_sum isolated N=2147483648 hot -> clean median 2424.93 us 885.6 GB/s
+2026-10-31 22:42:28,059 INFO [91/360] 393b3bc88972d8d7 read torch_sum graph N=4294967296 hot -> contaminated median 4826.18 us 889.9 GB/s reasons=['canary_after 780.64 < 784.17 GB/s']
+2026-10-31 22:42:33,990 INFO [91/360] 393b3bc88972d8d7 read torch_sum graph N=4294967296 hot -> contaminated median 4826.14 us 889.9 GB/s reasons=["foreign_cpu 3.16 cores > 2 top=[('radhakrishna.de', 3.065)]", 'canary_after 780.70 < 784.17 GB/s']
+2026-10-31 22:42:40,127 INFO [91/360] 393b3bc88972d8d7 read torch_sum graph N=4294967296 hot -> contaminated median 4826.18 us 889.9 GB/s reasons=["foreign_cpu 3.08 cores > 2 top=[('radhakrishna.de', 3.044)]", 'canary_after 780.23 < 784.17 GB/s']
+2026-10-31 22:42:47,105 INFO [91/360] 393b3bc88972d8d7 read torch_sum graph N=4294967296 hot -> contaminated median 4826.20 us 889.9 GB/s reasons=["foreign_cpu 2.70 cores > 2 top=[('radhakrishna.de', 2.684)]", 'canary_after 780.35 < 784.17 GB/s']
+2026-10-31 22:42:54,079 INFO [91/360] 393b3bc88972d8d7 read torch_sum graph N=4294967296 hot -> contaminated median 4826.22 us 889.9 GB/s reasons=['canary_after 780.23 < 784.17 GB/s']
+2026-10-31 22:43:01,052 INFO [91/360] 393b3bc88972d8d7 read torch_sum graph N=4294967296 hot -> unclean_exhausted median 4826.21 us 889.9 GB/s reasons=["foreign_cpu 2.14 cores > 2 top=[('radhakrishna.de', 1.015), ('prometheus', 0.968)]", 'canary_after 780.15 < 784.17 GB/s']
+2026-10-31 22:43:06,812 INFO [92/360] 8ca0d5c9e090839f read triton_read graph N=16777216 cold -> clean median 20.04 us 837.2 GB/s
+2026-10-31 22:43:11,793 INFO [93/360] 52b4d34c34db4b5e copy torch_copy_ eager N=1048576 hot -> contaminated median 5.53 us 379.5 GB/s reasons=["foreign_cpu 3.30 cores > 2 top=[('radhakrishna.de', 3.255)]"]
+2026-10-31 22:43:16,844 INFO [93/360] 52b4d34c34db4b5e copy torch_copy_ eager N=1048576 hot -> clean median 5.52 us 379.8 GB/s
+2026-10-31 22:43:20,899 INFO [94/360] 2fa7ffce41fadff0 read triton_read isolated N=4194304 cold -> clean median 19.36 us 216.9 GB/s
+2026-10-31 22:43:26,330 INFO [95/360] ffd93ce5efea1527 read triton_read isolated N=4294967296 cold -> contaminated median 4832.11 us 888.8 GB/s reasons=['canary_after 779.70 < 784.17 GB/s']
+2026-10-31 22:43:32,380 INFO [95/360] ffd93ce5efea1527 read triton_read isolated N=4294967296 cold -> contaminated median 4833.04 us 888.7 GB/s reasons=["foreign_cpu 2.64 cores > 2 top=[('prometheus', 1.0070000000000001), ('radhakrishna.de', 0.991), ('root', 0.55)]", 'canary_after 779.94 < 784.17 GB/s']
+2026-10-31 22:43:38,428 INFO [95/360] ffd93ce5efea1527 read triton_read isolated N=4294967296 cold -> contaminated median 4832.43 us 888.8 GB/s reasons=['canary_after 780.01 < 784.17 GB/s']
+2026-10-31 22:43:44,481 INFO [95/360] ffd93ce5efea1527 read triton_read isolated N=4294967296 cold -> contaminated median 4833.66 us 888.6 GB/s reasons=["foreign_cpu 3.15 cores > 2 top=[('radhakrishna.de', 3.099)]", 'canary_after 780.15 < 784.17 GB/s']
+2026-10-31 22:43:50,531 INFO [95/360] ffd93ce5efea1527 read triton_read isolated N=4294967296 cold -> contaminated median 4833.50 us 888.6 GB/s reasons=["foreign_cpu 2.79 cores > 2 top=[('radhakrishna.de', 2.748)]", 'canary_after 779.39 < 784.17 GB/s']
+2026-10-31 22:43:56,379 INFO [95/360] ffd93ce5efea1527 read triton_read isolated N=4294967296 cold -> unclean_exhausted median 4833.31 us 888.6 GB/s reasons=['canary_after 780.32 < 784.17 GB/s']
+2026-10-31 22:44:00,858 INFO [96/360] 058661c85c2355c1 read triton_read isolated N=8388608 cold -> contaminated median 21.31 us 393.8 GB/s reasons=["foreign_cpu 2.42 cores > 2 top=[('prometheus', 1.2690000000000001), ('radhakrishna.de', 1.005), ('messagebus', 0.053)]"]
+2026-10-31 22:44:04,919 INFO [96/360] 058661c85c2355c1 read triton_read isolated N=8388608 cold -> clean median 21.28 us 394.4 GB/s
+2026-10-31 22:44:08,791 INFO [97/360] 8383e3c5f1c718fe write torch_fill_ isolated N=33554432 cold -> clean median 39.01 us 860.2 GB/s
+2026-10-31 22:44:14,080 INFO [98/360] 15fa4c7564be2dff write torch_fill_ graph N=1048576 hot -> contaminated median 0.98 us 1065.5 GB/s reasons=["foreign_cpu 3.44 cores > 2 top=[('radhakrishna.de', 3.404)]"]
+2026-10-31 22:44:19,167 INFO [98/360] 15fa4c7564be2dff write torch_fill_ graph N=1048576 hot -> clean median 0.98 us 1066.6 GB/s
+2026-10-31 22:44:23,766 INFO [99/360] 5a27eec6188a6bf8 read triton_read isolated N=1048576 hot -> clean median 18.94 us 55.6 GB/s
+2026-10-31 22:44:29,014 INFO [100/360] 8c38e3b673e9509a read triton_read graph N=67108864 hot -> clean median 14.16 us 4740.6 GB/s
+2026-10-31 22:44:31,626 INFO waiting 30s: foreign_cpu 2.29 cores >= 2 top=[('radhakrishna.de', 1.617), ('prometheus', 0.33), ('root', 0.269)]
+2026-10-31 22:45:06,180 INFO [101/360] e0d19453b4722f1f write torch_fill_ graph N=4194304 cold -> clean median 4.74 us 884.1 GB/s
+2026-10-31 22:45:10,888 INFO [102/360] 4799cedce0887fed copy torch_copy_ graph N=16777216 cold -> contaminated median 41.44 us 809.6 GB/s reasons=["foreign_cpu 3.37 cores > 2 top=[('radhakrishna.de', 3.319)]"]
+2026-10-31 22:45:16,001 INFO [102/360] 4799cedce0887fed copy torch_copy_ graph N=16777216 cold -> clean median 40.65 us 825.4 GB/s
+2026-10-31 22:45:20,908 INFO [103/360] af4a5cd7b411db05 read torch_sum eager N=16777216 cold -> clean median 23.98 us 699.7 GB/s
+2026-10-31 22:45:26,012 INFO [104/360] 17ea67b57e57d3e3 read triton_read graph N=67108864 cold -> clean median 76.53 us 877.0 GB/s
+2026-10-31 22:45:30,826 INFO [105/360] 8e2baf805511cc9a write torch_fill_ eager N=8388608 hot -> contaminated median 4.72 us 1777.8 GB/s reasons=["foreign_cpu 2.19 cores > 2 top=[('prometheus', 1.036), ('radhakrishna.de', 1.002)]"]
+2026-10-31 22:45:35,816 INFO [105/360] 8e2baf805511cc9a write torch_fill_ eager N=8388608 hot -> contaminated median 4.73 us 1772.3 GB/s reasons=["foreign_cpu 3.19 cores > 2 top=[('radhakrishna.de', 3.146)]", "foreign_cpu 2.92 cores > 2 top=[('root', 1.881), ('radhakrishna.de', 0.978)]"]
+2026-10-31 22:45:40,849 INFO [105/360] 8e2baf805511cc9a write torch_fill_ eager N=8388608 hot -> clean median 4.73 us 1772.8 GB/s
+2026-10-31 22:45:44,810 INFO [106/360] 8134ccff659707f6 read triton_read isolated N=262144 hot -> clean median 19.01 us 14.0 GB/s
+2026-10-31 22:45:50,458 INFO [107/360] d56b04c972a3de1b read torch_sum eager N=2147483648 cold -> contaminated median 2412.93 us 890.0 GB/s reasons=["foreign_cpu 2.23 cores > 2 top=[('radhakrishna.de', 2.21)]", "foreign_cpu 4.32 cores > 2 top=[('radhakrishna.de', 4.180000000000001)]", 'canary_after 780.30 < 784.17 GB/s']
+2026-10-31 22:45:56,568 INFO [107/360] d56b04c972a3de1b read torch_sum eager N=2147483648 cold -> contaminated median 2412.97 us 890.0 GB/s reasons=['canary_after 780.37 < 784.17 GB/s']
+2026-10-31 22:46:02,431 INFO [107/360] d56b04c972a3de1b read torch_sum eager N=2147483648 cold -> contaminated median 2412.93 us 890.0 GB/s reasons=["foreign_cpu 2.16 cores > 2 top=[('prometheus', 1.078), ('radhakrishna.de', 1.0)]", 'canary_after 779.90 < 784.17 GB/s']
+2026-10-31 22:46:08,494 INFO [107/360] d56b04c972a3de1b read torch_sum eager N=2147483648 cold -> contaminated median 2412.86 us 890.0 GB/s reasons=["foreign_cpu 4.05 cores > 2 top=[('radhakrishna.de', 4.018)]", "foreign_cpu 2.81 cores > 2 top=[('root', 1.804), ('radhakrishna.de', 1.0090000000000001)]", 'canary_after 780.68 < 784.17 GB/s']
+2026-10-31 22:46:14,559 INFO [107/360] d56b04c972a3de1b read torch_sum eager N=2147483648 cold -> contaminated median 2412.95 us 890.0 GB/s reasons=["foreign_cpu 2.03 cores > 2 top=[('radhakrishna.de', 1.9709999999999996)]", "foreign_cpu 2.94 cores > 2 top=[('radhakrishna.de', 2.904)]", 'canary_after 779.85 < 784.17 GB/s']
+2026-10-31 22:46:20,418 INFO [107/360] d56b04c972a3de1b read torch_sum eager N=2147483648 cold -> unclean_exhausted median 2412.97 us 890.0 GB/s reasons=['canary_after 780.21 < 784.17 GB/s']
+2026-10-31 22:46:27,170 INFO [108/360] 9a786e1e02e1a0ae read triton_read graph N=4294967296 hot -> contaminated median 4814.78 us 892.0 GB/s reasons=['canary_after 779.66 < 784.17 GB/s']
+2026-10-31 22:46:33,081 INFO [108/360] 9a786e1e02e1a0ae read triton_read graph N=4294967296 hot -> contaminated median 4814.78 us 892.0 GB/s reasons=["foreign_cpu 2.21 cores > 2 top=[('prometheus', 0.993), ('radhakrishna.de', 0.993), ('root', 0.11199999999999999)]", 'canary_after 780.19 < 784.17 GB/s']
+2026-10-31 22:46:39,193 INFO [108/360] 9a786e1e02e1a0ae read triton_read graph N=4294967296 hot -> contaminated median 4814.66 us 892.1 GB/s reasons=["foreign_cpu 3.27 cores > 2 top=[('radhakrishna.de', 3.2230000000000003)]", 'canary_after 779.79 < 784.17 GB/s']
+2026-10-31 22:46:46,143 INFO [108/360] 9a786e1e02e1a0ae read triton_read graph N=4294967296 hot -> contaminated median 4814.72 us 892.1 GB/s reasons=["foreign_cpu 2.92 cores > 2 top=[('radhakrishna.de', 2.8840000000000003)]", 'canary_after 780.12 < 784.17 GB/s']
+2026-10-31 22:46:52,051 INFO [108/360] 9a786e1e02e1a0ae read triton_read graph N=4294967296 hot -> contaminated median 4814.76 us 892.0 GB/s reasons=['canary_after 779.95 < 784.17 GB/s']
+2026-10-31 22:46:58,159 INFO [108/360] 9a786e1e02e1a0ae read triton_read graph N=4294967296 hot -> unclean_exhausted median 4814.80 us 892.0 GB/s reasons=['canary_after 780.01 < 784.17 GB/s']
+2026-10-31 22:47:03,256 INFO [109/360] 9968fa6170b9afc7 read torch_sum graph N=1073741824 cold -> contaminated median 1209.59 us 887.7 GB/s reasons=["foreign_cpu 3.68 cores > 2 top=[('radhakrishna.de', 3.6160000000000005)]"]
+2026-10-31 22:47:09,364 INFO [109/360] 9968fa6170b9afc7 read torch_sum graph N=1073741824 cold -> clean median 1209.58 us 887.7 GB/s
+2026-10-31 22:47:13,787 INFO [110/360] cb10c5429971a126 write torch_fill_ isolated N=4194304 cold -> clean median 13.02 us 322.0 GB/s
+2026-10-31 22:47:17,832 INFO [111/360] d86689a28bce1c43 write torch_fill_ isolated N=8388608 cold -> clean median 13.65 us 614.6 GB/s
+2026-10-31 22:47:23,041 INFO [112/360] 117fb70a5c4d20ab read torch_sum eager N=536870912 hot -> clean median 607.32 us 884.0 GB/s
+2026-10-31 22:47:27,979 INFO [113/360] cdf691fe4cbe1cc4 copy torch_copy_ isolated N=536870912 cold -> contaminated median 1347.92 us 796.6 GB/s reasons=["foreign_cpu 3.40 cores > 2 top=[('radhakrishna.de', 3.356)]"]
+2026-10-31 22:47:32,927 INFO [113/360] cdf691fe4cbe1cc4 copy torch_copy_ isolated N=536870912 cold -> clean median 1348.69 us 796.1 GB/s
+2026-10-31 22:47:36,904 INFO [114/360] beceef1d28df4881 read torch_sum isolated N=2097152 hot -> clean median 18.83 us 111.4 GB/s
+2026-10-31 22:47:40,907 INFO [115/360] 3abaa22321b678ce read torch_sum isolated N=33554432 hot -> clean median 19.18 us 1749.1 GB/s
+2026-10-31 22:47:46,019 INFO [116/360] 83b8fa464b9e9180 read triton_read isolated N=1073741824 hot -> clean median 1217.18 us 882.2 GB/s
+2026-10-31 22:47:49,843 INFO [117/360] d8c77f9227a8ebd9 write torch_fill_ isolated N=16777216 cold -> clean median 20.13 us 833.5 GB/s
+2026-10-31 22:47:55,462 INFO [118/360] 5d6b9ea3e839454d write torch_fill_ graph N=2147483648 cold -> contaminated median 2408.29 us 891.7 GB/s reasons=['canary_after 779.95 < 784.17 GB/s']
+2026-10-31 22:48:01,493 INFO [118/360] 5d6b9ea3e839454d write torch_fill_ graph N=2147483648 cold -> contaminated median 2408.26 us 891.7 GB/s reasons=["foreign_cpu 2.70 cores > 2 top=[('radhakrishna.de', 2.669)]", "foreign_cpu 2.08 cores > 2 top=[('radhakrishna.de', 1.001), ('prometheus', 0.9520000000000001)]", 'canary_after 780.24 < 784.17 GB/s']
+2026-10-31 22:48:07,527 INFO [118/360] 5d6b9ea3e839454d write torch_fill_ graph N=2147483648 cold -> contaminated median 2408.30 us 891.7 GB/s reasons=["foreign_cpu 2.60 cores > 2 top=[('radhakrishna.de', 2.5660000000000003)]", 'canary_after 780.46 < 784.17 GB/s']
+2026-10-31 22:48:13,576 INFO [118/360] 5d6b9ea3e839454d write torch_fill_ graph N=2147483648 cold -> clean median 2408.34 us 891.7 GB/s
+2026-10-31 22:48:18,850 INFO [119/360] 68ad2301dd404c2e copy torch_copy_ graph N=134217728 hot -> clean median 335.45 us 800.2 GB/s
+2026-10-31 22:48:25,555 INFO [120/360] 7219766b9c64d7c8 copy torch_copy_ isolated N=4294967296 hot -> contaminated median 10736.86 us 800.0 GB/s reasons=["foreign_cpu 3.25 cores > 2 top=[('radhakrishna.de', 3.2070000000000003)]", 'canary_after 779.76 < 784.17 GB/s']
+2026-10-31 22:48:32,682 INFO [120/360] 7219766b9c64d7c8 copy torch_copy_ isolated N=4294967296 hot -> contaminated median 10725.47 us 800.9 GB/s reasons=["foreign_cpu 2.58 cores > 2 top=[('prometheus', 1.402), ('radhakrishna.de', 0.9990000000000001), ('root', 0.064)]", "foreign_cpu 3.40 cores > 2 top=[('radhakrishna.de', 3.3840000000000003)]", 'canary_after 780.08 < 784.17 GB/s']
+2026-10-31 22:48:39,603 INFO [120/360] 7219766b9c64d7c8 copy torch_copy_ isolated N=4294967296 hot -> contaminated median 10715.38 us 801.6 GB/s reasons=['canary_after 780.28 < 784.17 GB/s']
+2026-10-31 22:48:46,507 INFO [120/360] 7219766b9c64d7c8 copy torch_copy_ isolated N=4294967296 hot -> contaminated median 10707.87 us 802.2 GB/s reasons=['canary_after 780.17 < 784.17 GB/s']
+2026-10-31 22:48:53,633 INFO [120/360] 7219766b9c64d7c8 copy torch_copy_ isolated N=4294967296 hot -> contaminated median 10714.80 us 801.7 GB/s reasons=['canary_after 780.23 < 784.17 GB/s']
+2026-10-31 22:48:56,661 INFO waiting 30s: foreign_cpu 2.03 cores >= 2 top=[('radhakrishna.de', 1.986)]
+2026-10-31 22:49:32,778 INFO [120/360] 7219766b9c64d7c8 copy torch_copy_ isolated N=4294967296 hot -> unclean_exhausted median 10719.20 us 801.4 GB/s reasons=["foreign_cpu 2.27 cores > 2 top=[('prometheus', 1.151), ('radhakrishna.de', 0.9890000000000001)]", 'canary_after 779.90 < 784.17 GB/s']
+2026-10-31 22:49:37,245 INFO [121/360] 166964626b31be51 read triton_read isolated N=268435456 hot -> contaminated median 313.12 us 857.3 GB/s reasons=["foreign_cpu 3.25 cores > 2 top=[('radhakrishna.de', 3.2060000000000004)]"]
+2026-10-31 22:49:41,399 INFO [121/360] 166964626b31be51 read triton_read isolated N=268435456 hot -> clean median 313.06 us 857.5 GB/s
+2026-10-31 22:49:47,049 INFO [122/360] 39031ad7405f1a86 write torch_fill_ eager N=1048576 cold -> clean median 4.72 us 222.3 GB/s
+2026-10-31 22:49:51,841 INFO [123/360] 0de86db47147dc76 read torch_sum eager N=8388608 hot -> contaminated median 9.98 us 840.5 GB/s reasons=["foreign_cpu 2.18 cores > 2 top=[('radhakrishna.de', 2.0900000000000003), ('root', 0.059000000000000004)]"]
+2026-10-31 22:49:56,871 INFO [123/360] 0de86db47147dc76 read torch_sum eager N=8388608 hot -> clean median 9.96 us 841.9 GB/s
+2026-10-31 22:50:00,848 INFO [124/360] 36a42f449a82a41c copy torch_copy_ isolated N=262144 hot -> contaminated median 14.08 us 37.2 GB/s reasons=["foreign_cpu 4.21 cores > 2 top=[('radhakrishna.de', 3.6670000000000003), ('prometheus', 0.45399999999999996)]", "foreign_cpu 2.04 cores > 2 top=[('radhakrishna.de', 1.0190000000000001), ('prometheus', 0.894), ('messagebus', 0.062)]"]
+2026-10-31 22:50:04,820 INFO [124/360] 36a42f449a82a41c copy torch_copy_ isolated N=262144 hot -> clean median 13.89 us 37.8 GB/s
+2026-10-31 22:50:10,313 INFO [125/360] 345ceac77ffbb2d7 read triton_read graph N=1073741824 hot -> contaminated median 1205.00 us 891.1 GB/s reasons=["foreign_cpu 2.57 cores > 2 top=[('radhakrishna.de', 2.5170000000000003)]"]
+2026-10-31 22:50:16,420 INFO [125/360] 345ceac77ffbb2d7 read triton_read graph N=1073741824 hot -> contaminated median 1204.94 us 891.1 GB/s reasons=["foreign_cpu 2.90 cores > 2 top=[('radhakrishna.de', 2.835)]", "foreign_cpu 2.13 cores > 2 top=[('radhakrishna.de', 2.0999999999999996)]"]
+2026-10-31 22:50:22,326 INFO [125/360] 345ceac77ffbb2d7 read triton_read graph N=1073741824 hot -> clean median 1204.98 us 891.1 GB/s
+2026-10-31 22:50:28,008 INFO [126/360] ad9660ff07e9bb47 write torch_fill_ eager N=33554432 cold -> clean median 37.63 us 891.6 GB/s
+2026-10-31 22:50:33,012 INFO [127/360] 85fb4d4b4d4cfa05 copy torch_copy_ eager N=33554432 cold -> contaminated median 83.08 us 807.8 GB/s reasons=["foreign_cpu 2.35 cores > 2 top=[('radhakrishna.de', 2.317)]"]
+2026-10-31 22:50:38,036 INFO [127/360] 85fb4d4b4d4cfa05 copy torch_copy_ eager N=33554432 cold -> clean median 83.09 us 807.7 GB/s
+2026-10-31 22:50:41,783 INFO [128/360] 0a32f94df24f5f66 write torch_fill_ isolated N=524288 hot -> clean median 13.06 us 40.2 GB/s
+2026-10-31 22:50:46,818 INFO [129/360] 534323fe1cb8b356 copy torch_copy_ eager N=262144 hot -> clean median 5.48 us 95.7 GB/s
+2026-10-31 22:50:50,875 INFO [130/360] 7135b2d12a4d3e4e read torch_sum isolated N=4194304 cold -> clean median 19.10 us 219.6 GB/s
+2026-10-31 22:50:56,134 INFO [131/360] 8221e25d00443782 read torch_sum graph N=536870912 hot -> contaminated median 607.58 us 883.6 GB/s reasons=["foreign_cpu 4.08 cores > 2 top=[('radhakrishna.de', 4.062)]"]
+2026-10-31 22:51:01,193 INFO [131/360] 8221e25d00443782 read torch_sum graph N=536870912 hot -> contaminated median 607.59 us 883.6 GB/s reasons=["foreign_cpu 2.19 cores > 2 top=[('prometheus', 1.125), ('radhakrishna.de', 0.982)]"]
+2026-10-31 22:51:06,051 INFO [131/360] 8221e25d00443782 read torch_sum graph N=536870912 hot -> contaminated median 607.56 us 883.7 GB/s reasons=["foreign_cpu 3.15 cores > 2 top=[('radhakrishna.de', 3.0989999999999998)]"]
+2026-10-31 22:51:11,128 INFO [131/360] 8221e25d00443782 read torch_sum graph N=536870912 hot -> clean median 607.58 us 883.6 GB/s
+2026-10-31 22:51:17,901 INFO [132/360] 5ebf06eb9add177b copy torch_copy_ eager N=4294967296 cold -> contaminated median 10687.46 us 803.7 GB/s reasons=['canary_after 779.76 < 784.17 GB/s']
+2026-10-31 22:51:24,879 INFO [132/360] 5ebf06eb9add177b copy torch_copy_ eager N=4294967296 cold -> contaminated median 10705.20 us 802.4 GB/s reasons=['canary_after 780.37 < 784.17 GB/s']
+2026-10-31 22:51:31,839 INFO [132/360] 5ebf06eb9add177b copy torch_copy_ eager N=4294967296 cold -> contaminated median 10702.45 us 802.6 GB/s reasons=["foreign_cpu 2.73 cores > 2 top=[('radhakrishna.de', 2.658)]", "foreign_cpu 2.32 cores > 2 top=[('prometheus', 1.2109999999999999), ('radhakrishna.de', 1.001)]", 'canary_after 780.28 < 784.17 GB/s']
+2026-10-31 22:51:38,819 INFO [132/360] 5ebf06eb9add177b copy torch_copy_ eager N=4294967296 cold -> contaminated median 10696.38 us 803.1 GB/s reasons=["foreign_cpu 4.04 cores > 2 top=[('radhakrishna.de', 4.010000000000001)]", 'canary_after 780.64 < 784.17 GB/s']
+2026-10-31 22:51:45,778 INFO [132/360] 5ebf06eb9add177b copy torch_copy_ eager N=4294967296 cold -> contaminated median 10722.96 us 801.1 GB/s reasons=["foreign_cpu 3.81 cores > 2 top=[('radhakrishna.de', 3.7619999999999996)]", 'canary_after 779.99 < 784.17 GB/s']
+2026-10-31 22:51:53,202 INFO [132/360] 5ebf06eb9add177b copy torch_copy_ eager N=4294967296 cold -> unclean_exhausted median 10709.10 us 802.1 GB/s reasons=["foreign_cpu 2.91 cores > 2 top=[('radhakrishna.de', 2.85)]", 'canary_after 780.28 < 784.17 GB/s']
+2026-10-31 22:51:57,013 INFO [133/360] f0ddd66e5eaf49e1 read torch_sum isolated N=262144 cold -> clean median 17.82 us 14.7 GB/s
+2026-10-31 22:52:00,774 INFO [134/360] 047605197b022fd0 read triton_read isolated N=4194304 hot -> contaminated median 18.78 us 223.5 GB/s reasons=["foreign_cpu 4.51 cores > 2 top=[('radhakrishna.de', 2.953), ('prometheus', 1.396), ('messagebus', 0.062)]"]
+2026-10-31 22:52:04,975 INFO [134/360] 047605197b022fd0 read triton_read isolated N=4194304 hot -> clean median 18.88 us 222.4 GB/s
+2026-10-31 22:52:09,170 INFO [135/360] 0f06bdfaf1b098b2 write torch_fill_ isolated N=134217728 hot -> contaminated median 152.32 us 881.2 GB/s reasons=["foreign_cpu 3.90 cores > 2 top=[('radhakrishna.de', 3.6250000000000004), ('root', 0.242)]"]
+2026-10-31 22:52:13,134 INFO [135/360] 0f06bdfaf1b098b2 write torch_fill_ isolated N=134217728 hot -> clean median 152.38 us 880.8 GB/s
+2026-10-31 22:52:17,974 INFO [136/360] 4cfca7635800dfb0 read triton_read eager N=8388608 hot -> contaminated median 9.67 us 867.9 GB/s reasons=["foreign_cpu 2.11 cores > 2 top=[('radhakrishna.de', 2.076)]", "foreign_cpu 3.45 cores > 2 top=[('radhakrishna.de', 3.338)]"]
+2026-10-31 22:52:23,034 INFO [136/360] 4cfca7635800dfb0 read triton_read eager N=8388608 hot -> clean median 9.67 us 867.5 GB/s
+2026-10-31 22:52:27,905 INFO [137/360] cfe08fc3016f44f0 read torch_sum eager N=67108864 cold -> clean median 80.68 us 831.8 GB/s
+2026-10-31 22:52:33,010 INFO [138/360] dd067874fb140f1c read torch_sum graph N=8388608 hot -> contaminated median 6.11 us 1373.7 GB/s reasons=["foreign_cpu 3.93 cores > 2 top=[('radhakrishna.de', 3.8790000000000004)]"]
+2026-10-31 22:52:37,924 INFO [138/360] dd067874fb140f1c read torch_sum graph N=8388608 hot -> clean median 6.11 us 1373.6 GB/s
+2026-10-31 22:52:40,741 INFO waiting 30s: foreign_cpu 2.26 cores >= 2 top=[('radhakrishna.de', 1.6199999999999999), ('root', 0.589)]
+2026-10-31 22:53:12,949 INFO waiting 60s: foreign_cpu 2.52 cores >= 2 top=[('radhakrishna.de', 1.676), ('root', 0.8029999999999999)]
+2026-10-31 22:54:17,418 INFO [139/360] ea4e38c95b58f249 write torch_fill_ eager N=16777216 cold -> contaminated median 18.81 us 891.8 GB/s reasons=["foreign_cpu 3.50 cores > 2 top=[('radhakrishna.de', 3.4859999999999998)]"]
+2026-10-31 22:54:22,980 INFO [139/360] ea4e38c95b58f249 write torch_fill_ eager N=16777216 cold -> clean median 18.81 us 891.8 GB/s
+2026-10-31 22:54:26,950 INFO [140/360] bac28650a224806f copy torch_copy_ isolated N=16777216 hot -> clean median 14.14 us 2372.3 GB/s
+2026-10-31 22:54:32,360 INFO [141/360] ecd7f7968d83ede7 write torch_fill_ eager N=1073741824 hot -> contaminated median 1204.09 us 891.7 GB/s reasons=["foreign_cpu 2.30 cores > 2 top=[('prometheus', 1.1909999999999998), ('radhakrishna.de', 1.004)]", "foreign_cpu 4.99 cores > 2 top=[('radhakrishna.de', 4.988)]"]
+2026-10-31 22:54:38,378 INFO [141/360] ecd7f7968d83ede7 write torch_fill_ eager N=1073741824 hot -> contaminated median 1204.07 us 891.8 GB/s reasons=["foreign_cpu 2.03 cores > 2 top=[('root', 1.092), ('radhakrishna.de', 0.9390000000000001)]"]
+2026-10-31 22:54:44,387 INFO [141/360] ecd7f7968d83ede7 write torch_fill_ eager N=1073741824 hot -> clean median 1204.07 us 891.8 GB/s
+2026-10-31 22:54:50,920 INFO [142/360] c25bae0aead71650 read torch_sum graph N=262144 cold -> contaminated median 10.04 us 26.1 GB/s reasons=["foreign_cpu 2.94 cores > 2 top=[('radhakrishna.de', 2.928)]"]
+2026-10-31 22:54:56,830 INFO [142/360] c25bae0aead71650 read torch_sum graph N=262144 cold -> clean median 10.04 us 26.1 GB/s
+2026-10-31 22:55:01,847 INFO [143/360] 0fde3a1d83582ce1 copy torch_copy_ eager N=4194304 hot -> contaminated median 5.52 us 1519.9 GB/s reasons=["foreign_cpu 2.24 cores > 2 top=[('radhakrishna.de', 0.987), ('prometheus', 0.971), ('root', 0.132)]"]
+2026-10-31 22:55:06,828 INFO [143/360] 0fde3a1d83582ce1 copy torch_copy_ eager N=4194304 hot -> clean median 5.51 us 1522.8 GB/s
+2026-10-31 22:55:11,914 INFO [144/360] 469b531daaab9802 write torch_fill_ eager N=33554432 hot -> clean median 11.10 us 3024.0 GB/s
+2026-10-31 22:55:17,341 INFO [145/360] 2a0539d4eeb838f3 copy torch_copy_ eager N=1073741824 hot -> clean median 2683.75 us 800.2 GB/s
+2026-10-31 22:55:23,107 INFO [146/360] 4dd45e4821d562fa write torch_fill_ graph N=8388608 cold -> clean median 9.42 us 890.7 GB/s
+2026-10-31 22:55:26,953 INFO [147/360] 360886382b4e68a0 write torch_fill_ isolated N=2097152 cold -> clean median 13.02 us 161.0 GB/s
+2026-10-31 22:55:29,770 INFO waiting 30s: foreign_cpu 2.26 cores >= 2 top=[('radhakrishna.de', 1.8849999999999998), ('root', 0.33)]
+2026-10-31 22:56:01,982 INFO waiting 60s: foreign_cpu 2.14 cores >= 2 top=[('radhakrishna.de', 1.6520000000000001), ('prometheus', 0.34700000000000003), ('root', 0.052000000000000005)]
+2026-10-31 22:57:06,502 INFO [148/360] 570467c155c4a2a0 read torch_sum graph N=33554432 hot -> contaminated median 10.33 us 3248.4 GB/s reasons=["foreign_cpu 3.28 cores > 2 top=[('radhakrishna.de', 3.231)]"]
+2026-10-31 22:57:12,036 INFO [148/360] 570467c155c4a2a0 read torch_sum graph N=33554432 hot -> clean median 10.35 us 3242.2 GB/s
+2026-10-31 22:57:14,646 INFO waiting 30s: foreign_cpu 2.01 cores >= 2 top=[('radhakrishna.de', 1.8210000000000002), ('root', 0.12300000000000001)]
+2026-10-31 22:57:48,246 INFO [149/360] 620666ffd74199b0 copy torch_copy_ isolated N=262144 cold -> contaminated median 14.27 us 36.7 GB/s reasons=["foreign_cpu 2.02 cores > 2 top=[('radhakrishna.de', 0.9940000000000001), ('root', 0.988)]"]
+2026-10-31 22:57:51,994 INFO [149/360] 620666ffd74199b0 copy torch_copy_ isolated N=262144 cold -> clean median 14.32 us 36.6 GB/s
+2026-10-31 22:57:56,032 INFO [150/360] b1e3afca8f79a17e copy torch_copy_ isolated N=4194304 cold -> clean median 14.66 us 572.4 GB/s
+2026-10-31 22:58:01,102 INFO [151/360] 5dc27cfd65220f73 read torch_sum eager N=268435456 cold -> contaminated median 306.62 us 875.5 GB/s reasons=["foreign_cpu 2.35 cores > 2 top=[('prometheus', 1.113), ('radhakrishna.de', 1.0), ('messagebus', 0.064)]"]
+2026-10-31 22:58:03,697 INFO waiting 30s: foreign_cpu 2.00 cores >= 2 top=[('radhakrishna.de', 1.9520000000000002)]
+2026-10-31 22:58:38,379 INFO [151/360] 5dc27cfd65220f73 read torch_sum eager N=268435456 cold -> clean median 306.64 us 875.4 GB/s
+2026-10-31 22:58:44,305 INFO [152/360] 17111fb3e23391f9 read triton_read graph N=4194304 cold -> contaminated median 5.99 us 701.4 GB/s reasons=["foreign_cpu 3.68 cores > 2 top=[('radhakrishna.de', 3.6319999999999997)]"]
+2026-10-31 22:58:50,261 INFO [152/360] 17111fb3e23391f9 read triton_read graph N=4194304 cold -> contaminated median 5.99 us 701.4 GB/s reasons=["foreign_cpu 2.29 cores > 2 top=[('radhakrishna.de', 2.259)]"]
+2026-10-31 22:58:55,177 INFO [152/360] 17111fb3e23391f9 read triton_read graph N=4194304 cold -> clean median 5.99 us 701.3 GB/s
+2026-10-31 22:59:00,278 INFO [153/360] b27cc61e1f4a8082 copy torch_copy_ isolated N=1073741824 cold -> contaminated median 2692.35 us 797.6 GB/s reasons=["foreign_cpu 3.44 cores > 2 top=[('radhakrishna.de', 3.423)]"]
+2026-10-31 22:59:06,169 INFO [153/360] b27cc61e1f4a8082 copy torch_copy_ isolated N=1073741824 cold -> contaminated median 2690.43 us 798.2 GB/s reasons=['canary_after 780.54 < 784.17 GB/s']
+2026-10-31 22:59:11,251 INFO [153/360] b27cc61e1f4a8082 copy torch_copy_ isolated N=1073741824 cold -> clean median 2691.62 us 797.8 GB/s
+2026-10-31 22:59:16,084 INFO [154/360] d84bd93d43e7da63 read torch_sum eager N=268435456 hot -> contaminated median 306.67 us 875.3 GB/s reasons=["foreign_cpu 3.84 cores > 2 top=[('radhakrishna.de', 3.7789999999999995)]"]
+2026-10-31 22:59:21,140 INFO [154/360] d84bd93d43e7da63 read torch_sum eager N=268435456 hot -> clean median 306.66 us 875.3 GB/s
+2026-10-31 22:59:26,106 INFO [155/360] 391cf97069a53310 read triton_read eager N=536870912 cold -> clean median 604.01 us 888.8 GB/s
+2026-10-31 22:59:30,077 INFO [156/360] f5cfabdf49e66338 copy torch_copy_ isolated N=33554432 cold -> clean median 87.23 us 769.3 GB/s
+2026-10-31 22:59:32,669 INFO waiting 30s: foreign_cpu 2.21 cores >= 2 top=[('radhakrishna.de', 1.7080000000000002), ('root', 0.445)]
+2026-10-31 23:00:06,056 INFO [157/360] a4e6989bd7bd16c1 copy torch_copy_ isolated N=524288 hot -> clean median 14.08 us 74.5 GB/s
+2026-10-31 23:00:10,390 INFO [158/360] 4863f59bbbca3bed copy torch_copy_ isolated N=134217728 cold -> clean median 338.88 us 792.1 GB/s
+2026-10-31 23:00:16,234 INFO [159/360] 32a49cd58df1e835 write torch_fill_ eager N=134217728 hot -> clean median 150.56 us 891.4 GB/s
+2026-10-31 23:00:20,517 INFO [160/360] 28c5dfbdb359f446 read torch_sum isolated N=268435456 cold -> clean median 314.98 us 852.2 GB/s
+2026-10-31 23:00:26,351 INFO [161/360] 7c01679bee91dbaf copy torch_copy_ graph N=1073741824 hot -> clean median 2653.61 us 809.3 GB/s
+2026-10-31 23:00:32,154 INFO [162/360] 34772af6808b5eb4 read torch_sum graph N=4194304 cold -> contaminated median 9.80 us 428.0 GB/s reasons=["foreign_cpu 2.48 cores > 2 top=[('prometheus', 1.365), ('radhakrishna.de', 1.011), ('messagebus', 0.051)]"]
+2026-10-31 23:00:37,111 INFO [162/360] 34772af6808b5eb4 read torch_sum graph N=4194304 cold -> contaminated median 9.92 us 423.0 GB/s reasons=["foreign_cpu 2.40 cores > 2 top=[('radhakrishna.de', 2.3789999999999996)]"]
+2026-10-31 23:00:42,063 INFO [162/360] 34772af6808b5eb4 read torch_sum graph N=4194304 cold -> contaminated median 9.92 us 422.8 GB/s reasons=["foreign_cpu 2.04 cores > 2 top=[('root', 0.998), ('radhakrishna.de', 0.997)]"]
+2026-10-31 23:00:47,192 INFO [162/360] 34772af6808b5eb4 read torch_sum graph N=4194304 cold -> clean median 9.92 us 422.9 GB/s
+2026-10-31 23:00:52,474 INFO [163/360] ccaa3762e7978fbf read triton_read graph N=524288 cold -> contaminated median 2.01 us 262.8 GB/s reasons=["foreign_cpu 3.27 cores > 2 top=[('radhakrishna.de', 3.221)]"]
+2026-10-31 23:00:58,332 INFO [163/360] ccaa3762e7978fbf read triton_read graph N=524288 cold -> clean median 2.01 us 262.8 GB/s
+2026-10-31 23:01:04,665 INFO [164/360] 8072821068c9f251 read torch_sum graph N=2147483648 cold -> contaminated median 2413.18 us 889.9 GB/s reasons=['canary_after 780.50 < 784.17 GB/s']
+2026-10-31 23:01:10,595 INFO [164/360] 8072821068c9f251 read torch_sum graph N=2147483648 cold -> contaminated median 2413.07 us 889.9 GB/s reasons=['canary_after 780.19 < 784.17 GB/s']
+2026-10-31 23:01:16,730 INFO [164/360] 8072821068c9f251 read torch_sum graph N=2147483648 cold -> contaminated median 2413.17 us 889.9 GB/s reasons=["foreign_cpu 3.04 cores > 2 top=[('radhakrishna.de', 3.024)]", "foreign_cpu 2.04 cores > 2 top=[('root', 1.003), ('radhakrishna.de', 1.001)]", 'canary_after 779.97 < 784.17 GB/s']
+2026-10-31 23:01:22,661 INFO [164/360] 8072821068c9f251 read torch_sum graph N=2147483648 cold -> contaminated median 2413.15 us 889.9 GB/s reasons=['canary_after 780.41 < 784.17 GB/s']
+2026-10-31 23:01:28,594 INFO [164/360] 8072821068c9f251 read torch_sum graph N=2147483648 cold -> contaminated median 2413.15 us 889.9 GB/s reasons=['canary_after 780.39 < 784.17 GB/s']
+2026-10-31 23:01:31,825 INFO waiting 30s: foreign_cpu 2.18 cores >= 2 top=[('radhakrishna.de', 1.773), ('prometheus', 0.34)]
+2026-10-31 23:02:06,952 INFO [164/360] 8072821068c9f251 read torch_sum graph N=2147483648 cold -> unclean_exhausted median 2413.07 us 889.9 GB/s reasons=["foreign_cpu 2.09 cores > 2 top=[('radhakrishna.de', 2.0220000000000002)]", 'canary_after 780.59 < 784.17 GB/s']
+2026-10-31 23:02:12,105 INFO [165/360] 7d508d962f133c21 write torch_fill_ eager N=67108864 hot -> contaminated median 22.20 us 3022.5 GB/s reasons=["foreign_cpu 3.50 cores > 2 top=[('radhakrishna.de', 3.4739999999999998)]"]
+2026-10-31 23:02:16,964 INFO [165/360] 7d508d962f133c21 write torch_fill_ eager N=67108864 hot -> clean median 22.37 us 3000.4 GB/s
+2026-10-31 23:02:22,079 INFO [166/360] 5c32443b6f2855a5 copy torch_copy_ graph N=8388608 cold -> contaminated median 21.05 us 797.1 GB/s reasons=["foreign_cpu 3.53 cores > 2 top=[('radhakrishna.de', 3.4619999999999997)]"]
+2026-10-31 23:02:26,962 INFO [166/360] 5c32443b6f2855a5 copy torch_copy_ graph N=8388608 cold -> contaminated median 20.77 us 807.8 GB/s reasons=["foreign_cpu 2.05 cores > 2 top=[('root', 1.003), ('radhakrishna.de', 0.998)]"]
+2026-10-31 23:02:32,064 INFO [166/360] 5c32443b6f2855a5 copy torch_copy_ graph N=8388608 cold -> contaminated median 20.77 us 807.7 GB/s reasons=["foreign_cpu 2.33 cores > 2 top=[('prometheus', 1.226), ('radhakrishna.de', 1.0070000000000001)]"]
+2026-10-31 23:02:36,955 INFO [166/360] 5c32443b6f2855a5 copy torch_copy_ graph N=8388608 cold -> contaminated median 20.76 us 808.2 GB/s reasons=["foreign_cpu 3.40 cores > 2 top=[('radhakrishna.de', 3.3529999999999998)]"]
+2026-10-31 23:02:42,261 INFO [166/360] 5c32443b6f2855a5 copy torch_copy_ graph N=8388608 cold -> clean median 20.02 us 838.1 GB/s
+2026-10-31 23:02:47,255 INFO [167/360] 37392232ea84a4f0 copy torch_copy_ eager N=67108864 hot -> clean median 155.19 us 864.8 GB/s
+2026-10-31 23:02:51,034 INFO [168/360] a808c65c0bb25ccf read torch_sum isolated N=16777216 hot -> clean median 19.04 us 881.2 GB/s
+2026-10-31 23:02:56,204 INFO [169/360] 2a63480dfbc1dad4 write torch_fill_ graph N=33554432 hot -> clean median 10.59 us 3168.7 GB/s
+2026-10-31 23:03:01,296 INFO [170/360] 1a4d37484a5d965f read triton_read graph N=2097152 hot -> contaminated median 1.80 us 1167.9 GB/s reasons=["foreign_cpu 2.81 cores > 2 top=[('radhakrishna.de', 2.6460000000000004), ('root', 0.132)]", "foreign_cpu 4.02 cores > 2 top=[('radhakrishna.de', 1.748), ('prometheus', 1.053), ('root', 1.05)]"]
+2026-10-31 23:03:06,117 INFO [170/360] 1a4d37484a5d965f read triton_read graph N=2097152 hot -> clean median 1.80 us 1167.1 GB/s
+2026-10-31 23:03:10,880 INFO [171/360] 1ad313d4e5eb06d2 read triton_read isolated N=536870912 cold -> clean median 614.32 us 873.9 GB/s
+2026-10-31 23:03:15,864 INFO [172/360] 7ea3cd283c40a814 read torch_sum isolated N=536870912 cold -> clean median 616.19 us 871.3 GB/s
+2026-10-31 23:03:21,097 INFO [173/360] 69dfd0e58d98d165 write torch_fill_ eager N=2097152 hot -> clean median 4.78 us 439.2 GB/s
+2026-10-31 23:03:26,352 INFO [174/360] 9919c6490c8185a0 read torch_sum eager N=1073741824 hot -> contaminated median 1209.30 us 887.9 GB/s reasons=["foreign_cpu 2.69 cores > 2 top=[('radhakrishna.de', 2.675)]"]
+2026-10-31 23:03:31,408 INFO [174/360] 9919c6490c8185a0 read torch_sum eager N=1073741824 hot -> contaminated median 1209.34 us 887.9 GB/s reasons=["foreign_cpu 2.32 cores > 2 top=[('prometheus', 1.205), ('radhakrishna.de', 0.9840000000000001)]"]
+2026-10-31 23:03:37,513 INFO [174/360] 9919c6490c8185a0 read torch_sum eager N=1073741824 hot -> contaminated median 1209.30 us 887.9 GB/s reasons=["foreign_cpu 2.03 cores > 2 top=[('root', 0.9990000000000001), ('radhakrishna.de', 0.981)]"]
+2026-10-31 23:03:43,383 INFO [174/360] 9919c6490c8185a0 read torch_sum eager N=1073741824 hot -> clean median 1209.33 us 887.9 GB/s
+2026-10-31 23:03:49,262 INFO [175/360] 6d2387db8fcf15c7 copy torch_copy_ graph N=33554432 cold -> contaminated median 83.34 us 805.3 GB/s reasons=["foreign_cpu 2.69 cores > 2 top=[('radhakrishna.de', 2.643)]", "foreign_cpu 2.39 cores > 2 top=[('radhakrishna.de', 2.372)]"]
+2026-10-31 23:03:54,250 INFO [175/360] 6d2387db8fcf15c7 copy torch_copy_ graph N=33554432 cold -> clean median 83.00 us 808.5 GB/s
+2026-10-31 23:03:59,352 INFO [176/360] 06df72f383cc74cb write torch_fill_ graph N=524288 hot -> clean median 0.85 us 614.1 GB/s
+2026-10-31 23:04:04,410 INFO [177/360] d242405a4d2f2f47 read triton_read graph N=1048576 cold -> clean median 2.48 us 423.9 GB/s
+2026-10-31 23:04:10,396 INFO [178/360] 182ed9a92962b378 read torch_sum graph N=524288 cold -> contaminated median 6.26 us 83.8 GB/s reasons=["foreign_cpu 2.04 cores > 2 top=[('root', 1.003), ('radhakrishna.de', 1.003)]", "foreign_cpu 2.09 cores > 2 top=[('radhakrishna.de', 1.099), ('root', 0.988)]"]
+2026-10-31 23:04:16,394 INFO [178/360] 182ed9a92962b378 read torch_sum graph N=524288 cold -> clean median 6.26 us 83.8 GB/s
+2026-10-31 23:04:21,243 INFO [179/360] 6fa26aefb6b34f41 read triton_read isolated N=134217728 cold -> contaminated median 162.46 us 826.2 GB/s reasons=["foreign_cpu 2.79 cores > 2 top=[('radhakrishna.de', 2.7569999999999997)]", "foreign_cpu 3.96 cores > 2 top=[('radhakrishna.de', 3.963)]"]
+2026-10-31 23:04:25,263 INFO [179/360] 6fa26aefb6b34f41 read triton_read isolated N=134217728 cold -> clean median 162.53 us 825.8 GB/s
+2026-10-31 23:04:30,097 INFO [180/360] c810e1b2ce99d7d3 write torch_fill_ eager N=1048576 hot -> contaminated median 4.68 us 224.1 GB/s reasons=["foreign_cpu 3.82 cores > 2 top=[('radhakrishna.de', 3.5629999999999997), ('root', 0.213)]"]
+2026-10-31 23:04:34,908 INFO [180/360] c810e1b2ce99d7d3 write torch_fill_ eager N=1048576 hot -> clean median 4.66 us 224.8 GB/s
+2026-10-31 23:04:40,503 INFO [181/360] 3a082bf317dd58e1 read triton_read eager N=2147483648 hot -> contaminated median 2408.95 us 891.5 GB/s reasons=['canary_after 780.08 < 784.17 GB/s']
+2026-10-31 23:04:46,512 INFO [181/360] 3a082bf317dd58e1 read triton_read eager N=2147483648 hot -> contaminated median 2408.92 us 891.5 GB/s reasons=["foreign_cpu 4.68 cores > 2 top=[('radhakrishna.de', 3.654), ('root', 0.9590000000000001)]", 'canary_after 780.03 < 784.17 GB/s']
+2026-10-31 23:04:52,523 INFO [181/360] 3a082bf317dd58e1 read triton_read eager N=2147483648 hot -> contaminated median 2409.00 us 891.4 GB/s reasons=['canary_after 780.61 < 784.17 GB/s']
+2026-10-31 23:04:58,533 INFO [181/360] 3a082bf317dd58e1 read triton_read eager N=2147483648 hot -> contaminated median 2408.91 us 891.5 GB/s reasons=['canary_after 780.12 < 784.17 GB/s']
+2026-10-31 23:05:01,765 INFO waiting 30s: foreign_cpu 2.49 cores >= 2 top=[('radhakrishna.de', 1.8050000000000002), ('prometheus', 0.349), ('root', 0.255)]
+2026-10-31 23:05:36,774 INFO [181/360] 3a082bf317dd58e1 read triton_read eager N=2147483648 hot -> contaminated median 2408.94 us 891.5 GB/s reasons=['canary_after 780.63 < 784.17 GB/s']
+2026-10-31 23:05:42,569 INFO [181/360] 3a082bf317dd58e1 read triton_read eager N=2147483648 hot -> unclean_exhausted median 2408.97 us 891.5 GB/s reasons=["foreign_cpu 3.28 cores > 2 top=[('radhakrishna.de', 3.2600000000000002)]", 'canary_after 780.83 < 784.17 GB/s']
+2026-10-31 23:05:48,677 INFO [182/360] 1dc32b369f7becef read torch_sum eager N=1073741824 cold -> clean median 1209.30 us 887.9 GB/s
+2026-10-31 23:05:54,025 INFO [183/360] 8ff723545101df2e write torch_fill_ isolated N=536870912 hot -> clean median 604.93 us 887.5 GB/s
+2026-10-31 23:05:57,995 INFO [184/360] 3c5f204f99ad2ec3 write torch_fill_ isolated N=262144 hot -> contaminated median 13.04 us 20.1 GB/s reasons=["foreign_cpu 3.46 cores > 2 top=[('radhakrishna.de', 3.41)]"]
+2026-10-31 23:06:01,968 INFO [184/360] 3c5f204f99ad2ec3 write torch_fill_ isolated N=262144 hot -> clean median 13.06 us 20.1 GB/s
+2026-10-31 23:06:06,363 INFO [185/360] 8659c1f382e3f9b1 read torch_sum isolated N=524288 cold -> contaminated median 18.91 us 27.7 GB/s reasons=["foreign_cpu 3.02 cores > 2 top=[('radhakrishna.de', 2.988)]"]
+2026-10-31 23:06:10,329 INFO [185/360] 8659c1f382e3f9b1 read torch_sum isolated N=524288 cold -> clean median 18.98 us 27.6 GB/s
+2026-10-31 23:06:15,204 INFO [186/360] 57a6164d0c2b512d write torch_fill_ isolated N=1073741824 cold -> contaminated median 1207.84 us 889.0 GB/s reasons=["foreign_cpu 2.57 cores > 2 top=[('radhakrishna.de', 2.509)]"]
+2026-10-31 23:06:20,075 INFO [186/360] 57a6164d0c2b512d write torch_fill_ isolated N=1073741824 cold -> clean median 1207.89 us 888.9 GB/s
+2026-10-31 23:06:24,244 INFO [187/360] 1eb7ed16936cec2d write torch_fill_ isolated N=524288 cold -> clean median 13.09 us 40.1 GB/s
+2026-10-31 23:06:29,108 INFO [188/360] 3867c96f233c2ed2 read torch_sum eager N=67108864 hot -> clean median 16.14 us 4157.7 GB/s
+2026-10-31 23:06:31,920 INFO waiting 30s: foreign_cpu 2.14 cores >= 2 top=[('radhakrishna.de', 1.6600000000000001), ('prometheus', 0.325), ('root', 0.052000000000000005)]
+2026-10-31 23:07:06,336 INFO [189/360] 82b0cdfd5dde6081 read triton_read eager N=33554432 hot -> clean median 9.58 us 3502.0 GB/s
+2026-10-31 23:07:11,360 INFO [190/360] f29329e5a1d800bd write torch_fill_ graph N=4194304 hot -> clean median 1.87 us 2242.9 GB/s
+2026-10-31 23:07:16,375 INFO [191/360] 1608236e01f87f2f read torch_sum graph N=2097152 cold -> clean median 7.62 us 275.2 GB/s
+2026-10-31 23:07:21,797 INFO [192/360] b48f1d22c24dfa2a read triton_read graph N=2147483648 hot -> contaminated median 2408.24 us 891.7 GB/s reasons=["foreign_cpu 3.83 cores > 2 top=[('radhakrishna.de', 3.7840000000000003)]"]
+2026-10-31 23:07:27,654 INFO [192/360] b48f1d22c24dfa2a read triton_read graph N=2147483648 hot -> contaminated median 2408.26 us 891.7 GB/s reasons=["foreign_cpu 3.31 cores > 2 top=[('radhakrishna.de', 3.28)]", "foreign_cpu 2.62 cores > 2 top=[('radhakrishna.de', 2.5780000000000003)]"]
+2026-10-31 23:07:33,715 INFO [192/360] b48f1d22c24dfa2a read triton_read graph N=2147483648 hot -> clean median 2408.28 us 891.7 GB/s
+2026-10-31 23:07:39,367 INFO [193/360] 627c0b27e52eed40 write torch_fill_ graph N=536870912 cold -> contaminated median 602.13 us 891.6 GB/s reasons=["foreign_cpu 2.05 cores > 2 top=[('root', 1.001), ('radhakrishna.de', 0.993)]"]
+2026-10-31 23:07:44,377 INFO [193/360] 627c0b27e52eed40 write torch_fill_ graph N=536870912 cold -> contaminated median 602.13 us 891.6 GB/s reasons=["foreign_cpu 3.97 cores > 2 top=[('radhakrishna.de', 3.079), ('root', 0.826)]"]
+2026-10-31 23:07:49,374 INFO [193/360] 627c0b27e52eed40 write torch_fill_ graph N=536870912 cold -> clean median 602.13 us 891.6 GB/s
+2026-10-31 23:07:54,155 INFO [194/360] 08eb37fcaa69663c copy torch_copy_ eager N=2097152 hot -> clean median 5.55 us 755.2 GB/s
+2026-10-31 23:07:59,452 INFO [195/360] 40ad28e394712819 read torch_sum graph N=536870912 cold -> contaminated median 607.54 us 883.7 GB/s reasons=["foreign_cpu 3.09 cores > 2 top=[('radhakrishna.de', 3.0750000000000006)]"]
+2026-10-31 23:08:04,325 INFO [195/360] 40ad28e394712819 read torch_sum graph N=536870912 cold -> contaminated median 607.54 us 883.7 GB/s reasons=["foreign_cpu 2.05 cores > 2 top=[('radhakrishna.de', 1.016), ('root', 0.983)]", "foreign_cpu 2.06 cores > 2 top=[('root', 0.9990000000000001), ('radhakrishna.de', 0.998)]", "foreign_cpu 2.09 cores > 2 top=[('radhakrishna.de', 1.026), ('root', 1.006)]"]
+2026-10-31 23:08:09,388 INFO [195/360] 40ad28e394712819 read torch_sum graph N=536870912 cold -> contaminated median 607.59 us 883.6 GB/s reasons=["foreign_cpu 3.71 cores > 2 top=[('radhakrishna.de', 3.6470000000000002)]"]
+2026-10-31 23:08:14,465 INFO [195/360] 40ad28e394712819 read torch_sum graph N=536870912 cold -> clean median 607.57 us 883.6 GB/s
+2026-10-31 23:08:16,856 INFO waiting 30s: foreign_cpu 2.15 cores >= 2 top=[('radhakrishna.de', 1.848), ('root', 0.265)]
+2026-10-31 23:08:49,065 INFO waiting 60s: foreign_cpu 2.52 cores >= 2 top=[('radhakrishna.de', 1.807), ('root', 0.683)]
+2026-10-31 23:09:53,513 INFO [196/360] b4577e419319663a read torch_sum eager N=4194304 hot -> clean median 9.85 us 425.6 GB/s
+2026-10-31 23:09:59,135 INFO [197/360] 5bfa6c046d787c3e read torch_sum eager N=1048576 hot -> contaminated median 9.84 us 106.6 GB/s reasons=["foreign_cpu 4.97 cores > 2 top=[('radhakrishna.de', 4.047000000000001), ('root', 0.905)]"]
+2026-10-31 23:10:04,024 INFO [197/360] 5bfa6c046d787c3e read torch_sum eager N=1048576 hot -> clean median 9.80 us 107.1 GB/s
+2026-10-31 23:10:08,270 INFO [198/360] a51b71b7c5032c47 read torch_sum isolated N=134217728 cold -> clean median 164.18 us 817.5 GB/s
+2026-10-31 23:10:13,305 INFO [199/360] 76e5f63086a5717f read triton_read eager N=268435456 hot -> clean median 303.28 us 885.1 GB/s
+2026-10-31 23:10:18,463 INFO [200/360] 77ebb0eae7ee06c5 copy torch_copy_ eager N=262144 cold -> clean median 5.68 us 92.3 GB/s
+2026-10-31 23:10:24,246 INFO [201/360] fd890e257bbd079d copy torch_copy_ graph N=4194304 cold -> contaminated median 9.81 us 854.8 GB/s reasons=["foreign_cpu 3.83 cores > 2 top=[('radhakrishna.de', 3.7780000000000005)]"]
+2026-10-31 23:10:29,132 INFO [201/360] fd890e257bbd079d copy torch_copy_ graph N=4194304 cold -> clean median 9.81 us 854.8 GB/s
+2026-10-31 23:10:31,946 INFO waiting 30s: foreign_cpu 2.42 cores >= 2 top=[('radhakrishna.de', 1.9060000000000001), ('prometheus', 0.37200000000000005), ('root', 0.052000000000000005)]
+2026-10-31 23:11:06,497 INFO canary ref drift vs previous: -0.05%
+2026-10-31 23:11:06,500 INFO canary reference 825.03 GB/s (cv 0.0002)
+2026-10-31 23:11:09,943 INFO [202/360] 88446af4164b9bf5 read torch_sum isolated N=16777216 cold -> clean median 32.10 us 522.7 GB/s
+2026-10-31 23:11:15,357 INFO [203/360] fad85faa8d45be1b copy torch_copy_ graph N=2097152 hot -> clean median 1.62 us 2590.8 GB/s
+2026-10-31 23:11:20,369 INFO [204/360] 79a17e73f270bb65 read triton_read graph N=1048576 hot -> contaminated median 1.70 us 618.9 GB/s reasons=["foreign_cpu 3.91 cores > 2 top=[('radhakrishna.de', 3.874)]"]
+2026-10-31 23:11:25,472 INFO [204/360] 79a17e73f270bb65 read triton_read graph N=1048576 hot -> clean median 1.70 us 618.9 GB/s
+2026-10-31 23:11:29,032 INFO [205/360] 0193a3590f4089c9 read torch_sum isolated N=8388608 hot -> clean median 18.85 us 445.1 GB/s
+2026-10-31 23:11:34,501 INFO [206/360] 10869e69b23713c2 copy torch_copy_ graph N=1048576 hot -> clean median 1.25 us 1676.2 GB/s
+2026-10-31 23:11:39,509 INFO [207/360] a1d28c6c14467a78 write torch_fill_ graph N=1073741824 cold -> clean median 1204.20 us 891.7 GB/s
+2026-10-31 23:11:44,467 INFO [208/360] 927b78eb08333d8b write torch_fill_ eager N=262144 cold -> contaminated median 4.69 us 56.0 GB/s reasons=["foreign_cpu 2.04 cores > 2 top=[('root', 1.004), ('radhakrishna.de', 1.004)]", "foreign_cpu 3.90 cores > 2 top=[('radhakrishna.de', 3.815)]"]
+2026-10-31 23:11:49,326 INFO [208/360] 927b78eb08333d8b write torch_fill_ eager N=262144 cold -> clean median 4.68 us 56.0 GB/s
+2026-10-31 23:11:54,621 INFO [209/360] 699324aeb48639e2 write torch_fill_ graph N=524288 cold -> clean median 0.87 us 604.4 GB/s
+2026-10-31 23:11:59,355 INFO [210/360] afa3d4a18fe3b24c read triton_read isolated N=33554432 cold -> clean median 49.70 us 675.3 GB/s
+2026-10-31 23:12:03,207 INFO [211/360] 4bcd57980b429f03 read torch_sum isolated N=2097152 cold -> clean median 18.82 us 111.5 GB/s
+2026-10-31 23:12:07,273 INFO [212/360] 1e1fffc4177a98ab read torch_sum isolated N=8388608 cold -> clean median 22.40 us 374.5 GB/s
+2026-10-31 23:12:12,353 INFO [213/360] 3177f6b0f9a9c14f write torch_fill_ graph N=2097152 hot -> clean median 1.24 us 1695.4 GB/s
+2026-10-31 23:12:17,420 INFO [214/360] 6bc665c4f5cc0308 read triton_read graph N=536870912 cold -> contaminated median 603.18 us 890.1 GB/s reasons=["foreign_cpu 3.10 cores > 2 top=[('radhakrishna.de', 3.0559999999999996)]"]
+2026-10-31 23:12:22,469 INFO [214/360] 6bc665c4f5cc0308 read triton_read graph N=536870912 cold -> clean median 603.16 us 890.1 GB/s
+2026-10-31 23:12:27,251 INFO [215/360] 3e73e2a279a4d1a1 write torch_fill_ eager N=536870912 cold -> clean median 602.12 us 891.6 GB/s
+2026-10-31 23:12:32,309 INFO [216/360] cfdd70acacd85a91 read triton_read graph N=4194304 hot -> contaminated median 2.05 us 2048.7 GB/s reasons=["foreign_cpu 2.40 cores > 2 top=[('prometheus', 1.266), ('radhakrishna.de', 0.996), ('messagebus', 0.051)]", "foreign_cpu 2.89 cores > 2 top=[('radhakrishna.de', 2.778)]"]
+2026-10-31 23:12:37,338 INFO [216/360] cfdd70acacd85a91 read triton_read graph N=4194304 hot -> clean median 2.05 us 2047.7 GB/s
+2026-10-31 23:12:42,627 INFO [217/360] 5a6e8c8cfd8eadce read torch_sum graph N=1073741824 hot -> clean median 1209.62 us 887.7 GB/s
+2026-10-31 23:12:48,715 INFO [218/360] 258ff0e912c66c44 read triton_read graph N=262144 cold -> contaminated median 1.89 us 141.5 GB/s reasons=["foreign_cpu 3.62 cores > 2 top=[('radhakrishna.de', 3.584)]"]
+2026-10-31 23:12:54,583 INFO [218/360] 258ff0e912c66c44 read triton_read graph N=262144 cold -> contaminated median 1.89 us 141.4 GB/s reasons=["foreign_cpu 2.04 cores > 2 top=[('root', 1.0070000000000001), ('radhakrishna.de', 0.996)]"]
+2026-10-31 23:13:00,643 INFO [218/360] 258ff0e912c66c44 read triton_read graph N=262144 cold -> contaminated median 1.89 us 141.5 GB/s reasons=["foreign_cpu 2.37 cores > 2 top=[('prometheus', 1.3259999999999998), ('radhakrishna.de', 0.995)]"]
+2026-10-31 23:13:06,516 INFO [218/360] 258ff0e912c66c44 read triton_read graph N=262144 cold -> clean median 1.89 us 141.4 GB/s
+2026-10-31 23:13:12,422 INFO [219/360] 7c40c4f14e4bf73a read triton_read graph N=268435456 cold -> contaminated median 302.38 us 887.8 GB/s reasons=["foreign_cpu 3.78 cores > 2 top=[('radhakrishna.de', 3.209), ('root', 0.54)]"]
+2026-10-31 23:13:17,505 INFO [219/360] 7c40c4f14e4bf73a read triton_read graph N=268435456 cold -> clean median 302.36 us 887.8 GB/s
+2026-10-31 23:13:23,173 INFO [220/360] 5daecf1ff3dc7d3e read torch_sum eager N=16777216 hot -> clean median 9.95 us 1686.8 GB/s
+2026-10-31 23:13:28,463 INFO [221/360] dcbfd0053b42c10e read torch_sum graph N=268435456 hot -> contaminated median 306.94 us 874.5 GB/s reasons=["foreign_cpu 4.29 cores > 2 top=[('radhakrishna.de', 4.257000000000001)]", "foreign_cpu 2.06 cores > 2 top=[('radhakrishna.de', 1.051), ('root', 0.95)]"]
+2026-10-31 23:13:33,449 INFO [221/360] dcbfd0053b42c10e read torch_sum graph N=268435456 hot -> clean median 306.98 us 874.4 GB/s
+2026-10-31 23:13:37,203 INFO [222/360] 047e30add3d1e757 write torch_fill_ isolated N=1048576 hot -> clean median 12.96 us 80.9 GB/s
+2026-10-31 23:13:42,273 INFO [223/360] 5e60feef2206d908 read triton_read eager N=134217728 hot -> contaminated median 152.82 us 878.3 GB/s reasons=["foreign_cpu 3.51 cores > 2 top=[('radhakrishna.de', 3.4379999999999997)]"]
+2026-10-31 23:13:47,190 INFO [223/360] 5e60feef2206d908 read triton_read eager N=134217728 hot -> clean median 152.82 us 878.3 GB/s
+2026-10-31 23:13:51,206 INFO [224/360] fc502329f1c5d731 read torch_sum isolated N=67108864 hot -> contaminated median 24.22 us 2770.3 GB/s reasons=["foreign_cpu 3.68 cores > 2 top=[('radhakrishna.de', 3.659)]"]
+2026-10-31 23:13:55,222 INFO [224/360] fc502329f1c5d731 read torch_sum isolated N=67108864 hot -> clean median 24.22 us 2770.3 GB/s
+2026-10-31 23:13:59,197 INFO [225/360] c9a36bde96b3e0a4 write torch_fill_ isolated N=33554432 hot -> contaminated median 15.81 us 2122.6 GB/s reasons=["foreign_cpu 2.48 cores > 2 top=[('radhakrishna.de', 2.448)]"]
+2026-10-31 23:14:03,173 INFO [225/360] c9a36bde96b3e0a4 write torch_fill_ isolated N=33554432 hot -> clean median 15.81 us 2122.6 GB/s
+2026-10-31 23:14:08,865 INFO [226/360] 538d065130301739 read triton_read graph N=2147483648 cold -> contaminated median 2408.25 us 891.7 GB/s reasons=['canary_after 779.94 < 783.78 GB/s']
+2026-10-31 23:14:14,770 INFO [226/360] 538d065130301739 read triton_read graph N=2147483648 cold -> contaminated median 2408.26 us 891.7 GB/s reasons=["foreign_cpu 3.05 cores > 2 top=[('radhakrishna.de', 3.0069999999999997)]", 'canary_after 780.64 < 783.78 GB/s']
+2026-10-31 23:14:20,873 INFO [226/360] 538d065130301739 read triton_read graph N=2147483648 cold -> contaminated median 2408.23 us 891.7 GB/s reasons=['canary_after 779.63 < 783.78 GB/s']
+2026-10-31 23:14:26,778 INFO [226/360] 538d065130301739 read triton_read graph N=2147483648 cold -> contaminated median 2408.32 us 891.7 GB/s reasons=['canary_after 779.68 < 783.78 GB/s']
+2026-10-31 23:14:32,885 INFO [226/360] 538d065130301739 read triton_read graph N=2147483648 cold -> contaminated median 2408.28 us 891.7 GB/s reasons=["foreign_cpu 2.51 cores > 2 top=[('prometheus', 1.255), ('radhakrishna.de', 1.03)]", 'canary_after 780.12 < 783.78 GB/s']
+2026-10-31 23:14:38,788 INFO [226/360] 538d065130301739 read triton_read graph N=2147483648 cold -> unclean_exhausted median 2408.29 us 891.7 GB/s reasons=["foreign_cpu 2.04 cores > 2 top=[('root', 1.003), ('radhakrishna.de', 1.003)]", "foreign_cpu 2.39 cores > 2 top=[('radhakrishna.de', 2.296), ('root', 0.064)]", "foreign_cpu 2.20 cores > 2 top=[('radhakrishna.de', 2.1710000000000003)]"]
+2026-10-31 23:14:44,406 INFO [227/360] 1f6463e46400e456 copy torch_copy_ graph N=268435456 hot -> clean median 671.20 us 799.9 GB/s
+2026-10-31 23:14:49,622 INFO [228/360] b27357602bb2a552 copy torch_copy_ graph N=1073741824 cold -> contaminated median 2654.84 us 808.9 GB/s reasons=['canary_after 780.08 < 783.78 GB/s']
+2026-10-31 23:14:55,590 INFO [228/360] b27357602bb2a552 copy torch_copy_ graph N=1073741824 cold -> contaminated median 2657.79 us 808.0 GB/s reasons=["foreign_cpu 3.45 cores > 2 top=[('radhakrishna.de', 3.399)]", 'canary_after 780.15 < 783.78 GB/s']
+2026-10-31 23:15:01,562 INFO [228/360] b27357602bb2a552 copy torch_copy_ graph N=1073741824 cold -> contaminated median 2656.60 us 808.4 GB/s reasons=["foreign_cpu 2.35 cores > 2 top=[('prometheus', 1.2570000000000001), ('radhakrishna.de', 0.996)]", "foreign_cpu 4.47 cores > 2 top=[('radhakrishna.de', 4.362), ('_rpc', 0.106)]", 'canary_after 780.50 < 783.78 GB/s']
+2026-10-31 23:15:06,557 INFO [228/360] b27357602bb2a552 copy torch_copy_ graph N=1073741824 cold -> contaminated median 2659.23 us 807.6 GB/s reasons=['canary_after 780.28 < 783.78 GB/s']
+2026-10-31 23:15:11,554 INFO [228/360] b27357602bb2a552 copy torch_copy_ graph N=1073741824 cold -> contaminated median 2658.32 us 807.8 GB/s reasons=["foreign_cpu 3.75 cores > 2 top=[('radhakrishna.de', 3.747)]", "foreign_cpu 2.14 cores > 2 top=[('radhakrishna.de', 1.189), ('root', 0.951)]", 'canary_after 780.37 < 783.78 GB/s']
+2026-10-31 23:15:16,554 INFO [228/360] b27357602bb2a552 copy torch_copy_ graph N=1073741824 cold -> unclean_exhausted median 2652.97 us 809.5 GB/s reasons=['canary_after 780.06 < 783.78 GB/s']
+2026-10-31 23:15:21,162 INFO [229/360] 08a8df28855ca4e6 read torch_sum eager N=33554432 hot -> clean median 10.53 us 3187.7 GB/s
+2026-10-31 23:15:26,482 INFO [230/360] 3b05cf540f406d96 copy torch_copy_ eager N=536870912 cold -> contaminated median 1342.49 us 799.8 GB/s reasons=["foreign_cpu 2.47 cores > 2 top=[('radhakrishna.de', 2.407)]", "foreign_cpu 2.65 cores > 2 top=[('radhakrishna.de', 2.5970000000000004)]"]
+2026-10-31 23:15:31,378 INFO [230/360] 3b05cf540f406d96 copy torch_copy_ eager N=536870912 cold -> contaminated median 1342.18 us 800.0 GB/s reasons=["foreign_cpu 2.53 cores > 2 top=[('prometheus', 1.329), ('radhakrishna.de', 1.005), ('root', 0.065)]"]
+2026-10-31 23:15:36,493 INFO [230/360] 3b05cf540f406d96 copy torch_copy_ eager N=536870912 cold -> contaminated median 1342.31 us 799.9 GB/s reasons=["foreign_cpu 2.12 cores > 2 top=[('radhakrishna.de', 2.05)]"]
+2026-10-31 23:15:41,389 INFO [230/360] 3b05cf540f406d96 copy torch_copy_ eager N=536870912 cold -> clean median 1342.61 us 799.7 GB/s
+2026-10-31 23:15:46,280 INFO [231/360] 020326bcc99f4f4c write torch_fill_ eager N=268435456 hot -> clean median 301.07 us 891.6 GB/s
+2026-10-31 23:15:51,220 INFO [232/360] 008e387828f98494 read torch_sum graph N=16777216 cold -> contaminated median 24.46 us 685.8 GB/s reasons=["foreign_cpu 3.90 cores > 2 top=[('radhakrishna.de', 3.882)]"]
+2026-10-31 23:15:56,373 INFO [232/360] 008e387828f98494 read torch_sum graph N=16777216 cold -> clean median 24.47 us 685.6 GB/s
+2026-10-31 23:16:01,722 INFO [233/360] f78c10c031690812 write torch_fill_ graph N=2147483648 hot -> contaminated median 2408.30 us 891.7 GB/s reasons=["foreign_cpu 2.45 cores > 2 top=[('prometheus', 1.338), ('radhakrishna.de', 1.0)]"]
+2026-10-31 23:16:07,712 INFO [233/360] f78c10c031690812 write torch_fill_ graph N=2147483648 hot -> contaminated median 2408.36 us 891.7 GB/s reasons=["foreign_cpu 3.41 cores > 2 top=[('radhakrishna.de', 3.3659999999999997)]"]
+2026-10-31 23:16:13,718 INFO [233/360] f78c10c031690812 write torch_fill_ graph N=2147483648 hot -> contaminated median 2408.29 us 891.7 GB/s reasons=["foreign_cpu 2.31 cores > 2 top=[('radhakrishna.de', 2.228)]", "foreign_cpu 4.80 cores > 2 top=[('radhakrishna.de', 4.756)]"]
+2026-10-31 23:16:19,713 INFO [233/360] f78c10c031690812 write torch_fill_ graph N=2147483648 hot -> clean median 2408.29 us 891.7 GB/s
+2026-10-31 23:16:22,941 INFO waiting 30s: foreign_cpu 2.48 cores >= 2 top=[('radhakrishna.de', 2.029), ('root', 0.415)]
+2026-10-31 23:16:57,354 INFO [234/360] 851f503db9a8e4f2 write torch_fill_ eager N=4194304 hot -> contaminated median 4.73 us 887.2 GB/s reasons=["foreign_cpu 2.02 cores > 2 top=[('root', 1.003), ('radhakrishna.de', 0.9990000000000001)]"]
+2026-10-31 23:17:02,155 INFO [234/360] 851f503db9a8e4f2 write torch_fill_ eager N=4194304 hot -> contaminated median 4.73 us 886.5 GB/s reasons=["foreign_cpu 2.39 cores > 2 top=[('prometheus', 1.067), ('radhakrishna.de', 0.9990000000000001), ('root', 0.257)]"]
+2026-10-31 23:17:07,130 INFO [234/360] 851f503db9a8e4f2 write torch_fill_ eager N=4194304 hot -> clean median 4.72 us 887.7 GB/s
+2026-10-31 23:17:12,187 INFO [235/360] d0bad6d888882d73 write torch_fill_ eager N=268435456 cold -> contaminated median 301.08 us 891.6 GB/s reasons=["foreign_cpu 3.02 cores > 2 top=[('radhakrishna.de', 2.9879999999999995)]"]
+2026-10-31 23:17:17,230 INFO [235/360] d0bad6d888882d73 write torch_fill_ eager N=268435456 cold -> clean median 301.10 us 891.5 GB/s
+2026-10-31 23:17:22,317 INFO [236/360] dd52df09a9b4b182 read torch_sum graph N=33554432 cold -> clean median 43.21 us 776.6 GB/s
+2026-10-31 23:17:27,101 INFO [237/360] 1e97633ed4115063 copy torch_copy_ eager N=524288 hot -> contaminated median 5.55 us 189.0 GB/s reasons=["foreign_cpu 3.14 cores > 2 top=[('radhakrishna.de', 3.107)]"]
+2026-10-31 23:17:32,110 INFO [237/360] 1e97633ed4115063 copy torch_copy_ eager N=524288 hot -> contaminated median 5.56 us 188.8 GB/s reasons=["foreign_cpu 2.60 cores > 2 top=[('prometheus', 1.2209999999999999), ('radhakrishna.de', 1.001), ('root', 0.29100000000000004)]", "foreign_cpu 2.03 cores > 2 top=[('root', 0.99), ('radhakrishna.de', 0.9890000000000001)]"]
+2026-10-31 23:17:37,062 INFO [237/360] 1e97633ed4115063 copy torch_copy_ eager N=524288 hot -> contaminated median 5.54 us 189.2 GB/s reasons=["foreign_cpu 3.73 cores > 2 top=[('radhakrishna.de', 3.694)]"]
+2026-10-31 23:17:42,283 INFO [237/360] 1e97633ed4115063 copy torch_copy_ eager N=524288 hot -> clean median 5.55 us 188.8 GB/s
+2026-10-31 23:17:47,388 INFO [238/360] cb8959c1e34f9cdd copy torch_copy_ graph N=524288 hot -> clean median 1.25 us 841.4 GB/s
+2026-10-31 23:17:52,346 INFO [239/360] 02d7309a1f06906b write torch_fill_ graph N=16777216 hot -> contaminated median 5.69 us 2950.3 GB/s reasons=["foreign_cpu 4.29 cores > 2 top=[('radhakrishna.de', 4.273)]"]
+2026-10-31 23:17:57,313 INFO [239/360] 02d7309a1f06906b write torch_fill_ graph N=16777216 hot -> clean median 5.69 us 2950.0 GB/s
+2026-10-31 23:18:02,219 INFO [240/360] 902557ee108fd3a7 write torch_fill_ eager N=2097152 cold -> contaminated median 4.77 us 439.7 GB/s reasons=["foreign_cpu 3.26 cores > 2 top=[('radhakrishna.de', 1.8469999999999998), ('prometheus', 1.26)]"]
+2026-10-31 23:18:07,252 INFO [240/360] 902557ee108fd3a7 write torch_fill_ eager N=2097152 cold -> contaminated median 4.79 us 437.4 GB/s reasons=["foreign_cpu 2.64 cores > 2 top=[('root', 1.6), ('radhakrishna.de', 0.991)]"]
+2026-10-31 23:18:12,313 INFO [240/360] 902557ee108fd3a7 write torch_fill_ eager N=2097152 cold -> clean median 4.78 us 439.1 GB/s
+2026-10-31 23:18:17,485 INFO [241/360] f73cb25f0ac80663 write torch_fill_ graph N=262144 hot -> contaminated median 0.75 us 349.8 GB/s reasons=["foreign_cpu 3.60 cores > 2 top=[('radhakrishna.de', 3.553)]"]
+2026-10-31 23:18:22,374 INFO [241/360] f73cb25f0ac80663 write torch_fill_ graph N=262144 hot -> clean median 0.75 us 349.8 GB/s
+2026-10-31 23:18:27,260 INFO [242/360] 7ef10f2ff70ffb1f copy torch_copy_ isolated N=536870912 hot -> clean median 1347.04 us 797.1 GB/s
+2026-10-31 23:18:31,438 INFO [243/360] ddb592e18bb08704 read torch_sum isolated N=67108864 cold -> contaminated median 88.96 us 754.4 GB/s reasons=["foreign_cpu 2.27 cores > 2 top=[('prometheus', 1.1440000000000001), ('radhakrishna.de', 1.01)]", "foreign_cpu 4.20 cores > 2 top=[('radhakrishna.de', 4.199)]"]
+2026-10-31 23:18:35,395 INFO [243/360] ddb592e18bb08704 read torch_sum isolated N=67108864 cold -> clean median 88.83 us 755.5 GB/s
+2026-10-31 23:18:40,372 INFO [244/360] 333b0284ac85e519 copy torch_copy_ graph N=16777216 hot -> contaminated median 7.19 us 4666.9 GB/s reasons=["foreign_cpu 2.24 cores > 2 top=[('radhakrishna.de', 2.242)]", "foreign_cpu 2.35 cores > 2 top=[('radhakrishna.de', 2.319)]", "foreign_cpu 2.10 cores > 2 top=[('root', 1.022), ('radhakrishna.de', 1.012)]"]
+2026-10-31 23:18:45,379 INFO [244/360] 333b0284ac85e519 copy torch_copy_ graph N=16777216 hot -> clean median 7.19 us 4665.2 GB/s
+2026-10-31 23:18:50,182 INFO [245/360] 546f17e5cc524c79 read triton_read eager N=524288 hot -> contaminated median 9.62 us 55.0 GB/s reasons=["foreign_cpu 2.08 cores > 2 top=[('radhakrishna.de', 2.063)]"]
+2026-10-31 23:18:55,172 INFO [245/360] 546f17e5cc524c79 read triton_read eager N=524288 hot -> clean median 9.58 us 55.2 GB/s
+2026-10-31 23:19:00,391 INFO [246/360] baa7a6e772f3c2be read torch_sum eager N=134217728 cold -> contaminated median 156.08 us 859.9 GB/s reasons=["foreign_cpu 2.25 cores > 2 top=[('prometheus', 1.1740000000000002), ('radhakrishna.de', 1.012)]"]
+2026-10-31 23:19:05,350 INFO [246/360] baa7a6e772f3c2be read torch_sum eager N=134217728 cold -> contaminated median 156.08 us 859.9 GB/s reasons=["foreign_cpu 3.23 cores > 2 top=[('radhakrishna.de', 3.199)]"]
+2026-10-31 23:19:10,394 INFO [246/360] baa7a6e772f3c2be read torch_sum eager N=134217728 cold -> clean median 156.08 us 859.9 GB/s
+2026-10-31 23:19:15,254 INFO [247/360] 5576b023db94e91d copy torch_copy_ eager N=134217728 hot -> contaminated median 334.70 us 802.0 GB/s reasons=["foreign_cpu 2.04 cores > 2 top=[('root', 1.0070000000000001), ('radhakrishna.de', 1.005)]"]
+2026-10-31 23:19:20,296 INFO [247/360] 5576b023db94e91d copy torch_copy_ eager N=134217728 hot -> contaminated median 334.75 us 801.9 GB/s reasons=["foreign_cpu 3.78 cores > 2 top=[('radhakrishna.de', 3.745)]", "foreign_cpu 2.07 cores > 2 top=[('radhakrishna.de', 1.946)]"]
+2026-10-31 23:19:25,138 INFO [247/360] 5576b023db94e91d copy torch_copy_ eager N=134217728 hot -> clean median 334.61 us 802.2 GB/s
+2026-10-31 23:19:29,105 INFO [248/360] a88817225912fa85 copy torch_copy_ isolated N=2097152 hot -> clean median 14.02 us 299.3 GB/s
+2026-10-31 23:19:34,190 INFO [249/360] 3ae408ab1356a48b write torch_fill_ eager N=8388608 cold -> clean median 9.41 us 891.9 GB/s
+2026-10-31 23:19:39,755 INFO [250/360] eae2dde5c87cb649 read triton_read isolated N=4294967296 hot -> contaminated median 4830.78 us 889.1 GB/s reasons=['canary_after 780.43 < 783.78 GB/s']
+2026-10-31 23:19:45,740 INFO [250/360] eae2dde5c87cb649 read triton_read isolated N=4294967296 hot -> contaminated median 4830.58 us 889.1 GB/s reasons=["foreign_cpu 3.27 cores > 2 top=[('radhakrishna.de', 2.9499999999999997), ('root', 0.259)]", 'canary_after 780.28 < 783.78 GB/s']
+2026-10-31 23:19:51,726 INFO [250/360] eae2dde5c87cb649 read triton_read isolated N=4294967296 hot -> contaminated median 4831.25 us 889.0 GB/s reasons=["foreign_cpu 2.02 cores > 2 top=[('radhakrishna.de', 1.008), ('root', 0.978)]", "foreign_cpu 2.19 cores > 2 top=[('radhakrishna.de', 2.163)]", "foreign_cpu 4.53 cores > 2 top=[('radhakrishna.de', 4.4559999999999995), ('root', 0.069)]"]
+2026-10-31 23:19:57,711 INFO [250/360] eae2dde5c87cb649 read triton_read isolated N=4294967296 hot -> contaminated median 4830.58 us 889.1 GB/s reasons=['canary_after 780.15 < 783.78 GB/s']
+2026-10-31 23:20:00,940 INFO waiting 30s: foreign_cpu 2.14 cores >= 2 top=[('radhakrishna.de', 1.727), ('prometheus', 0.316)]
+2026-10-31 23:20:35,928 INFO [250/360] eae2dde5c87cb649 read triton_read isolated N=4294967296 hot -> contaminated median 4832.05 us 888.9 GB/s reasons=['canary_after 780.26 < 783.78 GB/s']
+2026-10-31 23:20:41,701 INFO [250/360] eae2dde5c87cb649 read triton_read isolated N=4294967296 hot -> unclean_exhausted median 4831.98 us 888.9 GB/s reasons=["foreign_cpu 3.67 cores > 2 top=[('radhakrishna.de', 3.653)]", 'canary_after 780.57 < 783.78 GB/s']
+2026-10-31 23:20:47,453 INFO [251/360] ca0e50b4ecfb36c0 read triton_read isolated N=2147483648 cold -> contaminated median 2421.73 us 886.8 GB/s reasons=['canary_after 780.08 < 783.78 GB/s']
+2026-10-31 23:20:50,045 INFO waiting 30s: foreign_cpu 2.01 cores >= 2 top=[('radhakrishna.de', 1.7309999999999999), ('root', 0.237)]
+2026-10-31 23:21:24,764 INFO [251/360] ca0e50b4ecfb36c0 read triton_read isolated N=2147483648 cold -> contaminated median 2422.24 us 886.6 GB/s reasons=['canary_after 780.32 < 783.78 GB/s']
+2026-10-31 23:21:30,485 INFO [251/360] ca0e50b4ecfb36c0 read triton_read isolated N=2147483648 cold -> contaminated median 2422.30 us 886.5 GB/s reasons=["foreign_cpu 3.46 cores > 2 top=[('radhakrishna.de', 3.4259999999999997)]", "foreign_cpu 2.57 cores > 2 top=[('prometheus', 1.43), ('radhakrishna.de', 0.991)]", 'canary_after 780.61 < 783.78 GB/s']
+2026-10-31 23:21:35,590 INFO [251/360] ca0e50b4ecfb36c0 read triton_read isolated N=2147483648 cold -> contaminated median 2421.57 us 886.8 GB/s reasons=["foreign_cpu 2.06 cores > 2 top=[('root', 1.005), ('radhakrishna.de', 0.988)]", 'canary_after 780.39 < 783.78 GB/s']
+2026-10-31 23:21:41,442 INFO [251/360] ca0e50b4ecfb36c0 read triton_read isolated N=2147483648 cold -> contaminated median 2421.54 us 886.8 GB/s reasons=['canary_after 780.14 < 783.78 GB/s']
+2026-10-31 23:21:46,511 INFO [251/360] ca0e50b4ecfb36c0 read triton_read isolated N=2147483648 cold -> unclean_exhausted median 2421.73 us 886.8 GB/s reasons=["foreign_cpu 3.11 cores > 2 top=[('radhakrishna.de', 3.06)]", 'canary_after 780.01 < 783.78 GB/s']
+2026-10-31 23:21:52,177 INFO [252/360] 7d7f305280fe8b4e read torch_sum eager N=33554432 cold -> contaminated median 42.78 us 784.3 GB/s reasons=["foreign_cpu 2.24 cores > 2 top=[('radhakrishna.de', 2.195)]"]
+2026-10-31 23:21:57,307 INFO [252/360] 7d7f305280fe8b4e read torch_sum eager N=33554432 cold -> clean median 42.78 us 784.4 GB/s
+2026-10-31 23:22:03,803 INFO [253/360] 4a258393911fc368 copy torch_copy_ isolated N=4294967296 cold -> contaminated median 10712.80 us 801.8 GB/s reasons=["foreign_cpu 5.50 cores > 2 top=[('radhakrishna.de', 4.091), ('prometheus', 1.205), ('root', 0.10300000000000001)]", 'canary_after 780.17 < 783.78 GB/s']
+2026-10-31 23:22:10,926 INFO [253/360] 4a258393911fc368 copy torch_copy_ isolated N=4294967296 cold -> contaminated median 10713.62 us 801.8 GB/s reasons=["foreign_cpu 2.15 cores > 2 top=[('radhakrishna.de', 2.1290000000000004)]", "foreign_cpu 2.68 cores > 2 top=[('radhakrishna.de', 2.6319999999999997)]", "foreign_cpu 2.05 cores > 2 top=[('radhakrishna.de', 1.004), ('root', 1.003)]"]
+2026-10-31 23:22:17,845 INFO [253/360] 4a258393911fc368 copy torch_copy_ isolated N=4294967296 cold -> contaminated median 10689.17 us 803.6 GB/s reasons=["foreign_cpu 2.83 cores > 2 top=[('radhakrishna.de', 2.7809999999999997)]", 'canary_after 779.92 < 783.78 GB/s']
+2026-10-31 23:22:24,969 INFO [253/360] 4a258393911fc368 copy torch_copy_ isolated N=4294967296 cold -> contaminated median 10707.31 us 802.2 GB/s reasons=["foreign_cpu 3.24 cores > 2 top=[('radhakrishna.de', 3.1630000000000003)]", 'canary_after 780.24 < 783.78 GB/s']
+2026-10-31 23:22:31,844 INFO [253/360] 4a258393911fc368 copy torch_copy_ isolated N=4294967296 cold -> contaminated median 10723.46 us 801.0 GB/s reasons=["foreign_cpu 2.21 cores > 2 top=[('prometheus', 1.083), ('radhakrishna.de', 1.016)]", 'canary_after 780.46 < 783.78 GB/s']
+2026-10-31 23:22:38,963 INFO [253/360] 4a258393911fc368 copy torch_copy_ isolated N=4294967296 cold -> unclean_exhausted median 10727.12 us 800.8 GB/s reasons=['canary_after 780.41 < 783.78 GB/s']
+2026-10-31 23:22:44,194 INFO [254/360] 0d346ab778d96740 read torch_sum eager N=2097152 hot -> contaminated median 9.81 us 213.8 GB/s reasons=["foreign_cpu 2.06 cores > 2 top=[('radhakrishna.de', 1.004), ('root', 1.003)]"]
+2026-10-31 23:22:49,198 INFO [254/360] 0d346ab778d96740 read torch_sum eager N=2097152 hot -> contaminated median 9.84 us 213.2 GB/s reasons=["foreign_cpu 4.53 cores > 2 top=[('radhakrishna.de', 4.5280000000000005)]"]
+2026-10-31 23:22:54,260 INFO [254/360] 0d346ab778d96740 read torch_sum eager N=2097152 hot -> clean median 9.82 us 213.6 GB/s
+2026-10-31 23:22:58,217 INFO [255/360] 99798d99c37bdf26 read torch_sum isolated N=524288 hot -> clean median 18.78 us 27.9 GB/s
+2026-10-31 23:23:02,200 INFO [256/360] 8f96d472f7dd1e3d write torch_fill_ isolated N=2097152 hot -> contaminated median 12.96 us 161.8 GB/s reasons=["foreign_cpu 2.11 cores > 2 top=[('radhakrishna.de', 1.01), ('root', 0.9940000000000001)]", "foreign_cpu 2.03 cores > 2 top=[('radhakrishna.de', 0.985), ('root', 0.985)]"]
+2026-10-31 23:23:06,170 INFO [256/360] 8f96d472f7dd1e3d write torch_fill_ isolated N=2097152 hot -> contaminated median 12.96 us 161.8 GB/s reasons=["foreign_cpu 2.26 cores > 2 top=[('radhakrishna.de', 2.2270000000000003)]"]
+2026-10-31 23:23:10,138 INFO [256/360] 8f96d472f7dd1e3d write torch_fill_ isolated N=2097152 hot -> clean median 12.93 us 162.2 GB/s
+2026-10-31 23:23:15,661 INFO [257/360] bd2553f16f15840d copy torch_copy_ isolated N=2147483648 hot -> contaminated median 5370.72 us 799.7 GB/s reasons=["foreign_cpu 2.49 cores > 2 top=[('radhakrishna.de', 2.441)]", "foreign_cpu 2.76 cores > 2 top=[('radhakrishna.de', 2.73)]", 'canary_after 779.95 < 783.78 GB/s']
+2026-10-31 23:23:21,802 INFO [257/360] bd2553f16f15840d copy torch_copy_ isolated N=2147483648 hot -> contaminated median 5360.58 us 801.2 GB/s reasons=['canary_after 780.44 < 783.78 GB/s']
+2026-10-31 23:23:27,741 INFO [257/360] bd2553f16f15840d copy torch_copy_ isolated N=2147483648 hot -> contaminated median 5372.56 us 799.4 GB/s reasons=['canary_after 781.55 < 783.78 GB/s']
+2026-10-31 23:23:30,972 INFO waiting 30s: foreign_cpu 2.18 cores >= 2 top=[('radhakrishna.de', 1.738), ('prometheus', 0.382)]
+2026-10-31 23:24:05,916 INFO [257/360] bd2553f16f15840d copy torch_copy_ isolated N=2147483648 hot -> contaminated median 5368.94 us 800.0 GB/s reasons=['canary_after 780.44 < 783.78 GB/s']
+2026-10-31 23:24:11,654 INFO [257/360] bd2553f16f15840d copy torch_copy_ isolated N=2147483648 hot -> contaminated median 5372.22 us 799.5 GB/s reasons=["foreign_cpu 3.48 cores > 2 top=[('radhakrishna.de', 3.418)]", 'canary_after 780.55 < 783.78 GB/s']
+2026-10-31 23:24:17,798 INFO [257/360] bd2553f16f15840d copy torch_copy_ isolated N=2147483648 hot -> unclean_exhausted median 5367.76 us 800.1 GB/s reasons=['canary_after 780.35 < 783.78 GB/s']
+2026-10-31 23:24:22,670 INFO [258/360] 0bf1d339f34a36b8 write torch_fill_ isolated N=268435456 cold -> clean median 303.33 us 885.0 GB/s
+2026-10-31 23:24:28,577 INFO [259/360] 9158c2d1efca4a5e copy torch_copy_ graph N=536870912 hot -> contaminated median 1330.06 us 807.3 GB/s reasons=["foreign_cpu 3.72 cores > 2 top=[('radhakrishna.de', 3.686)]"]
+2026-10-31 23:24:33,445 INFO [259/360] 9158c2d1efca4a5e copy torch_copy_ graph N=536870912 hot -> clean median 1331.38 us 806.5 GB/s
+2026-10-31 23:24:37,407 INFO [260/360] e0b5dfc6c59282e9 read triton_read isolated N=1048576 cold -> clean median 18.99 us 55.5 GB/s
+2026-10-31 23:24:42,468 INFO [261/360] b7d06325b8955524 read triton_read eager N=1048576 cold -> clean median 9.70 us 108.6 GB/s
+2026-10-31 23:24:47,480 INFO [262/360] ac7417e60705e58f write torch_fill_ graph N=33554432 cold -> clean median 37.66 us 890.9 GB/s
+2026-10-31 23:24:52,288 INFO [263/360] 989a92c77e461b13 read triton_read eager N=4194304 hot -> contaminated median 9.59 us 438.0 GB/s reasons=["foreign_cpu 2.57 cores > 2 top=[('radhakrishna.de', 2.566)]"]
+2026-10-31 23:24:57,312 INFO [263/360] 989a92c77e461b13 read triton_read eager N=4194304 hot -> clean median 9.61 us 437.1 GB/s
+2026-10-31 23:25:02,330 INFO [264/360] 07c327c6d30fe0c5 read triton_read eager N=16777216 hot -> contaminated median 9.56 us 1755.2 GB/s reasons=["foreign_cpu 2.49 cores > 2 top=[('prometheus', 1.284), ('radhakrishna.de', 0.997), ('root', 0.068)]"]
+2026-10-31 23:25:07,152 INFO [264/360] 07c327c6d30fe0c5 read triton_read eager N=16777216 hot -> clean median 9.62 us 1743.6 GB/s
+2026-10-31 23:25:12,541 INFO [265/360] cd8fdd28585904f6 copy torch_copy_ graph N=262144 hot -> clean median 1.05 us 497.3 GB/s
+2026-10-31 23:25:17,307 INFO [266/360] 3bd5822efca7e600 write torch_fill_ eager N=536870912 hot -> contaminated median 602.09 us 891.7 GB/s reasons=["foreign_cpu 2.02 cores > 2 top=[('radhakrishna.de', 1.974)]", "foreign_cpu 3.10 cores > 2 top=[('radhakrishna.de', 3.1029999999999998)]"]
+2026-10-31 23:25:22,514 INFO [266/360] 3bd5822efca7e600 write torch_fill_ eager N=536870912 hot -> clean median 602.11 us 891.6 GB/s
+2026-10-31 23:25:27,977 INFO [267/360] 6b923b5ca37818c4 read torch_sum graph N=2147483648 hot -> clean median 2413.00 us 890.0 GB/s
+2026-10-31 23:25:33,296 INFO [268/360] f46d3f6f46368f4d write torch_fill_ graph N=268435456 hot -> contaminated median 301.08 us 891.6 GB/s reasons=["foreign_cpu 3.49 cores > 2 top=[('radhakrishna.de', 3.4709999999999996)]"]
+2026-10-31 23:25:38,379 INFO [268/360] f46d3f6f46368f4d write torch_fill_ graph N=268435456 hot -> clean median 301.08 us 891.6 GB/s
+2026-10-31 23:25:42,330 INFO [269/360] b14538faec2bf8b1 read torch_sum isolated N=1048576 cold -> clean median 18.85 us 55.6 GB/s
+2026-10-31 23:25:46,387 INFO [270/360] 29060e75d23dc1d9 read triton_read isolated N=2097152 cold -> clean median 19.07 us 110.2 GB/s
+2026-10-31 23:25:51,565 INFO [271/360] c4927479de72e082 copy torch_copy_ graph N=1048576 cold -> clean median 3.31 us 633.4 GB/s
+2026-10-31 23:25:56,419 INFO [272/360] 9342b19f58b31977 copy torch_copy_ eager N=536870912 hot -> contaminated median 1341.45 us 800.4 GB/s reasons=["foreign_cpu 2.20 cores > 2 top=[('radhakrishna.de', 2.132)]", "foreign_cpu 2.65 cores > 2 top=[('radhakrishna.de', 2.633)]"]
+2026-10-31 23:26:01,496 INFO [272/360] 9342b19f58b31977 copy torch_copy_ eager N=536870912 hot -> contaminated median 1341.39 us 800.5 GB/s reasons=["foreign_cpu 2.59 cores > 2 top=[('prometheus', 1.341), ('radhakrishna.de', 1.018), ('root', 0.085)]"]
+2026-10-31 23:26:06,572 INFO [272/360] 9342b19f58b31977 copy torch_copy_ eager N=536870912 hot -> clean median 1341.39 us 800.5 GB/s
+2026-10-31 23:26:10,107 INFO [273/360] e69bd0bd487d4275 read triton_read isolated N=2097152 hot -> clean median 18.88 us 111.3 GB/s
+2026-10-31 23:26:15,634 INFO [274/360] 683271478c5dc858 read torch_sum isolated N=2147483648 cold -> contaminated median 2425.31 us 885.4 GB/s reasons=["foreign_cpu 2.36 cores > 2 top=[('radhakrishna.de', 0.9890000000000001), ('balamurgan.k', 0.7609999999999999), ('root', 0.494)]", 'canary_after 779.85 < 783.78 GB/s']
+2026-10-31 23:26:19,070 INFO waiting 30s: foreign_cpu 2.52 cores >= 2 top=[('radhakrishna.de', 1.211), ('balamurgan.k', 1.149), ('root', 0.099)]
+2026-10-31 23:26:51,283 INFO waiting 60s: foreign_cpu 2.33 cores >= 2 top=[('balamurgan.k', 1.004), ('radhakrishna.de', 0.9990000000000001), ('root', 0.235)]
+2026-10-31 23:27:53,455 INFO waiting 120s: foreign_cpu 2.53 cores >= 2 top=[('balamurgan.k', 1.004), ('radhakrishna.de', 0.9990000000000001), ('root', 0.447)]
+2026-10-31 23:29:58,173 INFO [274/360] 683271478c5dc858 read torch_sum isolated N=2147483648 cold -> contaminated median 2425.09 us 885.5 GB/s reasons=["foreign_cpu 3.77 cores > 2 top=[('radhakrishna.de', 2.9350000000000005), ('root', 0.8079999999999999)]", 'canary_after 780.54 < 783.78 GB/s']
+2026-10-31 23:30:03,469 INFO [274/360] 683271478c5dc858 read torch_sum isolated N=2147483648 cold -> contaminated median 2425.38 us 885.4 GB/s reasons=['canary_after 780.34 < 783.78 GB/s']
+2026-10-31 23:30:08,563 INFO [274/360] 683271478c5dc858 read torch_sum isolated N=2147483648 cold -> contaminated median 2424.45 us 885.8 GB/s reasons=['canary_after 780.12 < 783.78 GB/s']
+2026-10-31 23:30:13,656 INFO [274/360] 683271478c5dc858 read torch_sum isolated N=2147483648 cold -> contaminated median 2425.18 us 885.5 GB/s reasons=["foreign_cpu 3.93 cores > 2 top=[('radhakrishna.de', 2.84), ('root', 1.0090000000000001)]", 'canary_after 780.44 < 783.78 GB/s']
+2026-10-31 23:30:18,548 INFO [274/360] 683271478c5dc858 read torch_sum isolated N=2147483648 cold -> unclean_exhausted median 2424.96 us 885.6 GB/s reasons=['canary_after 780.43 < 783.78 GB/s']
+2026-10-31 23:30:23,644 INFO [275/360] 4fca70dad3cdc4e9 read torch_sum eager N=262144 cold -> clean median 10.76 us 24.4 GB/s
+2026-10-31 23:30:28,730 INFO [276/360] 6480920a7a60882f copy torch_copy_ graph N=262144 cold -> contaminated median 1.59 us 329.4 GB/s reasons=["foreign_cpu 2.56 cores > 2 top=[('radhakrishna.de', 2.526)]", "foreign_cpu 4.16 cores > 2 top=[('radhakrishna.de', 4.104), ('root', 0.057)]"]
+2026-10-31 23:30:34,809 INFO [276/360] 6480920a7a60882f copy torch_copy_ graph N=262144 cold -> clean median 1.59 us 329.4 GB/s
+2026-10-31 23:30:40,357 INFO [277/360] 37b92f8bacff2b52 read torch_sum eager N=8388608 cold -> clean median 14.29 us 587.0 GB/s
+2026-10-31 23:30:45,465 INFO [278/360] 2659e7971e83a224 copy torch_copy_ graph N=134217728 cold -> contaminated median 335.58 us 799.9 GB/s reasons=["foreign_cpu 3.24 cores > 2 top=[('radhakrishna.de', 3.1630000000000003)]"]
+2026-10-31 23:30:50,354 INFO [278/360] 2659e7971e83a224 copy torch_copy_ graph N=134217728 cold -> clean median 335.40 us 800.3 GB/s
+2026-10-31 23:30:55,561 INFO [279/360] b04c08bf6f5dedc9 copy torch_copy_ graph N=67108864 hot -> clean median 154.78 us 867.2 GB/s
+2026-10-31 23:31:00,938 INFO [280/360] 8b46dde249f199c0 copy torch_copy_ isolated N=2147483648 cold -> contaminated median 5371.70 us 799.6 GB/s reasons=["foreign_cpu 2.80 cores > 2 top=[('radhakrishna.de', 1.5310000000000001), ('prometheus', 1.129), ('messagebus', 0.064)]", "foreign_cpu 3.99 cores > 2 top=[('radhakrishna.de', 3.990999999999999)]", 'canary_after 780.21 < 783.78 GB/s']
+2026-10-31 23:31:06,938 INFO [280/360] 8b46dde249f199c0 copy torch_copy_ isolated N=2147483648 cold -> contaminated median 5365.86 us 800.4 GB/s reasons=['canary_after 779.97 < 783.78 GB/s']
+2026-10-31 23:31:13,066 INFO [280/360] 8b46dde249f199c0 copy torch_copy_ isolated N=2147483648 cold -> contaminated median 5370.45 us 799.7 GB/s reasons=['canary_after 779.77 < 783.78 GB/s']
+2026-10-31 23:31:18,862 INFO [280/360] 8b46dde249f199c0 copy torch_copy_ isolated N=2147483648 cold -> contaminated median 5370.94 us 799.7 GB/s reasons=["foreign_cpu 3.05 cores > 2 top=[('radhakrishna.de', 3.0200000000000005)]", 'canary_after 780.26 < 783.78 GB/s']
+2026-10-31 23:31:24,855 INFO [280/360] 8b46dde249f199c0 copy torch_copy_ isolated N=2147483648 cold -> contaminated median 5373.57 us 799.3 GB/s reasons=["foreign_cpu 2.01 cores > 2 top=[('radhakrishna.de', 0.998), ('root', 0.9740000000000001)]", 'canary_after 780.12 < 783.78 GB/s']
+2026-10-31 23:31:30,852 INFO [280/360] 8b46dde249f199c0 copy torch_copy_ isolated N=2147483648 cold -> unclean_exhausted median 5373.41 us 799.3 GB/s reasons=["foreign_cpu 2.42 cores > 2 top=[('prometheus', 1.265), ('radhakrishna.de', 1.0090000000000001)]", 'canary_after 780.15 < 783.78 GB/s']
+2026-10-31 23:31:35,245 INFO [281/360] 292ce444a31fcbd7 write torch_fill_ isolated N=8388608 hot -> clean median 13.04 us 643.3 GB/s
+2026-10-31 23:31:40,498 INFO [282/360] c432a93fc6ff4bcc copy torch_copy_ eager N=524288 cold -> clean median 5.72 us 183.3 GB/s
+2026-10-31 23:31:45,504 INFO [283/360] 81d03e8aea89989d read torch_sum graph N=134217728 cold -> clean median 156.36 us 858.4 GB/s
+2026-10-31 23:31:50,727 INFO [284/360] c7c16dbe9e9048ba read triton_read eager N=1073741824 hot -> contaminated median 1205.69 us 890.6 GB/s reasons=["foreign_cpu 3.15 cores > 2 top=[('radhakrishna.de', 3.097)]"]
+2026-10-31 23:31:56,824 INFO [284/360] c7c16dbe9e9048ba read triton_read eager N=1073741824 hot -> contaminated median 1205.68 us 890.6 GB/s reasons=["foreign_cpu 6.22 cores > 2 top=[('radhakrishna.de', 5.21), ('root', 1.008)]"]
+2026-10-31 23:32:02,731 INFO [284/360] c7c16dbe9e9048ba read triton_read eager N=1073741824 hot -> contaminated median 1205.74 us 890.5 GB/s reasons=["foreign_cpu 2.34 cores > 2 top=[('prometheus', 1.26), ('radhakrishna.de', 0.981)]"]
+2026-10-31 23:32:08,815 INFO [284/360] c7c16dbe9e9048ba read triton_read eager N=1073741824 hot -> clean median 1205.70 us 890.6 GB/s
+2026-10-31 23:32:14,828 INFO [285/360] c2935ab0abbb8359 copy torch_copy_ eager N=2147483648 hot -> contaminated median 5360.66 us 801.2 GB/s reasons=["foreign_cpu 3.37 cores > 2 top=[('radhakrishna.de', 3.34)]", 'canary_after 780.57 < 783.78 GB/s']
+2026-10-31 23:32:20,841 INFO [285/360] c2935ab0abbb8359 copy torch_copy_ eager N=2147483648 hot -> contaminated median 5359.57 us 801.4 GB/s reasons=['canary_after 779.99 < 783.78 GB/s']
+2026-10-31 23:32:26,854 INFO [285/360] c2935ab0abbb8359 copy torch_copy_ eager N=2147483648 hot -> contaminated median 5362.48 us 800.9 GB/s reasons=['canary_after 779.99 < 783.78 GB/s']
+2026-10-31 23:32:32,869 INFO [285/360] c2935ab0abbb8359 copy torch_copy_ eager N=2147483648 hot -> contaminated median 5362.16 us 801.0 GB/s reasons=["foreign_cpu 2.62 cores > 2 top=[('prometheus', 1.341), ('radhakrishna.de', 1.01), ('root', 0.15100000000000002)]", 'canary_after 780.44 < 783.78 GB/s']
+2026-10-31 23:32:38,880 INFO [285/360] c2935ab0abbb8359 copy torch_copy_ eager N=2147483648 hot -> contaminated median 5361.23 us 801.1 GB/s reasons=["foreign_cpu 2.28 cores > 2 top=[('radhakrishna.de', 2.263)]", "foreign_cpu 2.34 cores > 2 top=[('radhakrishna.de', 2.29)]", 'canary_after 779.68 < 783.78 GB/s']
+2026-10-31 23:32:44,903 INFO [285/360] c2935ab0abbb8359 copy torch_copy_ eager N=2147483648 hot -> unclean_exhausted median 5358.59 us 801.5 GB/s reasons=['canary_after 780.28 < 783.78 GB/s']
+2026-10-31 23:32:49,297 INFO [286/360] 136e8e85b01c6ad7 read torch_sum isolated N=262144 hot -> clean median 15.90 us 16.5 GB/s
+2026-10-31 23:32:54,426 INFO [287/360] 7678316373da92c4 read triton_read isolated N=1073741824 cold -> contaminated median 1216.94 us 882.3 GB/s reasons=["foreign_cpu 3.46 cores > 2 top=[('radhakrishna.de', 3.433)]", 'canary_after 780.08 < 783.78 GB/s']
+2026-10-31 23:32:59,339 INFO [287/360] 7678316373da92c4 read triton_read isolated N=1073741824 cold -> contaminated median 1217.09 us 882.2 GB/s reasons=['canary_after 780.34 < 783.78 GB/s']
+2026-10-31 23:33:02,156 INFO waiting 30s: foreign_cpu 2.10 cores >= 2 top=[('radhakrishna.de', 1.676), ('prometheus', 0.358)]
+2026-10-31 23:33:36,703 INFO [287/360] 7678316373da92c4 read triton_read isolated N=1073741824 cold -> contaminated median 1216.99 us 882.3 GB/s reasons=['canary_after 780.03 < 783.78 GB/s']
+2026-10-31 23:33:41,428 INFO [287/360] 7678316373da92c4 read triton_read isolated N=1073741824 cold -> contaminated median 1217.09 us 882.2 GB/s reasons=['canary_after 780.26 < 783.78 GB/s']
+2026-10-31 23:33:46,336 INFO [287/360] 7678316373da92c4 read triton_read isolated N=1073741824 cold -> contaminated median 1217.07 us 882.2 GB/s reasons=['canary_after 780.30 < 783.78 GB/s']
+2026-10-31 23:33:51,463 INFO [287/360] 7678316373da92c4 read triton_read isolated N=1073741824 cold -> unclean_exhausted median 1217.47 us 881.9 GB/s reasons=["foreign_cpu 3.42 cores > 2 top=[('radhakrishna.de', 3.417)]", 'canary_after 780.43 < 783.78 GB/s']
+2026-10-31 23:33:56,499 INFO [288/360] 1d2eeb4441546da0 write torch_fill_ graph N=67108864 cold -> clean median 75.30 us 891.2 GB/s
+2026-10-31 23:34:00,311 INFO [289/360] 692f4dd0740580bf write torch_fill_ isolated N=67108864 hot -> clean median 26.94 us 2490.7 GB/s
+2026-10-31 23:34:04,348 INFO [290/360] 14a20c2885979846 copy torch_copy_ isolated N=2097152 cold -> clean median 14.14 us 296.5 GB/s
+2026-10-31 23:34:08,863 INFO [291/360] f33210d6a4e54d5a copy torch_copy_ isolated N=134217728 hot -> clean median 338.98 us 791.9 GB/s
+2026-10-31 23:34:14,286 INFO [292/360] 741e7d12d499fe31 read triton_read eager N=2097152 hot -> clean median 9.70 us 216.7 GB/s
+2026-10-31 23:34:19,390 INFO [293/360] df418a10270e8341 read triton_read eager N=33554432 cold -> clean median 39.60 us 847.4 GB/s
+2026-10-31 23:34:24,673 INFO [294/360] 23d10fbef443b711 read torch_sum eager N=524288 cold -> contaminated median 9.94 us 52.7 GB/s reasons=["foreign_cpu 3.15 cores > 2 top=[('radhakrishna.de', 3.13)]"]
+2026-10-31 23:34:29,516 INFO [294/360] 23d10fbef443b711 read torch_sum eager N=524288 cold -> clean median 9.93 us 52.8 GB/s
+2026-10-31 23:34:32,073 INFO waiting 30s: foreign_cpu 2.20 cores >= 2 top=[('radhakrishna.de', 1.747), ('prometheus', 0.326)]
+2026-10-31 23:35:06,584 INFO [295/360] 729c29ccd15013cf read triton_read graph N=33554432 cold -> clean median 39.02 us 860.1 GB/s
+2026-10-31 23:35:11,495 INFO [296/360] 629574592f73744f read torch_sum graph N=4194304 hot -> contaminated median 5.18 us 810.3 GB/s reasons=["foreign_cpu 3.78 cores > 2 top=[('radhakrishna.de', 3.749)]"]
+2026-10-31 23:35:16,399 INFO [296/360] 629574592f73744f read torch_sum graph N=4194304 hot -> clean median 5.18 us 810.3 GB/s
+2026-10-31 23:35:21,522 INFO [297/360] 336d889d7a10e082 read torch_sum graph N=524288 hot -> clean median 4.89 us 107.2 GB/s
+2026-10-31 23:35:26,520 INFO [298/360] 276e090a33617b60 read triton_read eager N=134217728 cold -> contaminated median 152.81 us 878.4 GB/s reasons=["foreign_cpu 5.35 cores > 2 top=[('radhakrishna.de', 4.3629999999999995), ('root', 0.895)]"]
+2026-10-31 23:35:31,518 INFO [298/360] 276e090a33617b60 read triton_read eager N=134217728 cold -> contaminated median 152.80 us 878.4 GB/s reasons=["foreign_cpu 2.47 cores > 2 top=[('prometheus', 1.2819999999999998), ('radhakrishna.de', 1.013), ('messagebus', 0.063)]"]
+2026-10-31 23:35:36,459 INFO [298/360] 276e090a33617b60 read triton_read eager N=134217728 cold -> contaminated median 152.82 us 878.3 GB/s reasons=["foreign_cpu 2.30 cores > 2 top=[('radhakrishna.de', 2.234)]"]
+2026-10-31 23:35:41,464 INFO [298/360] 276e090a33617b60 read triton_read eager N=134217728 cold -> clean median 152.82 us 878.3 GB/s
+2026-10-31 23:35:46,465 INFO [299/360] dbee496d7f07d422 write torch_fill_ isolated N=2147483648 hot -> clean median 2413.31 us 889.8 GB/s
+2026-10-31 23:35:51,234 INFO [300/360] 5cd95e506866b7ec read torch_sum isolated N=536870912 hot -> contaminated median 616.18 us 871.3 GB/s reasons=["foreign_cpu 3.09 cores > 2 top=[('radhakrishna.de', 3.0580000000000003)]"]
+2026-10-31 23:35:56,201 INFO [300/360] 5cd95e506866b7ec read torch_sum isolated N=536870912 hot -> clean median 616.14 us 871.3 GB/s
+2026-10-31 23:36:01,537 INFO [301/360] 17bdc02e5c6a3015 read torch_sum graph N=1048576 hot -> contaminated median 4.90 us 213.8 GB/s reasons=["foreign_cpu 2.65 cores > 2 top=[('prometheus', 1.324), ('radhakrishna.de', 1.0090000000000001), ('root', 0.264)]", "foreign_cpu 2.84 cores > 2 top=[('root', 1.821), ('radhakrishna.de', 0.987)]"]
+2026-10-31 23:36:06,498 INFO [301/360] 17bdc02e5c6a3015 read torch_sum graph N=1048576 hot -> contaminated median 4.91 us 213.8 GB/s reasons=["foreign_cpu 3.81 cores > 2 top=[('radhakrishna.de', 3.7570000000000006)]"]
+2026-10-31 23:36:11,426 INFO [301/360] 17bdc02e5c6a3015 read torch_sum graph N=1048576 hot -> clean median 4.90 us 213.8 GB/s
+2026-10-31 23:36:15,665 INFO [302/360] a45a30ac2d71c5cd read triton_read isolated N=262144 cold -> contaminated median 19.07 us 14.0 GB/s reasons=["foreign_cpu 2.68 cores > 2 top=[('radhakrishna.de', 2.644)]"]
+2026-10-31 23:36:19,480 INFO [302/360] a45a30ac2d71c5cd read triton_read isolated N=262144 cold -> clean median 19.17 us 13.9 GB/s
+2026-10-31 23:36:24,440 INFO [303/360] 96e20498deb9dd8b copy torch_copy_ eager N=67108864 cold -> contaminated median 166.54 us 805.9 GB/s reasons=["foreign_cpu 2.44 cores > 2 top=[('radhakrishna.de', 2.406)]", "foreign_cpu 2.56 cores > 2 top=[('radhakrishna.de', 2.548)]"]
+2026-10-31 23:36:29,455 INFO [303/360] 96e20498deb9dd8b copy torch_copy_ eager N=67108864 cold -> clean median 166.62 us 805.5 GB/s
+2026-10-31 23:36:32,070 INFO waiting 30s: foreign_cpu 2.13 cores >= 2 top=[('radhakrishna.de', 1.64), ('prometheus', 0.353), ('root', 0.057)]
+2026-10-31 23:37:06,558 INFO [304/360] 871dc4dc2018fb1e read triton_read eager N=262144 hot -> contaminated median 9.64 us 27.7 GB/s reasons=["foreign_cpu 2.03 cores > 2 top=[('root', 0.988), ('radhakrishna.de', 0.988)]"]
+2026-10-31 23:37:11,405 INFO [304/360] 871dc4dc2018fb1e read triton_read eager N=262144 hot -> clean median 9.66 us 27.6 GB/s
+2026-10-31 23:37:16,497 INFO [305/360] 1da9fd5fd5072703 read torch_sum eager N=4194304 cold -> clean median 9.94 us 421.8 GB/s
+2026-10-31 23:37:21,487 INFO [306/360] 30d1efa1654a6e0e write torch_fill_ eager N=67108864 cold -> contaminated median 75.28 us 891.4 GB/s reasons=["foreign_cpu 2.98 cores > 2 top=[('radhakrishna.de', 2.945)]"]
+2026-10-31 23:37:26,498 INFO [306/360] 30d1efa1654a6e0e write torch_fill_ eager N=67108864 cold -> clean median 75.28 us 891.4 GB/s
+2026-10-31 23:37:31,815 INFO [307/360] be8778694ae75781 write torch_fill_ isolated N=4294967296 cold -> contaminated median 4824.45 us 890.3 GB/s reasons=["foreign_cpu 2.20 cores > 2 top=[('prometheus', 1.11), ('radhakrishna.de', 1.014)]", 'canary_after 780.12 < 783.78 GB/s']
+2026-10-31 23:37:37,956 INFO [307/360] be8778694ae75781 write torch_fill_ isolated N=4294967296 cold -> contaminated median 4824.00 us 890.3 GB/s reasons=["foreign_cpu 3.14 cores > 2 top=[('radhakrishna.de', 3.0909999999999997)]", 'canary_after 780.05 < 783.78 GB/s']
+2026-10-31 23:37:43,896 INFO [307/360] be8778694ae75781 write torch_fill_ isolated N=4294967296 cold -> contaminated median 4823.65 us 890.4 GB/s reasons=['canary_after 780.37 < 783.78 GB/s']
+2026-10-31 23:37:49,837 INFO [307/360] be8778694ae75781 write torch_fill_ isolated N=4294967296 cold -> contaminated median 4824.11 us 890.3 GB/s reasons=['canary_after 780.35 < 783.78 GB/s']
+2026-10-31 23:37:55,980 INFO [307/360] be8778694ae75781 write torch_fill_ isolated N=4294967296 cold -> contaminated median 4824.40 us 890.3 GB/s reasons=['canary_after 779.92 < 783.78 GB/s']
+2026-10-31 23:38:01,923 INFO [307/360] be8778694ae75781 write torch_fill_ isolated N=4294967296 cold -> unclean_exhausted median 4824.16 us 890.3 GB/s reasons=["foreign_cpu 2.35 cores > 2 top=[('prometheus', 1.189), ('radhakrishna.de', 0.99), ('messagebus', 0.066)]", "foreign_cpu 4.36 cores > 2 top=[('radhakrishna.de', 3.3449999999999998), ('root', 0.981)]", "foreign_cpu 2.69 cores > 2 top=[('radhakrishna.de', 1.6199999999999999), ('root', 0.995)]"]
+2026-10-31 23:38:07,529 INFO [308/360] b356920605da8d5b read torch_sum graph N=67108864 cold -> clean median 80.97 us 828.8 GB/s
+2026-10-31 23:38:10,126 INFO waiting 30s: foreign_cpu 2.03 cores >= 2 top=[('radhakrishna.de', 1.9929999999999999)]
+2026-10-31 23:38:44,805 INFO [309/360] 52249ba6bfcc7b7f copy torch_copy_ isolated N=1073741824 hot -> contaminated median 2690.88 us 798.1 GB/s reasons=["foreign_cpu 2.07 cores > 2 top=[('radhakrishna.de', 1.0), ('root', 0.9990000000000001)]"]
+2026-10-31 23:38:50,691 INFO [309/360] 52249ba6bfcc7b7f copy torch_copy_ isolated N=1073741824 hot -> contaminated median 2690.43 us 798.2 GB/s reasons=["foreign_cpu 4.04 cores > 2 top=[('radhakrishna.de', 4.022)]"]
+2026-10-31 23:38:55,499 INFO [309/360] 52249ba6bfcc7b7f copy torch_copy_ isolated N=1073741824 hot -> clean median 2689.18 us 798.6 GB/s
+2026-10-31 23:39:00,465 INFO [310/360] 2cf4a09a9471c3c0 copy torch_copy_ eager N=1048576 cold -> contaminated median 5.58 us 375.8 GB/s reasons=["foreign_cpu 2.55 cores > 2 top=[('prometheus', 1.45), ('radhakrishna.de', 1.015)]"]
+2026-10-31 23:39:05,525 INFO [310/360] 2cf4a09a9471c3c0 copy torch_copy_ eager N=1048576 cold -> contaminated median 5.59 us 375.0 GB/s reasons=["foreign_cpu 3.71 cores > 2 top=[('radhakrishna.de', 3.6650000000000005)]"]
+2026-10-31 23:39:10,622 INFO [310/360] 2cf4a09a9471c3c0 copy torch_copy_ eager N=1048576 cold -> clean median 5.59 us 375.2 GB/s
+2026-10-31 23:39:15,753 INFO [311/360] 3049790d79b25754 copy torch_copy_ graph N=536870912 cold -> clean median 1330.35 us 807.1 GB/s
+2026-10-31 23:39:20,556 INFO [312/360] 665d2c80f8a30d7d write torch_fill_ isolated N=67108864 cold -> clean median 76.99 us 871.6 GB/s
+2026-10-31 23:39:25,666 INFO [313/360] b051687f429698cf copy torch_copy_ graph N=2097152 cold -> clean median 5.40 us 776.1 GB/s
+2026-10-31 23:39:30,531 INFO [314/360] c45a60e0073a71ed write torch_fill_ graph N=134217728 cold -> contaminated median 150.57 us 891.4 GB/s reasons=["foreign_cpu 2.99 cores > 2 top=[('radhakrishna.de', 2.9429999999999996)]", "foreign_cpu 2.29 cores > 2 top=[('prometheus', 1.1340000000000001), ('radhakrishna.de', 0.988), ('messagebus', 0.055)]"]
+2026-10-31 23:39:35,618 INFO [314/360] c45a60e0073a71ed write torch_fill_ graph N=134217728 cold -> clean median 150.57 us 891.4 GB/s
+2026-10-31 23:39:40,585 INFO [315/360] 429a90d4bd0a60fa copy torch_copy_ graph N=4194304 hot -> clean median 2.39 us 3514.1 GB/s
+2026-10-31 23:39:45,513 INFO [316/360] a47f41727a9b150e read torch_sum isolated N=1073741824 cold -> contaminated median 1219.04 us 880.8 GB/s reasons=["foreign_cpu 3.10 cores > 2 top=[('radhakrishna.de', 3.08)]", "foreign_cpu 2.25 cores > 2 top=[('radhakrishna.de', 2.16)]", 'canary_after 780.10 < 783.78 GB/s']
+2026-10-31 23:39:50,387 INFO [316/360] a47f41727a9b150e read torch_sum isolated N=1073741824 cold -> contaminated median 1219.23 us 880.7 GB/s reasons=["foreign_cpu 2.01 cores > 2 top=[('radhakrishna.de', 0.9790000000000001), ('root', 0.976)]", 'canary_after 780.34 < 783.78 GB/s']
+2026-10-31 23:39:55,517 INFO [316/360] a47f41727a9b150e read torch_sum isolated N=1073741824 cold -> contaminated median 1218.96 us 880.9 GB/s reasons=['canary_after 780.17 < 783.78 GB/s']
+2026-10-31 23:40:00,430 INFO [316/360] a47f41727a9b150e read torch_sum isolated N=1073741824 cold -> contaminated median 1219.20 us 880.7 GB/s reasons=["foreign_cpu 2.82 cores > 2 top=[('prometheus', 1.702), ('radhakrishna.de', 0.961), ('messagebus', 0.08199999999999999)]", 'canary_after 780.30 < 783.78 GB/s']
+2026-10-31 23:40:05,565 INFO [316/360] a47f41727a9b150e read torch_sum isolated N=1073741824 cold -> contaminated median 1218.98 us 880.9 GB/s reasons=['canary_after 780.35 < 783.78 GB/s']
+2026-10-31 23:40:10,480 INFO [316/360] a47f41727a9b150e read torch_sum isolated N=1073741824 cold -> unclean_exhausted median 1219.04 us 880.8 GB/s reasons=["foreign_cpu 3.84 cores > 2 top=[('radhakrishna.de', 3.804)]", 'canary_after 780.37 < 783.78 GB/s']
+2026-10-31 23:40:15,417 INFO [317/360] 07e5029e83a519db copy torch_copy_ eager N=16777216 cold -> clean median 41.02 us 817.9 GB/s
+2026-10-31 23:40:19,892 INFO [318/360] f4c795be56bf592a read torch_sum isolated N=268435456 hot -> clean median 314.96 us 852.3 GB/s
+2026-10-31 23:40:25,409 INFO [319/360] d39dacfd9b5980f9 read triton_read eager N=16777216 cold -> contaminated median 20.65 us 812.8 GB/s reasons=["foreign_cpu 2.81 cores > 2 top=[('radhakrishna.de', 2.7769999999999997)]", "foreign_cpu 3.41 cores > 2 top=[('radhakrishna.de', 3.3840000000000003)]"]
+2026-10-31 23:40:30,532 INFO [319/360] d39dacfd9b5980f9 read triton_read eager N=16777216 cold -> contaminated median 20.65 us 812.8 GB/s reasons=["foreign_cpu 2.92 cores > 2 top=[('prometheus', 1.794), ('radhakrishna.de', 0.993), ('messagebus', 0.055)]"]
+2026-10-31 23:40:35,414 INFO [319/360] d39dacfd9b5980f9 read triton_read eager N=16777216 cold -> clean median 20.65 us 812.9 GB/s
+2026-10-31 23:40:40,471 INFO [320/360] af98711babeb1a32 copy torch_copy_ eager N=2097152 cold -> clean median 5.91 us 710.0 GB/s
+2026-10-31 23:40:44,205 INFO [321/360] 1220aebfcc93aa7f write torch_fill_ isolated N=4194304 hot -> clean median 12.96 us 323.6 GB/s
+2026-10-31 23:40:49,390 INFO [322/360] 741ff70f94af8a85 read triton_read isolated N=536870912 hot -> contaminated median 614.40 us 873.8 GB/s reasons=["foreign_cpu 2.80 cores > 2 top=[('radhakrishna.de', 2.7510000000000003)]"]
+2026-10-31 23:40:54,382 INFO [322/360] 741ff70f94af8a85 read triton_read isolated N=536870912 hot -> clean median 614.37 us 873.9 GB/s
+2026-10-31 23:40:57,178 INFO waiting 30s: foreign_cpu 2.11 cores >= 2 top=[('radhakrishna.de', 1.81), ('root', 0.265)]
+2026-10-31 23:41:29,390 INFO waiting 60s: foreign_cpu 2.16 cores >= 2 top=[('radhakrishna.de', 1.8439999999999999), ('root', 0.264)]
+2026-10-31 23:42:32,860 INFO [323/360] 8fc17e697381989d copy torch_copy_ isolated N=8388608 cold -> contaminated median 24.42 us 687.1 GB/s reasons=["foreign_cpu 4.08 cores > 2 top=[('radhakrishna.de', 4.059)]"]
+2026-10-31 23:42:37,544 INFO [323/360] 8fc17e697381989d copy torch_copy_ isolated N=8388608 cold -> clean median 24.62 us 681.3 GB/s
+2026-10-31 23:42:42,461 INFO [324/360] 910aec02c442bb4a read torch_sum graph N=67108864 hot -> contaminated median 15.96 us 4205.9 GB/s reasons=["foreign_cpu 3.12 cores > 2 top=[('radhakrishna.de', 3.083)]"]
+2026-10-31 23:42:47,609 INFO [324/360] 910aec02c442bb4a read torch_sum graph N=67108864 hot -> clean median 15.94 us 4208.8 GB/s
+2026-10-31 23:42:52,449 INFO [325/360] 272fa3ec4300fd66 write torch_fill_ eager N=16777216 hot -> clean median 6.23 us 2691.8 GB/s
+2026-10-31 23:42:57,860 INFO [326/360] 9ee08dcd8686a8db read triton_read graph N=2097152 cold -> contaminated median 3.63 us 578.5 GB/s reasons=["foreign_cpu 4.78 cores > 2 top=[('radhakrishna.de', 4.046), ('root', 0.701)]"]
+2026-10-31 23:43:02,848 INFO [326/360] 9ee08dcd8686a8db read triton_read graph N=2097152 cold -> contaminated median 3.63 us 578.6 GB/s reasons=["foreign_cpu 2.47 cores > 2 top=[('prometheus', 1.385), ('radhakrishna.de', 1.001)]"]
+2026-10-31 23:43:07,823 INFO [326/360] 9ee08dcd8686a8db read triton_read graph N=2097152 cold -> clean median 3.63 us 578.6 GB/s
+2026-10-31 23:43:13,522 INFO [327/360] 8386255932e0ab60 copy torch_copy_ eager N=4194304 cold -> contaminated median 9.64 us 870.3 GB/s reasons=["foreign_cpu 3.22 cores > 2 top=[('radhakrishna.de', 3.186)]"]
+2026-10-31 23:43:18,384 INFO [327/360] 8386255932e0ab60 copy torch_copy_ eager N=4194304 cold -> clean median 9.64 us 870.5 GB/s
+2026-10-31 23:43:24,599 INFO [328/360] cf4faa90567c9369 write torch_fill_ graph N=4294967296 hot -> contaminated median 4816.70 us 891.7 GB/s reasons=['canary_after 780.43 < 783.78 GB/s']
+2026-10-31 23:43:30,596 INFO [328/360] cf4faa90567c9369 write torch_fill_ graph N=4294967296 hot -> contaminated median 4816.61 us 891.7 GB/s reasons=["foreign_cpu 2.96 cores > 2 top=[('radhakrishna.de', 2.927)]", "foreign_cpu 3.30 cores > 2 top=[('prometheus', 2.088), ('radhakrishna.de', 0.988), ('messagebus', 0.113)]", 'canary_after 779.99 < 783.78 GB/s']
+2026-10-31 23:43:36,591 INFO [328/360] cf4faa90567c9369 write torch_fill_ graph N=4294967296 hot -> contaminated median 4816.63 us 891.7 GB/s reasons=["foreign_cpu 4.20 cores > 2 top=[('radhakrishna.de', 4.135)]", 'canary_after 780.37 < 783.78 GB/s']
+2026-10-31 23:43:42,725 INFO [328/360] cf4faa90567c9369 write torch_fill_ graph N=4294967296 hot -> contaminated median 4816.51 us 891.7 GB/s reasons=['canary_after 780.17 < 783.78 GB/s']
+2026-10-31 23:43:49,640 INFO [328/360] cf4faa90567c9369 write torch_fill_ graph N=4294967296 hot -> contaminated median 4816.47 us 891.7 GB/s reasons=['canary_after 780.37 < 783.78 GB/s']
+2026-10-31 23:43:55,633 INFO [328/360] cf4faa90567c9369 write torch_fill_ graph N=4294967296 hot -> unclean_exhausted median 4816.50 us 891.7 GB/s reasons=["foreign_cpu 3.29 cores > 2 top=[('radhakrishna.de', 3.227)]", 'canary_after 780.26 < 783.78 GB/s']
+2026-10-31 23:44:00,639 INFO [329/360] 7aa258c3211b55d1 copy torch_copy_ graph N=8388608 hot -> contaminated median 4.01 us 4186.9 GB/s reasons=["foreign_cpu 2.59 cores > 2 top=[('prometheus', 1.5), ('radhakrishna.de', 0.9740000000000001)]"]
+2026-10-31 23:44:05,718 INFO [329/360] 7aa258c3211b55d1 copy torch_copy_ graph N=8388608 hot -> contaminated median 4.01 us 4188.9 GB/s reasons=["foreign_cpu 2.08 cores > 2 top=[('radhakrishna.de', 1.02), ('root', 0.982)]"]
+2026-10-31 23:44:10,526 INFO [329/360] 7aa258c3211b55d1 copy torch_copy_ graph N=8388608 hot -> contaminated median 4.01 us 4186.4 GB/s reasons=["foreign_cpu 2.60 cores > 2 top=[('radhakrishna.de', 2.513)]", "foreign_cpu 2.24 cores > 2 top=[('radhakrishna.de', 2.2079999999999997)]"]
+2026-10-31 23:44:15,497 INFO [329/360] 7aa258c3211b55d1 copy torch_copy_ graph N=8388608 hot -> clean median 4.01 us 4184.0 GB/s
+2026-10-31 23:44:20,482 INFO [330/360] eebaa9e4e6c3b6a0 read torch_sum graph N=262144 hot -> clean median 5.55 us 47.2 GB/s
+2026-10-31 23:44:25,393 INFO [331/360] e195e63f66cba7c9 read torch_sum graph N=16777216 hot -> contaminated median 7.80 us 2150.4 GB/s reasons=["foreign_cpu 3.43 cores > 2 top=[('radhakrishna.de', 3.367)]"]
+2026-10-31 23:44:30,516 INFO [331/360] e195e63f66cba7c9 read torch_sum graph N=16777216 hot -> contaminated median 7.80 us 2151.2 GB/s reasons=["foreign_cpu 2.97 cores > 2 top=[('prometheus', 1.8519999999999999), ('radhakrishna.de', 0.9990000000000001), ('messagebus', 0.09699999999999999)]"]
+2026-10-31 23:44:35,399 INFO [331/360] e195e63f66cba7c9 read torch_sum graph N=16777216 hot -> clean median 7.80 us 2150.4 GB/s
+2026-10-31 23:44:40,712 INFO [332/360] 8bce0c205435de88 read triton_read graph N=524288 hot -> contaminated median 1.69 us 312.9 GB/s reasons=["foreign_cpu 3.82 cores > 2 top=[('radhakrishna.de', 3.749)]"]
+2026-10-31 23:44:46,637 INFO [332/360] 8bce0c205435de88 read triton_read graph N=524288 hot -> clean median 1.69 us 312.8 GB/s
+2026-10-31 23:44:51,521 INFO [333/360] c79c1e27e8a2a8c1 copy torch_copy_ eager N=134217728 cold -> clean median 334.93 us 801.5 GB/s
+2026-10-31 23:44:57,593 INFO [334/360] 79a227aef34614e4 read torch_sum eager N=4294967296 hot -> contaminated median 4825.77 us 890.0 GB/s reasons=["foreign_cpu 3.34 cores > 2 top=[('radhakrishna.de', 3.3059999999999996)]", 'canary_after 779.95 < 783.78 GB/s']
+2026-10-31 23:45:03,838 INFO [334/360] 79a227aef34614e4 read torch_sum eager N=4294967296 hot -> contaminated median 4825.86 us 890.0 GB/s reasons=["foreign_cpu 2.29 cores > 2 top=[('prometheus', 1.079), ('radhakrishna.de', 0.998), ('root', 0.09699999999999999)]"]
+2026-10-31 23:45:09,895 INFO [334/360] 79a227aef34614e4 read torch_sum eager N=4294967296 hot -> contaminated median 4825.78 us 890.0 GB/s reasons=['canary_after 780.19 < 783.78 GB/s']
+2026-10-31 23:45:15,952 INFO [334/360] 79a227aef34614e4 read torch_sum eager N=4294967296 hot -> contaminated median 4825.66 us 890.0 GB/s reasons=["foreign_cpu 2.30 cores > 2 top=[('radhakrishna.de', 2.25)]", 'canary_after 780.39 < 783.78 GB/s']
+2026-10-31 23:45:22,007 INFO [334/360] 79a227aef34614e4 read torch_sum eager N=4294967296 hot -> contaminated median 4825.78 us 890.0 GB/s reasons=["foreign_cpu 3.63 cores > 2 top=[('radhakrishna.de', 3.584)]", 'canary_after 780.08 < 783.78 GB/s']
+2026-10-31 23:45:28,904 INFO [334/360] 79a227aef34614e4 read torch_sum eager N=4294967296 hot -> unclean_exhausted median 4825.78 us 890.0 GB/s reasons=["foreign_cpu 3.38 cores > 2 top=[('radhakrishna.de', 3.3200000000000003)]", 'canary_after 780.19 < 783.78 GB/s']
+2026-10-31 23:45:32,857 INFO [335/360] a31f18324b6a2fc5 write torch_fill_ isolated N=1048576 cold -> clean median 13.09 us 80.1 GB/s
+2026-10-31 23:45:36,600 INFO [336/360] d390883d142adfea read torch_sum isolated N=4194304 hot -> contaminated median 18.72 us 224.1 GB/s reasons=["foreign_cpu 2.45 cores > 2 top=[('radhakrishna.de', 2.4)]", "foreign_cpu 2.42 cores > 2 top=[('radhakrishna.de', 2.3550000000000004)]"]
+2026-10-31 23:45:40,583 INFO [336/360] d390883d142adfea read torch_sum isolated N=4194304 hot -> clean median 18.82 us 222.9 GB/s
+2026-10-31 23:45:45,893 INFO [337/360] 0094a06eb2b2d902 read triton_read graph N=262144 hot -> contaminated median 1.68 us 158.7 GB/s reasons=["foreign_cpu 2.97 cores > 2 top=[('radhakrishna.de', 2.899)]", "foreign_cpu 2.37 cores > 2 top=[('radhakrishna.de', 2.2729999999999997)]"]
+2026-10-31 23:45:50,953 INFO [337/360] 0094a06eb2b2d902 read triton_read graph N=262144 hot -> clean median 1.68 us 158.7 GB/s
+2026-10-31 23:45:56,142 INFO [338/360] 1359185d2223e3d7 write torch_fill_ graph N=134217728 hot -> clean median 150.58 us 891.3 GB/s
+2026-10-31 23:46:01,782 INFO [339/360] ebf79f46c4459f72 read torch_sum eager N=524288 hot -> contaminated median 9.84 us 53.3 GB/s reasons=["foreign_cpu 4.03 cores > 2 top=[('radhakrishna.de', 4.0169999999999995)]", "foreign_cpu 2.38 cores > 2 top=[('prometheus', 1.115), ('radhakrishna.de', 1.0), ('root', 0.098)]"]
+2026-10-31 23:46:06,567 INFO [339/360] ebf79f46c4459f72 read torch_sum eager N=524288 hot -> clean median 9.84 us 53.3 GB/s
+2026-10-31 23:46:10,546 INFO [340/360] e2a8340389c2c512 read triton_read isolated N=524288 hot -> clean median 19.01 us 27.8 GB/s
+2026-10-31 23:46:15,802 INFO [341/360] de33c54170edf066 copy torch_copy_ eager N=8388608 hot -> clean median 5.49 us 3054.6 GB/s
+2026-10-31 23:46:19,666 INFO [342/360] dd1918ca82fa1759 read triton_read isolated N=16777216 cold -> clean median 30.62 us 548.0 GB/s
+2026-10-31 23:46:24,729 INFO [343/360] 350c9c2bee7182c5 copy torch_copy_ isolated N=268435456 cold -> contaminated median 674.98 us 795.4 GB/s reasons=["foreign_cpu 2.75 cores > 2 top=[('root', 1.717), ('radhakrishna.de', 1.005)]", "foreign_cpu 2.22 cores > 2 top=[('radhakrishna.de', 2.059), ('root', 0.146)]", "foreign_cpu 4.86 cores > 2 top=[('radhakrishna.de', 4.735), ('root', 0.062)]"]
+2026-10-31 23:46:29,765 INFO [343/360] 350c9c2bee7182c5 copy torch_copy_ isolated N=268435456 cold -> clean median 674.46 us 796.0 GB/s
+2026-10-31 23:46:34,972 INFO [344/360] 10a8bdcbd13dbac4 read triton_read graph N=33554432 hot -> clean median 7.73 us 4342.9 GB/s
+2026-10-31 23:46:38,534 INFO [345/360] 55835120ccd53ece read triton_read isolated N=16777216 hot -> clean median 18.93 us 886.6 GB/s
+2026-10-31 23:46:43,797 INFO [346/360] ba64337c14c4b61f read torch_sum eager N=262144 hot -> clean median 6.99 us 37.5 GB/s
+2026-10-31 23:46:48,032 INFO [347/360] 472fc80ed159fc5c write torch_fill_ isolated N=268435456 hot -> contaminated median 303.33 us 885.0 GB/s reasons=["foreign_cpu 2.30 cores > 2 top=[('radhakrishna.de', 2.297)]"]
+2026-10-31 23:46:52,047 INFO [347/360] 472fc80ed159fc5c write torch_fill_ isolated N=268435456 hot -> clean median 303.30 us 885.1 GB/s
+2026-10-31 23:46:57,977 INFO [348/360] b5c24abb5d54be33 read torch_sum eager N=4294967296 cold -> contaminated median 4825.78 us 890.0 GB/s reasons=["foreign_cpu 4.21 cores > 2 top=[('radhakrishna.de', 3.3), ('root', 0.889)]", 'canary_after 780.05 < 783.78 GB/s']
+2026-10-31 23:47:04,955 INFO [348/360] b5c24abb5d54be33 read torch_sum eager N=4294967296 cold -> contaminated median 4825.78 us 890.0 GB/s reasons=["foreign_cpu 3.77 cores > 2 top=[('radhakrishna.de', 3.707)]", 'canary_after 780.35 < 783.78 GB/s']
+2026-10-31 23:47:11,090 INFO [348/360] b5c24abb5d54be33 read torch_sum eager N=4294967296 cold -> contaminated median 4825.79 us 890.0 GB/s reasons=['canary_after 779.63 < 783.78 GB/s']
+2026-10-31 23:47:18,070 INFO [348/360] b5c24abb5d54be33 read torch_sum eager N=4294967296 cold -> contaminated median 4825.78 us 890.0 GB/s reasons=['canary_after 780.39 < 783.78 GB/s']
+2026-10-31 23:47:25,045 INFO [348/360] b5c24abb5d54be33 read torch_sum eager N=4294967296 cold -> contaminated median 4825.79 us 890.0 GB/s reasons=['canary_after 780.06 < 783.78 GB/s']
+2026-10-31 23:47:32,023 INFO [348/360] b5c24abb5d54be33 read torch_sum eager N=4294967296 cold -> unclean_exhausted median 4825.78 us 890.0 GB/s reasons=["foreign_cpu 2.27 cores > 2 top=[('prometheus', 1.167), ('radhakrishna.de', 0.981)]", 'canary_after 780.23 < 783.78 GB/s']
+2026-10-31 23:47:38,241 INFO [349/360] cd0b17e2d183cb59 read torch_sum eager N=2147483648 hot -> contaminated median 2412.91 us 890.0 GB/s reasons=["foreign_cpu 3.61 cores > 2 top=[('radhakrishna.de', 3.542)]", 'canary_after 780.35 < 783.78 GB/s']
+2026-10-31 23:47:44,257 INFO [349/360] cd0b17e2d183cb59 read torch_sum eager N=2147483648 hot -> contaminated median 2412.87 us 890.0 GB/s reasons=["foreign_cpu 2.88 cores > 2 top=[('radhakrishna.de', 2.88)]", 'canary_after 780.15 < 783.78 GB/s']
+2026-10-31 23:47:50,277 INFO [349/360] cd0b17e2d183cb59 read torch_sum eager N=2147483648 hot -> contaminated median 2412.93 us 890.0 GB/s reasons=['canary_after 780.15 < 783.78 GB/s']
+2026-10-31 23:47:56,294 INFO [349/360] cd0b17e2d183cb59 read torch_sum eager N=2147483648 hot -> contaminated median 2412.87 us 890.0 GB/s reasons=['canary_after 780.52 < 783.78 GB/s']
+2026-10-31 23:48:02,310 INFO [349/360] cd0b17e2d183cb59 read torch_sum eager N=2147483648 hot -> contaminated median 2412.95 us 890.0 GB/s reasons=["foreign_cpu 4.54 cores > 2 top=[('radhakrishna.de', 3.2489999999999997), ('prometheus', 1.093), ('root', 0.094)]", 'canary_after 780.03 < 783.78 GB/s']
+2026-10-31 23:48:08,326 INFO [349/360] cd0b17e2d183cb59 read torch_sum eager N=2147483648 hot -> unclean_exhausted median 2412.89 us 890.0 GB/s reasons=["foreign_cpu 2.00 cores > 2 top=[('root', 1.0), ('radhakrishna.de', 0.987)]", "foreign_cpu 2.01 cores > 2 top=[('radhakrishna.de', 1.006), ('root', 1.001)]", 'canary_after 780.23 < 783.78 GB/s']
+2026-10-31 23:48:13,927 INFO [350/360] 1dfc9e14c1ccf568 write torch_fill_ graph N=16777216 cold -> clean median 18.54 us 904.8 GB/s
+2026-10-31 23:48:17,710 INFO [351/360] 36a1a283ee37000a read triton_read isolated N=8388608 hot -> contaminated median 19.01 us 441.6 GB/s reasons=["foreign_cpu 2.42 cores > 2 top=[('radhakrishna.de', 2.371)]"]
+2026-10-31 23:48:21,692 INFO [351/360] 36a1a283ee37000a read triton_read isolated N=8388608 hot -> clean median 18.88 us 444.6 GB/s
+2026-10-31 23:48:26,819 INFO [352/360] 93b0870932a0d104 read torch_sum graph N=2097152 hot -> contaminated median 5.00 us 419.6 GB/s reasons=["foreign_cpu 2.46 cores > 2 top=[('radhakrishna.de', 2.427)]"]
+2026-10-31 23:48:31,735 INFO [352/360] 93b0870932a0d104 read torch_sum graph N=2097152 hot -> contaminated median 5.00 us 419.4 GB/s reasons=["foreign_cpu 2.25 cores > 2 top=[('prometheus', 1.135), ('radhakrishna.de', 0.987), ('messagebus', 0.066)]"]
+2026-10-31 23:48:36,854 INFO [352/360] 93b0870932a0d104 read torch_sum graph N=2097152 hot -> clean median 5.00 us 419.4 GB/s
+2026-10-31 23:48:40,632 INFO [353/360] 5f6ad40c4fa6ce67 read torch_sum isolated N=1048576 hot -> clean median 18.69 us 56.1 GB/s
+2026-10-31 23:48:45,119 INFO [354/360] c284697d2eac4ac6 read triton_read isolated N=268435456 cold -> clean median 313.18 us 857.1 GB/s
+2026-10-31 23:48:48,869 INFO [355/360] 8c2da40a2a428fae copy torch_copy_ isolated N=524288 cold -> clean median 14.24 us 73.6 GB/s
+2026-10-31 23:48:53,795 INFO [356/360] f6bd879765571234 write torch_fill_ graph N=8388608 hot -> clean median 3.19 us 2628.4 GB/s
+2026-10-31 23:48:58,807 INFO [357/360] edca2f7c90c9023f write torch_fill_ eager N=262144 hot -> contaminated median 4.66 us 56.3 GB/s reasons=["foreign_cpu 3.17 cores > 2 top=[('radhakrishna.de', 3.119)]"]
+2026-10-31 23:49:03,794 INFO [357/360] edca2f7c90c9023f write torch_fill_ eager N=262144 hot -> clean median 4.65 us 56.4 GB/s
+2026-10-31 23:49:09,062 INFO [358/360] b1e59d43d16bc9fd read triton_read graph N=268435456 hot -> clean median 302.39 us 887.7 GB/s
+2026-10-31 23:49:13,826 INFO [359/360] c765f198b4c571a0 copy torch_copy_ eager N=268435456 hot -> contaminated median 669.53 us 801.9 GB/s reasons=["foreign_cpu 3.31 cores > 2 top=[('radhakrishna.de', 3.2319999999999998)]"]
+2026-10-31 23:49:18,814 INFO [359/360] c765f198b4c571a0 copy torch_copy_ eager N=268435456 hot -> contaminated median 669.46 us 801.9 GB/s reasons=["foreign_cpu 2.04 cores > 2 top=[('radhakrishna.de', 1.004), ('root', 0.99)]"]
+2026-10-31 23:49:24,004 INFO [359/360] c765f198b4c571a0 copy torch_copy_ eager N=268435456 hot -> contaminated median 669.65 us 801.7 GB/s reasons=["foreign_cpu 2.35 cores > 2 top=[('radhakrishna.de', 2.311)]"]
+2026-10-31 23:49:28,991 INFO [359/360] c765f198b4c571a0 copy torch_copy_ eager N=268435456 hot -> clean median 669.44 us 802.0 GB/s
+2026-10-31 23:49:33,922 INFO [360/360] 2ab7a4416f55212e write torch_fill_ graph N=268435456 cold -> clean median 301.08 us 891.6 GB/s

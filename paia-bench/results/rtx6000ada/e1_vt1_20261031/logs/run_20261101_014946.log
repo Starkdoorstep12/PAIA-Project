@@ -1,0 +1,46 @@
+2026-11-01 01:49:46,810 INFO session e1_vt1_20261031 phase e1: 360 cells, 42 to run (resume skips clean cells)
+2026-11-01 01:49:50,513 INFO canary ref drift vs previous: +0.02%
+2026-11-01 01:49:50,516 INFO canary reference 825.20 GB/s (cv 0.0026)
+2026-11-01 01:49:56,298 INFO [1/42] 199652a5df74ce1e copy torch_copy_ graph N=2147483648 hot -> clean median 5319.34 us 807.4 GB/s
+2026-11-01 01:50:02,761 INFO [2/42] 3225b07a8a9c4c47 write torch_fill_ eager N=4294967296 cold -> clean median 4816.12 us 891.8 GB/s
+2026-11-01 01:50:09,596 INFO [3/42] cb6f61fa3b1e4860 copy torch_copy_ graph N=4294967296 hot -> clean median 10572.46 us 812.5 GB/s
+2026-11-01 01:50:15,622 INFO [4/42] 4390e6593d823ea5 read triton_read eager N=2147483648 cold -> clean median 2408.87 us 891.5 GB/s
+2026-11-01 01:50:21,203 INFO [5/42] 0e2ccfc16931ae6c write torch_fill_ eager N=2147483648 cold -> clean median 2408.01 us 891.8 GB/s
+2026-11-01 01:50:27,912 INFO [6/42] 992ddcb28c23be15 write torch_fill_ graph N=4294967296 cold -> clean median 4816.53 us 891.7 GB/s
+2026-11-01 01:50:34,143 INFO [7/42] 3e31d11a3df5446d read torch_sum isolated N=4294967296 hot -> clean median 4843.82 us 886.7 GB/s
+2026-11-01 01:50:40,724 INFO [8/42] a0e85ca76efb4076 write torch_fill_ eager N=4294967296 hot -> clean median 4816.09 us 891.8 GB/s
+2026-11-01 01:50:46,945 INFO [9/42] ec0801975b4fb19e read triton_read graph N=4294967296 cold -> clean median 4814.67 us 892.1 GB/s
+2026-11-01 01:50:53,839 INFO [10/42] 4c26b45f681818b6 read triton_read eager N=4294967296 hot -> clean median 4815.32 us 891.9 GB/s
+2026-11-01 01:51:00,588 INFO [11/42] 246351bb3f476233 copy torch_copy_ eager N=4294967296 hot -> clean median 10720.82 us 801.2 GB/s
+2026-11-01 01:51:06,267 INFO [12/42] 50c6c4e5ddce4d3b copy torch_copy_ eager N=2147483648 cold -> clean median 5364.88 us 800.6 GB/s
+2026-11-01 01:51:12,832 INFO [13/42] 3c09f4e2cd4c8443 read triton_read eager N=4294967296 cold -> clean median 4815.16 us 892.0 GB/s
+2026-11-01 01:51:19,131 INFO [14/42] cb569d9245302e2c write torch_fill_ isolated N=4294967296 hot -> clean median 4824.48 us 890.2 GB/s
+2026-11-01 01:51:25,175 INFO [15/42] d3d844659e561bc2 read torch_sum isolated N=4294967296 cold -> clean median 4842.67 us 886.9 GB/s
+2026-11-01 01:51:32,042 INFO [16/42] 2e3f1a33b2c8bebd read torch_sum graph N=4294967296 cold -> clean median 4826.21 us 889.9 GB/s
+2026-11-01 01:51:39,705 INFO [17/42] 8174c751aeaa7d8c copy torch_copy_ graph N=4294967296 cold -> clean median 10562.90 us 813.2 GB/s
+2026-11-01 01:51:45,191 INFO [18/42] aa0cbd51feb22a26 copy torch_copy_ graph N=2147483648 cold -> clean median 5307.66 us 809.2 GB/s
+2026-11-01 01:51:51,976 INFO [19/42] 393b3bc88972d8d7 read torch_sum graph N=4294967296 hot -> clean median 4826.25 us 889.9 GB/s
+2026-11-01 01:51:58,234 INFO [20/42] ffd93ce5efea1527 read triton_read isolated N=4294967296 cold -> clean median 4830.32 us 889.2 GB/s
+2026-11-01 01:52:04,318 INFO [21/42] d56b04c972a3de1b read torch_sum eager N=2147483648 cold -> clean median 2412.97 us 890.0 GB/s
+2026-11-01 01:52:10,839 INFO [22/42] 9a786e1e02e1a0ae read triton_read graph N=4294967296 hot -> clean median 4814.70 us 892.1 GB/s
+2026-11-01 01:52:17,338 INFO [23/42] 7219766b9c64d7c8 copy torch_copy_ isolated N=4294967296 hot -> clean median 10718.50 us 801.4 GB/s
+2026-11-01 01:52:24,527 INFO [24/42] 5ebf06eb9add177b copy torch_copy_ eager N=4294967296 cold -> clean median 10723.10 us 801.1 GB/s
+2026-11-01 01:52:30,250 INFO [25/42] 8072821068c9f251 read torch_sum graph N=2147483648 cold -> clean median 2413.17 us 889.9 GB/s
+2026-11-01 01:52:36,269 INFO [26/42] 3a082bf317dd58e1 read triton_read eager N=2147483648 hot -> clean median 2408.87 us 891.5 GB/s
+2026-11-01 01:52:42,382 INFO [27/42] 538d065130301739 read triton_read graph N=2147483648 cold -> clean median 2408.32 us 891.7 GB/s
+2026-11-01 01:52:48,037 INFO [28/42] b27357602bb2a552 copy torch_copy_ graph N=1073741824 cold -> clean median 2661.84 us 806.8 GB/s
+2026-11-01 01:52:54,233 INFO [29/42] eae2dde5c87cb649 read triton_read isolated N=4294967296 hot -> clean median 4830.48 us 889.1 GB/s
+2026-11-01 01:52:59,972 INFO [30/42] ca0e50b4ecfb36c0 read triton_read isolated N=2147483648 cold -> clean median 2421.09 us 887.0 GB/s
+2026-11-01 01:53:06,271 INFO [31/42] 4a258393911fc368 copy torch_copy_ isolated N=4294967296 cold -> clean median 10732.35 us 800.4 GB/s
+2026-11-01 01:53:12,222 INFO [32/42] bd2553f16f15840d copy torch_copy_ isolated N=2147483648 hot -> clean median 5371.46 us 799.6 GB/s
+2026-11-01 01:53:17,962 INFO [33/42] 683271478c5dc858 read torch_sum isolated N=2147483648 cold -> clean median 2424.96 us 885.6 GB/s
+2026-11-01 01:53:23,126 INFO [34/42] 8b46dde249f199c0 copy torch_copy_ isolated N=2147483648 cold -> clean median 5374.42 us 799.2 GB/s
+2026-11-01 01:53:29,144 INFO [35/42] c2935ab0abbb8359 copy torch_copy_ eager N=2147483648 hot -> clean median 5360.51 us 801.2 GB/s
+2026-11-01 01:53:34,674 INFO [36/42] 7678316373da92c4 read triton_read isolated N=1073741824 cold -> clean median 1216.96 us 882.3 GB/s
+2026-11-01 01:53:40,205 INFO [37/42] be8778694ae75781 write torch_fill_ isolated N=4294967296 cold -> clean median 4824.83 us 890.2 GB/s
+2026-11-01 01:53:45,932 INFO [38/42] a47f41727a9b150e read torch_sum isolated N=1073741824 cold -> clean median 1219.25 us 880.7 GB/s
+2026-11-01 01:53:51,932 INFO [39/42] cf4faa90567c9369 write torch_fill_ graph N=4294967296 hot -> clean median 4816.53 us 891.7 GB/s
+2026-11-01 01:53:57,996 INFO [40/42] 79a227aef34614e4 read torch_sum eager N=4294967296 hot -> clean median 4825.70 us 890.0 GB/s
+2026-11-01 01:54:04,977 INFO [41/42] b5c24abb5d54be33 read torch_sum eager N=4294967296 cold -> clean median 4825.67 us 890.0 GB/s
+2026-11-01 01:54:11,206 INFO [42/42] cd0b17e2d183cb59 read torch_sum eager N=2147483648 hot -> contaminated median 2412.86 us 890.0 GB/s reasons=["foreign_cpu 6.40 cores > 6 top=[('radhakrishna.de', 5.1339999999999995), ('balamurgan.k', 1.2049999999999998), ('root', 0.057999999999999996)]"]
+2026-11-01 01:54:17,214 INFO [42/42] cd0b17e2d183cb59 read torch_sum eager N=2147483648 hot -> clean median 2412.93 us 890.0 GB/s

@@ -1,0 +1,14 @@
+2026-11-01 01:54:18,191 INFO session e2_vt1_20261031 phase e2: 218 cells, 13 to run (resume skips clean cells)
+2026-11-01 01:54:25,474 INFO [1/13] ad85e5dd5a96b539 linear cublas_f_linear eager N=131072 cold -> clean median 1208.20 us 888.9 GB/s
+2026-11-01 01:54:31,005 INFO [2/13] 06b4bdafa8d43db7 linear cublas_f_linear isolated N=37504 cold -> clean median 1221.01 us 880.8 GB/s
+2026-11-01 01:54:36,194 INFO [3/13] 3d41262e8a9aae59 linear cublas_f_linear eager N=152064 cold -> clean median 1227.00 us 888.6 GB/s
+2026-11-01 01:54:42,158 INFO [4/13] d19fa74aa2c57593 linear cublas_f_linear eager N=128256 cold -> clean median 1182.41 us 888.8 GB/s
+2026-11-01 01:54:47,692 INFO [5/13] 4ed5bef2ddc4bbfd linear cublas_f_linear eager N=3584 cold -> clean median 32.25 us 797.0 GB/s
+2026-11-01 01:54:52,802 INFO [6/13] 9964d58fef209fe0 linear cublas_f_linear eager N=1536 cold -> clean median 54.84 us 803.6 GB/s
+2026-11-01 01:54:57,877 INFO [7/13] 6fbd44beef961d16 linear cublas_f_linear graph N=1024 cold -> clean median 11.80 us 711.9 GB/s
+2026-11-01 01:55:02,936 INFO [8/13] bae4eee0c3fdad02 linear cublas_f_linear graph N=1024 cold -> clean median 12.67 us 675.0 GB/s
+2026-11-01 01:55:07,912 INFO [9/13] b4d073a54c6f8d6d linear cublas_f_linear eager N=18944 cold -> clean median 155.00 us 876.4 GB/s
+2026-11-01 01:55:12,996 INFO [10/13] 8b872fca184f7df4 linear cublas_f_linear graph N=1024 cold -> clean median 12.31 us 684.8 GB/s
+2026-11-01 01:55:17,770 INFO [11/13] 9e8682d8595fe7d8 linear cublas_f_linear graph N=1536 cold -> clean median 53.53 us 823.3 GB/s
+2026-11-01 01:55:22,927 INFO [12/13] c66a1df0931819fd linear cublas_f_linear graph N=512 cold -> clean median 7.29 us 512.3 GB/s
+2026-11-01 01:55:27,767 INFO [13/13] 2e5b45c10df36ab2 linear cublas_f_linear eager N=6144 cold -> clean median 59.09 us 852.1 GB/s

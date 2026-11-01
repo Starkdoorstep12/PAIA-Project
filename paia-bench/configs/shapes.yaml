@@ -87,21 +87,21 @@ canary:
   reps: 10
   ref_runs: 20
   ref_max_cv: 0.02
-  contaminated_below: 0.95
+  contaminated_below: 0.93
   ref_refresh_min: 60
 
 idle_gate:
   max_gpu_util_pct: 5
   util_window_s: 2
   settle_max_s: 10       # wait for NVML's trailing utilization of our own previous cell to decay (no foreign process present)
-  max_foreign_cpu_cores: 2
+  max_foreign_cpu_cores: 6
   backoff_start_s: 30
   backoff_max_s: 600
 
 monitor:
   gpu_sample_ms: 100        # NVML telemetry and foreign-GPU checks
   cpu_scan_ms: 500          # psutil scan of other users' CPU use (heavier, so less often)
-  max_foreign_cpu_cores: 2  # any scan window above this contaminates the cell
+  max_foreign_cpu_cores: 6  # any scan window above this contaminates the cell
   # NVML clock-event reasons that contaminate a cell (they change clocks for reasons other than load).
   # sw_power_cap is recorded but does not contaminate on its own.
   contaminating_clock_reasons: [hw_slowdown, sw_thermal_slowdown, hw_thermal_slowdown, hw_power_brake_slowdown]

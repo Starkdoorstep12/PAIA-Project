@@ -1,0 +1,26 @@
+2026-11-18 22:53:54,677 INFO session s4_vt1_20261118 phase s4: 230 cells, 230 to run (resume skips clean cells)
+2026-11-18 22:53:58,474 INFO canary reference 1127.01 GB/s (cv 0.0010)
+2026-11-18 22:54:03,485 INFO [1/230] 3159013bdf9651e6 linear ours_int4_fused graph N=4096 cold -> clean median 8.38 us 1034.6 GB/s
+2026-11-18 22:54:08,381 INFO [2/230] b5a24c5df6531228 linear ours_int4_naive graph N=1536 cold -> clean median 23.70 us 480.4 GB/s
+2026-11-18 22:54:12,571 INFO [3/230] 780452d045342ad1 linear ours_int4_fused isolated N=32 cold -> clean median 17.63 us 15.0 GB/s
+2026-11-18 22:54:17,267 INFO [4/230] bb25257bea55b444 linear ours_int4_fused graph N=4096 cold -> clean median 8.49 us 1020.7 GB/s
+2026-11-18 22:54:22,476 INFO [5/230] d840f574e4aeceef linear ours_int4_unfused graph N=32 cold -> clean median 7.33 us 36.2 GB/s
+2026-11-18 22:54:26,280 INFO [6/230] 196daaa125ec433d linear ours_int4_fused isolated N=2816 cold -> clean median 10.43 us 571.4 GB/s
+2026-11-18 22:54:30,314 INFO [7/230] b28dd1ff4f17f41f linear ours_int4_fused isolated N=768 cold -> clean median 8.32 us 196.1 GB/s
+2026-11-18 22:54:35,320 INFO [8/230] 2e8c545dad4f509a linear ours_int4_fused eager N=37888 cold -> clean median 57.78 us 1213.3 GB/s
+2026-11-18 22:54:40,252 INFO [9/230] 250e98f627577ffd linear ours_int4_fused graph N=3584 cold -> clean median 31.72 us 1105.0 GB/s
+2026-11-18 22:54:44,790 INFO [10/230] b4152b07dc83444a linear ours_int4_fused graph N=19200 cold -> clean median 33.17 us 1223.8 GB/s
+2026-11-18 22:54:50,014 INFO [11/230] 366470c900fc23c4 linear ours_int4_unfused graph N=10112 cold -> clean median 90.32 us 236.8 GB/s
+2026-11-18 22:54:54,932 INFO [12/230] 8c267ca1a881473d linear ours_int4_fused eager N=64 cold -> clean median 12.96 us 38.7 GB/s
+2026-11-18 22:54:58,760 INFO [13/230] 5f00019510ae78df linear ours_int4_fused isolated N=384 cold -> clean median 16.96 us 169.1 GB/s
+2026-11-18 22:55:03,879 INFO [14/230] 2ce5d6d4386dc4ce linear ours_int4_fused eager N=14336 cold -> clean median 27.09 us 1119.1 GB/s
+2026-11-18 22:55:08,903 INFO [15/230] 180ef2d4d18d9bce linear ours_int4_fused graph N=128 cold -> clean median 12.73 us 76.6 GB/s
+2026-11-18 22:55:14,526 INFO [16/230] 891dabdd163a9ac7 linear ours_int4_unfused graph N=37504 cold -> clean median 2203.19 us 125.9 GB/s
+2026-11-18 22:55:19,256 INFO [17/230] e3ab5c30542b677e linear ours_int4_naive graph N=4608 cold -> clean median 10.04 us 849.5 GB/s
+2026-11-18 22:55:24,445 INFO [18/230] ba0cbfc0ca899a8d linear ours_int4_fused graph N=768 cold -> clean median 4.45 us 366.6 GB/s
+2026-11-18 22:55:29,826 INFO [19/230] c5da2c0a285ab666 linear ours_int4_fused graph N=128256 cold -> clean median 213.62 us 1269.3 GB/s
+2026-11-18 22:55:34,695 INFO [20/230] 0f5cf38e5282706d linear ours_int4_fused eager N=1536 cold -> clean median 14.19 us 802.3 GB/s
+2026-11-18 22:55:39,557 INFO [21/230] bf522d6cd5c853d2 linear ours_int4_naive graph N=384 cold -> clean median 7.16 us 114.5 GB/s
+2026-11-18 22:55:44,265 INFO [22/230] f796e5943494102c linear ours_int4_fused eager N=4096 cold -> clean median 27.07 us 1119.9 GB/s
+2026-11-18 22:55:49,626 INFO [23/230] 7bfe8a593e1bcce6 linear ours_int4_naive graph N=10368 cold -> clean median 75.87 us 1010.9 GB/s
+2026-11-18 22:55:51,918 INFO interrupted (signal 15); finished cells are saved, rerun with the same session to resume

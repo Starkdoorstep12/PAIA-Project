@@ -1,0 +1,96 @@
+2026-11-19T00:11:55+05:30
+
+==============NVSMI LOG==============
+
+Timestamp                                              : Thu Nov 19 00:11:55 2026
+Driver Version                                         : 595.99.02
+CUDA Version                                           : 13.2
+
+Attached GPUs                                          : 1
+GPU 00000000:02:00.0
+    Performance State                                  : P8
+    Clocks Event Reasons
+        Idle                                           : Not Active
+        Applications Clocks Setting                    : Not Active
+        SW Power Cap                                   : Not Active
+        HW Slowdown                                    : Not Active
+            HW Thermal Slowdown                        : Not Active
+            HW Power Brake Slowdown                    : Not Active
+        Sync Boost                                     : Not Active
+        SW Thermal Slowdown                            : Not Active
+        Display Clock Setting                          : Not Active
+    Clocks Event Reasons Counters
+        SW Power Capping                               : 720402277571 us
+        Sync Boost                                     : 0 us
+        SW Thermal Slowdown                            : 0 us
+        HW Thermal Slowdown                            : 0 us
+        HW Power Braking                               : 0 us
+    Sparse Operation Mode                              : N/A
+    ECC Mode
+        Current                                        : Disabled
+        Pending                                        : Disabled
+    ECC Errors
+        Volatile
+            SRAM Correctable                           : N/A
+            SRAM Uncorrectable Parity                  : N/A
+            SRAM Uncorrectable SEC-DED                 : N/A
+            DRAM Correctable                           : N/A
+            DRAM Uncorrectable                         : N/A
+        Aggregate
+            SRAM Correctable                           : N/A
+            SRAM Uncorrectable Parity                  : N/A
+            SRAM Uncorrectable SEC-DED                 : N/A
+            DRAM Correctable                           : N/A
+            DRAM Uncorrectable                         : N/A
+            SRAM Threshold Exceeded                    : N/A
+        Aggregate Uncorrectable SRAM Sources
+            SRAM L2                                    : N/A
+            SRAM SM                                    : N/A
+            SRAM Microcontroller                       : N/A
+            SRAM PCIE                                  : N/A
+            SRAM Other                                 : N/A
+        Channel Repair Pending                         : No
+        TPC Repair Pending                             : No
+        Unrepairable Memory                            : N/A
+    Temperature
+        GPU Current Temp                               : 27 C
+        GPU T.Limit Temp                               : 65 C
+        GPU Shutdown T.Limit Temp                      : -5 C
+        GPU Slowdown T.Limit Temp                      : -2 C
+        GPU Max Operating T.Limit Temp                 : 0 C
+        GPU Target Temperature                         : N/A
+        Memory Current Temp                            : N/A
+        Memory Max Operating T.Limit Temp              : N/A
+    GPU Power Readings
+        Average Power Draw                             : 5.95 W
+        Instantaneous Power Draw                       : 5.89 W
+        Current Power Limit                            : 300.00 W
+        Requested Power Limit                          : 300.00 W
+        Default Power Limit                            : 300.00 W
+        Min Power Limit                                : 250.00 W
+        Max Power Limit                                : 300.00 W
+    Power Samples
+        Duration                                       : 118.00 sec
+        Number of Samples                              : 119
+        Max                                            : 6.68 W
+        Min                                            : 5.85 W
+        Avg                                            : 6.17 W
+    GPU Memory Power Readings 
+        Average Power Draw                             : N/A
+        Instantaneous Power Draw                       : N/A
+    Module Power Readings
+
+Command 'pip' not found, but can be installed with:
+apt install python3-pip
+Please ask your administrator.
+numpy==2.5.5
+torch==2.14.1+cu130
+triton==3.8.0
+a046c1425c775eddef06e1c131cb5da99e279b6b
+ 00:11:55 up 19 days,  8:53,  8 users,  load average: 0.44, 0.60, 0.72
+USER     %CPU CMD
+user1     1.1 /home/user1/.antigravity-ide-server/bin/2.6.0-9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd/node --dns-result-order=ipv4first /home/user1/.antigravity-ide-server/bin/2.6.0-9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+user1     1.1 /home/user1/.antigravity-ide-server/bin/2.6.0-9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd/node --dns-result-order=ipv4first /home/user1/.antigravity-ide-server/bin/2.6.0-9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+user1     0.4 htop
+user1     0.4 watch -n.1 nvidia-smi
+root      0.3 /usr/lib/systemd/systemd-journald

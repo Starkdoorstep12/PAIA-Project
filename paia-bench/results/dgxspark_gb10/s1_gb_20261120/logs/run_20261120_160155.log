@@ -1,0 +1,10 @@
+2026-11-20 16:01:55,453 INFO session s1_gb_20261120 phase s1: 138 cells, 138 to run (resume skips clean cells)
+2026-11-20 16:01:59,891 INFO canary reference 251.36 GB/s (cv 0.0027)
+2026-11-20 16:02:04,770 INFO [1/138] 3c2ffea2cbcc05ce linear ours_bf16_gemv isolated N=64 cold -> clean median 18.34 us 101.6 GB/s
+2026-11-20 16:02:09,351 INFO [2/138] 3324bb9fcbc1a026 linear ours_bf16_gemv isolated N=32 cold -> clean median 16.29 us 58.1 GB/s
+2026-11-20 16:02:14,808 INFO [3/138] f70a30725b0246a6 linear ours_bf16_gemv isolated N=37888 cold -> clean median 1089.26 us 249.4 GB/s
+2026-11-20 16:02:20,602 INFO [4/138] 31fc83747e93c570 linear ours_bf16_gemv graph N=10112 cold -> clean median 334.55 us 247.7 GB/s
+2026-11-20 16:02:28,008 INFO [5/138] c0b980519f44e01d linear ours_bf16_gemv graph N=131072 cold -> clean median 4242.22 us 253.2 GB/s
+2026-11-20 16:02:34,681 INFO [6/138] 9ccbdaacb25a380b linear ours_bf16_gemv eager N=69120 cold -> clean median 2252.18 us 251.5 GB/s
+2026-11-20 16:02:39,743 INFO [7/138] cddf22f0803e6b94 linear ours_bf16_gemv graph N=4096 cold -> clean median 475.34 us 247.1 GB/s
+2026-11-20 16:02:42,078 INFO interrupted (signal 15); finished cells are saved, rerun with the same session to resume

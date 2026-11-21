@@ -1,0 +1,3 @@
+2026-11-18 22:53:15,043 INFO session e1_vt1_20261118 phase e1: 360 cells, 360 to run (resume skips clean cells)
+2026-11-18 22:53:19,864 INFO canary reference 1127.05 GB/s (cv 0.0006)
+2026-11-18 22:53:21,940 INFO waiting 30s: gpu_util max 99% >= 5%

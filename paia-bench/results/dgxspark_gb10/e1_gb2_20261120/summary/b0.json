@@ -1,0 +1,6 @@
+{
+ "R_inf_B0_gbps": 254.77619375515653,
+ "source": "read/torch_sum/graph",
+ "definition": "median achieved GB/s of clean, l2-safe, cold, graph-mode reads with >= 240 MiB (10x L2); best read implementation",
+ "session": "e1_gb2_20261120"
+}

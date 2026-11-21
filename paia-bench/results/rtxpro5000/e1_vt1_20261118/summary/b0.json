@@ -1,0 +1,6 @@
+{
+ "R_inf_B0_gbps": 1240.270620337826,
+ "source": "read/triton_read/graph",
+ "definition": "median achieved GB/s of clean, l2-safe, cold, graph-mode reads with >= 960 MiB (10x L2); best read implementation",
+ "session": "e1_vt1_20261118"
+}

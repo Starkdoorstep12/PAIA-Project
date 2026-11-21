@@ -1,0 +1,25 @@
+
+##### 2026-11-19T00:03:05+05:30 scripts/hrun.sh ncu --clock-control none --cache-control all --launch-skip 3 --launch-count 1 --metrics gpu__time_duration.sum,dram__bytes_read.sum,dram__throughput.avg.pct_of_peak_sustained_elapsed,sm__warps_active.avg.pct_of_peak_sustained_active,smsp__inst_executed.sum,launch__registers_per_thread,launch__grid_size,launch__block_size python /data/cs3406/team18/ncu_one.py int4 4096 14336
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 1565105 (/usr/bin/python3.12)
+==PROF== Profiling "distribution_elementwise_grid..." - 0 (1/1): 0%....50%....100% - 1 pass
+variant 30 default
+==PROF== Disconnected from process 1565105
+[1565105] python3.12@127.0.0.1
+  void unnamed>::distribution_elementwise_grid_stride_kernel<float, 4, void uniform_and_transform<float, float, CUDAGeneratorImpl *, void uniform_kernel<CUDAGeneratorImpl *>(TensorIteratorBase &, double, double, T1)::[lambda() (instance 1)]::operator ()() lambda() (instance 2)]::operator ()() lambda(float) (instance 1)]>(TensorIteratorBase &, T3, T4)::[lambda(curandStatePhilox4_32_10 *) (instance 2)], void unnamed>::distribution_nullary_kernel<float, float, float4, CUDAGeneratorImpl *, void uniform_and_transform<float, float, CUDAGeneratorImpl *, void uniform_kernel<CUDAGeneratorImpl *>(TensorIteratorBase &, double, double, T1)::[lambda() (instance 1)]::operator ()() lambda() (instance 2)]::operator ()() lambda(float) (instance 1)]>(TensorIteratorBase &, T3, T4)::[lambda(curandStatePhilox4_32_10 *) (instance 2)], void uniform_kernel<CUDAGeneratorImpl *>(TensorIteratorBase &, double, double, T1)::[lambda() (instance 1)]::operator ()() lambda() (instance 2)]::operator ()() lambda(float) (instance 1)]>(TensorIteratorBase &, T4, const T5 &, T6)::[lambda(int, float) (instance 1)]>(long, PhiloxCudaState, T3, T4) (56, 1, 1)x(256, 1, 1), Context 1, Stream 7, Device 0, CC 12.0
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    -------------------------------------------------- --------------- ------------
+    Metric Name                                            Metric Unit Metric Value
+    -------------------------------------------------- --------------- ------------
+    dram__bytes_read.sum                                                    (!) n/a
+    dram__throughput.avg.pct_of_peak_sustained_elapsed               %         0.28
+    gpu__time_duration.sum                                          us         2.30
+    launch__block_size                                                          256
+    launch__grid_size                                                            56
+    launch__registers_per_thread                       register/thread           59
+    sm__warps_active.avg.pct_of_peak_sustained_active                %        16.57
+    smsp__inst_executed.sum                                       inst      100,800
+    -------------------------------------------------- --------------- ------------
+
+##### rc=0 2026-11-19T00:03:08+05:30

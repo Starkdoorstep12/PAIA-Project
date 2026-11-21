@@ -1,0 +1,74 @@
+## llama31_8b: per-token GEMV time (graph, M=1, fused QKV and gate/up, all layers + lm_head), B0 = 255.85100010568206 GB/s
+impl                           ms/token % of ideal  vs cuBLAS BF16 bytes MiB
+cublas_f_linear                   70.28       83.5           1.00x     14319
+ours_bf16_gemv                    60.28       97.3           1.17x     14319
+torch_scaled_mm_fp8_pt            32.32       90.8           2.17x      7161
+vllm_cutlass_fp8_rw           (no complete set)
+ours_fp8_w8a16                    29.92       98.2           2.35x      7167
+tinygemm_int4_g128                16.47       94.7           4.27x      3807
+marlin_int4_g128              (no complete set)
+ours_int4_fused                   14.94      101.4           4.70x      3695
+ours_int4_naive                   16.76       90.4           4.19x      3695
+ours_int4_unfused                144.20       10.5           0.49x      3695
+
+## per shape: ours vs best library of the same weight width (us; ratio > 1 means ours is faster)
+kind layer               MiB  ours us ours %B0                  best lib   lib us  ratio  cuBLAS BF16 us
+bf16 k_proj              8.0    33.89     96.9           cublas_f_linear    49.66   1.47           49.66
+bf16 q_proj             32.0   136.52     96.1           cublas_f_linear   198.62   1.45          198.62
+bf16 qkv_fused          48.0   204.51     96.2           cublas_f_linear   299.40   1.46          299.40
+bf16 gate_proj         112.0   471.38     97.4           cublas_f_linear   502.30   1.07          502.30
+bf16 down_proj         112.0   475.34     96.6           cublas_f_linear   508.59   1.07          508.59
+bf16 gate_up_fused     224.1   938.41     97.9           cublas_f_linear   997.70   1.06          997.70
+bf16 lm_head          1002.3  4146.28     99.1           cublas_f_linear  6010.62   1.45         6010.62
+fp8  k_proj              4.0    17.53     93.8    torch_scaled_mm_fp8_pt    20.21   1.15           49.66
+fp8  q_proj             16.0    67.65     97.1    torch_scaled_mm_fp8_pt    80.27   1.19          198.62
+fp8  qkv_fused          24.0   102.57     96.1    torch_scaled_mm_fp8_pt   110.31   1.08          299.40
+fp8  gate_proj          56.1   233.62     98.4    torch_scaled_mm_fp8_pt   298.28   1.28          502.30
+fp8  down_proj          56.1   237.15     96.9    torch_scaled_mm_fp8_pt   253.87   1.07          508.59
+fp8  gate_up_fused     112.2   462.67     99.4    torch_scaled_mm_fp8_pt   476.94   1.03          997.70
+fp8  lm_head           501.7  2090.81     98.4    torch_scaled_mm_fp8_pt  2830.83   1.35         6010.62
+int4 k_proj              2.1     9.73     87.3        tinygemm_int4_g128    12.45   1.28           49.66
+int4 q_proj              8.3    34.06     99.5        tinygemm_int4_g128    38.63   1.13          198.62
+int4 qkv_fused          12.4    50.56    100.5        tinygemm_int4_g128    56.89   1.13          299.40
+int4 gate_proj          28.9   117.20    101.1        tinygemm_int4_g128   127.12   1.08          502.30
+int4 down_proj          28.9   120.19     98.6        tinygemm_int4_g128   130.73   1.09          508.59
+int4 gate_up_fused      57.8   231.06    102.5        tinygemm_int4_g128   253.63   1.10          997.70
+int4 lm_head           258.6   988.58    107.2        tinygemm_int4_g128  1108.58   1.12         6010.62
+
+## qwen25_7b: per-token GEMV time (graph, M=1, fused QKV and gate/up, all layers + lm_head), B0 = 255.85100010568206 GB/s
+impl                           ms/token % of ideal  vs cuBLAS BF16 bytes MiB
+cublas_f_linear                   77.15       71.7           1.00x     13490
+ours_bf16_gemv                    56.78       97.4           1.36x     13490
+torch_scaled_mm_fp8_pt            31.64       87.4           2.44x      6746
+vllm_cutlass_fp8_rw           (no complete set)
+ours_fp8_w8a16                    28.19       98.2           2.74x      6753
+tinygemm_int4_g128                15.42       95.3           5.00x      3587
+marlin_int4_g128              (no complete set)
+ours_int4_fused                   14.09      101.3           5.48x      3481
+ours_int4_naive                   15.95       89.5           4.84x      3481
+ours_int4_unfused                135.43       10.5           0.57x      3481
+
+## per shape: ours vs best library of the same weight width (us; ratio > 1 means ours is faster)
+kind layer               MiB  ours us ours %B0                  best lib   lib us  ratio  cuBLAS BF16 us
+bf16 k_proj              3.5    16.33     88.0           cublas_f_linear    17.66   1.08           17.66
+bf16 q_proj             24.5   104.38     96.2           cublas_f_linear   158.15   1.52          158.15
+bf16 qkv_fused          31.5   133.92     96.4           cublas_f_linear   198.61   1.48          198.61
+bf16 gate_proj         129.5   546.94     97.1           cublas_f_linear   798.83   1.46          798.83
+bf16 down_proj         129.5   550.46     96.4           cublas_f_linear   587.24   1.07          587.24
+bf16 gate_up_fused     259.1  1085.70     97.8           cublas_f_linear  1588.10   1.46         1588.10
+bf16 lm_head          1039.8  4314.10     98.8           cublas_f_linear  6305.90   1.46         6305.90
+fp8  k_proj              1.8     9.10     79.2    torch_scaled_mm_fp8_pt    11.38   1.25           17.66
+fp8  q_proj             12.3    53.39     94.3    torch_scaled_mm_fp8_pt    64.39   1.21          158.15
+fp8  qkv_fused          15.8    67.75     95.5    torch_scaled_mm_fp8_pt    74.52   1.10          198.61
+fp8  gate_proj          64.9   270.11     98.4    torch_scaled_mm_fp8_pt   328.53   1.22          798.83
+fp8  down_proj          64.8   272.49     97.5    torch_scaled_mm_fp8_pt   308.03   1.13          587.24
+fp8  gate_up_fused     129.7   535.95     99.2    torch_scaled_mm_fp8_pt   586.57   1.09         1588.10
+fp8  lm_head           520.6  2155.22     99.0    torch_scaled_mm_fp8_pt  2698.94   1.25         6305.90
+int4 k_proj              0.9     5.61     66.5        tinygemm_int4_g128     8.13   1.45           17.66
+int4 q_proj              6.3    27.82     93.3        tinygemm_int4_g128    31.42   1.13          158.15
+int4 qkv_fused           8.1    34.83     95.7        tinygemm_int4_g128    38.41   1.10          198.61
+int4 gate_proj          33.4   136.08    100.7        tinygemm_int4_g128   145.41   1.07          798.83
+int4 down_proj          33.4   137.75     99.5        tinygemm_int4_g128   151.39   1.10          587.24
+int4 gate_up_fused      66.9   266.00    103.0        tinygemm_int4_g128   288.98   1.09         1588.10
+int4 lm_head           268.3  1031.69    106.6        tinygemm_int4_g128  1142.44   1.11         6305.90
+

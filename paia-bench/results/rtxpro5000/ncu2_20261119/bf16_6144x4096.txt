@@ -1,0 +1,22 @@
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 1573023 (/usr/bin/python3.12)
+==PROF== Profiling "gemv_bf16_kernel": 0%....50%....100% - 1 pass
+variant 63 tuned
+==PROF== Disconnected from process 1573023
+[1573023] python3.12@127.0.0.1
+  void gemv_bf16_kernel<2, 8, 8, 1, 1>(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *, int, int) (384, 1, 1)x(256, 1, 1), Context 1, Stream 7, Device 0, CC 12.0
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    -------------------------------------------------- --------------- ------------
+    Metric Name                                            Metric Unit Metric Value
+    -------------------------------------------------- --------------- ------------
+    dram__bytes_read.sum                                                    (!) n/a
+    dram__throughput.avg.pct_of_peak_sustained_elapsed               %        90.14
+    gpu__time_duration.sum                                          us        43.62
+    launch__block_size                                                          256
+    launch__grid_size                                                           384
+    launch__registers_per_thread                       register/thread          123
+    sm__warps_active.avg.pct_of_peak_sustained_active                %        27.41
+    smsp__inst_executed.sum                                       inst    2,411,520
+    -------------------------------------------------- --------------- ------------
+

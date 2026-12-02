@@ -1,0 +1,29 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 5473.04it/s]
+/home/vedant-tejas/paia/.venv-vllm/lib/python3.12/site-packages/torch/cuda/__init__.py:283: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  warnings.warn(
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (289077 > 131072). Running this sequence through the model will result in indexing errors
+E5 meta-llama/Llama-3.1-8B on NVIDIA GB10  ctx 128  cache 640  steps 64 x 5  quant_lm_head=True
+[torch] checks OK  {"op_checks": [], "e2e_check": {"top1_agree": 1.0, "max_rel_logit_err": 0.017316017299890518, "vs": "hf", "ok": true}}
+[torch] ctx 128: 70.677 ms/token = 14.1 tok/s | weights 15.01 GB -> 212 GB/s (83.0% of B0) | gemv-only 68.213 ms, other 2.464 ms | 28.27 W, 1.9978 J/token
+[torch] ctx 512: 71.326 ms/token = 14.0 tok/s | weights 15.01 GB -> 210 GB/s (82.2% of B0) | gemv-only 68.213 ms, other 3.113 ms | 29.53 W, 2.1064 J/token
+[fq_fp8] checks OK  {"op_checks": []}
+[fp8] checks OK  {"op_checks": [{"op": "qkv", "N": 6144, "K": 4096, "rel_err": 0.002182305557653308, "ok": true}, {"op": "o", "N": 4096, "K": 4096, "rel_err": 0.00206253444775939, "ok": true}, {"op": "gu", "N": 28672, "K": 4096, "rel_err": 0.0022907466627657413, "ok": true}, {"op": "d", "N": 4096, "K": 14336, "rel_err": 0.002530057681724429, "ok": true}, {"op": "head", "N": 128256, "K": 4096, "rel_err": 0.0022370005026459694, "ok": true}], "e2e_check": {"top1_agree": 1.0, "max_rel_logit_err": 0.01895734667778015, "vs": "fq_fp8", "ok": true}}
+[fp8] ctx 128: 33.332 ms/token = 30.0 tok/s | weights 7.51 GB -> 225 GB/s (88.1% of B0) | gemv-only 30.761 ms, other 2.571 ms | 24.52 W, 0.8175 J/token
+[fp8] ctx 512: 33.706 ms/token = 29.7 tok/s | weights 7.51 GB -> 223 GB/s (87.1% of B0) | gemv-only 30.761 ms, other 2.945 ms | 25.78 W, 0.8688 J/token
+[fq_int4] checks OK  {"op_checks": []}
+[int4] checks OK  {"op_checks": [{"op": "qkv", "N": 6144, "K": 4096, "rel_err": 0.00321265310049057, "ok": true}, {"op": "o", "N": 4096, "K": 4096, "rel_err": 0.0027961283922195435, "ok": true}, {"op": "gu", "N": 28672, "K": 4096, "rel_err": 0.0016323559684678912, "ok": true}, {"op": "d", "N": 4096, "K": 14336, "rel_err": 0.0025428663939237595, "ok": true}, {"op": "head", "N": 128256, "K": 4096, "rel_err": 0.0026024181861430407, "ok": true}], "e2e_check": {"top1_agree": 0.9583333134651184, "max_rel_logit_err": 0.027210883796215057, "vs": "fq_int4", "ok": true}}
+[int4] ctx 128: 18.703 ms/token = 53.5 tok/s | weights 3.87 GB -> 207 GB/s (80.9% of B0) | gemv-only 16.066 ms, other 2.636 ms | 29.32 W, 0.5484 J/token
+[int4] ctx 512: 19.050 ms/token = 52.5 tok/s | weights 3.87 GB -> 203 GB/s (79.4% of B0) | gemv-only 16.066 ms, other 2.984 ms | 31.75 W, 0.6049 J/token
+
+summary (ms/token, tokens/s, speedup over the cuBLAS loop, J/token):
+  torch          ctx   128   70.677 ms     14.2 tok/s  x1.000  1.9978 J/token
+  torch          ctx   512   71.326 ms     14.0 tok/s  x1.000  2.1064 J/token
+  fp8            ctx   128   33.333 ms     30.0 tok/s  x2.120  0.8175 J/token
+  fp8            ctx   512   33.706 ms     29.7 tok/s  x2.116  0.8688 J/token
+  int4           ctx   128   18.703 ms     53.5 tok/s  x3.779  0.5484 J/token
+  int4           ctx   512   19.050 ms     52.5 tok/s  x3.744  0.6049 J/token
+DONE /home/vedant-tejas/final_dgxspark_gb10/headsame_llama.try2.json

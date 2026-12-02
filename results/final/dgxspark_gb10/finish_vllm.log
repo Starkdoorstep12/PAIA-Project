@@ -1,0 +1,31 @@
+[12:39:51] finish_vllm start; reference 225.3 GB/s; free memory 29 GB
+[12:40:53] vllm_none_Llama: START util-budget 0.25 (gpu 1%, read 239.3 GB/s, free mem 29 GB)
+[12:41:06] vllm_none_Llama: FAILED rc=1: RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[12:43:58] finish_vllm2 start; reference 225.3 GB/s; free memory 29.2 GiB
+[12:44:59] vllm_none_Llama: START util-budget 0.22 (gpu 1%, read 239.3 GB/s, free mem 29.2 GiB)
+[12:48:36] vllm_none_Llama: CLEAN (read after 238.4 GB/s) -> /home/vedant-tejas/final_dgxspark_gb10/vllm_none_Llama.final.json
+[12:49:38] vllm_fp8_Llama: START util-budget 0.23 (gpu 1%, read 239.1 GB/s, free mem 30.0 GiB)
+[12:51:41] vllm_fp8_Llama: FAILED rc=1: RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[12:52:43] vllm_fp8_Llama: START util-budget 0.22 (gpu 0%, read 239.3 GB/s, free mem 29.5 GiB)
+[12:54:39] vllm_fp8_Llama: FAILED rc=1: RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[12:55:41] vllm_fp8_Llama: START util-budget 0.22 (gpu 1%, read 239.2 GB/s, free mem 29.3 GiB)
+[12:57:39] vllm_fp8_Llama: FAILED rc=1: RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[12:58:41] vllm_fp8_Llama: START util-budget 0.22 (gpu 0%, read 239.2 GB/s, free mem 29.3 GiB)
+[13:00:41] vllm_fp8_Llama: FAILED rc=1: RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[13:01:43] vllm_fp8_Llama: START util-budget 0.22 (gpu 1%, read 239.1 GB/s, free mem 29.5 GiB)
+[13:03:48] vllm_fp8_Llama: FAILED rc=1: RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[13:03:48] vllm_fp8_Llama: NO CLEAN RESULT
+[13:04:50] vllm_none_Qwen2: START util-budget 0.23 (gpu 1%, read 239.3 GB/s, free mem 29.5 GiB)
+[13:08:06] vllm_none_Qwen2: CLEAN (read after 237.6 GB/s) -> /home/vedant-tejas/final_dgxspark_gb10/vllm_none_Qwen2.final.json
+[13:09:08] vllm_fp8_Qwen2: START util-budget 0.18 (gpu 1%, read 238.8 GB/s, free mem 24.1 GiB)
+[13:10:51] vllm_fp8_Qwen2: FAILED rc=1: RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[13:11:53] vllm_fp8_Qwen2: START util-budget 0.18 (gpu 1%, read 239.2 GB/s, free mem 24.3 GiB)
+[13:13:36] vllm_fp8_Qwen2: FAILED rc=1: RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[13:14:38] vllm_fp8_Qwen2: START util-budget 0.18 (gpu 1%, read 238.7 GB/s, free mem 23.8 GiB)
+[13:16:22] vllm_fp8_Qwen2: FAILED rc=1: RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[13:17:24] vllm_fp8_Qwen2: START util-budget 0.18 (gpu 0%, read 239.0 GB/s, free mem 24.0 GiB)
+[13:19:07] vllm_fp8_Qwen2: FAILED rc=1: RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[13:20:09] vllm_fp8_Qwen2: START util-budget 0.18 (gpu 1%, read 239.1 GB/s, free mem 23.9 GiB)
+[13:21:57] vllm_fp8_Qwen2: FAILED rc=1: RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[13:21:57] vllm_fp8_Qwen2: NO CLEAN RESULT
+[13:21:58] finish_vllm2 DONE

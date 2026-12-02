@@ -1,0 +1,321 @@
+{
+ "model": "Qwen/Qwen2.5-7B",
+ "device": "NVIDIA RTX PRO 5000 Blackwell",
+ "torch": "2.8.0+cu128",
+ "date": "2026-12-02 02:14:38",
+ "args": {
+  "model": "Qwen/Qwen2.5-7B",
+  "out": "/data/cs3406/team18/final_rtxpro5000/cutlass_qwen.try1.json",
+  "device": "cuda",
+  "tag": "rtxpro5000",
+  "backends": "torch,cutlass_fp8",
+  "ctx": 128,
+  "ctx_list": [
+   128,
+   512,
+   2048,
+   4096
+  ],
+  "power": true,
+  "steps": 64,
+  "reps": 5,
+  "nchk": 24,
+  "agree_min": 0.75,
+  "rel_max": 0.25,
+  "quant_lm_head": false,
+  "head_kind": "",
+  "tune": false,
+  "no_graph": false,
+  "check": true,
+  "time_anyway": false,
+  "b0_gbps": 1240.3,
+  "selftest": false
+ },
+ "lib": "/data/cs3406/team18/paia-vt/src/build/x86_64/libpaia_gemv.so",
+ "results": {
+  "torch": {
+   "backend": "torch",
+   "quant_lm_head": false,
+   "head_kind": "bf16",
+   "variants": {
+    "qkv": {
+     "id": null,
+     "src": "-"
+    },
+    "o": {
+     "id": null,
+     "src": "-"
+    },
+    "gu": {
+     "id": null,
+     "src": "-"
+    },
+    "d": {
+     "id": null,
+     "src": "-"
+    },
+    "head": {
+     "id": null,
+     "src": "-"
+    }
+   },
+   "op_checks": [],
+   "e2e_check": {
+    "top1_agree": 0.875,
+    "max_rel_logit_err": 0.11313868314027786,
+    "vs": "hf",
+    "ok": true
+   },
+   "checks_ok": true,
+   "weight_bytes": 14140571648,
+   "by_ctx": {
+    "128": {
+     "ms_per_token_all_reps": [
+      14.2152,
+      14.2388,
+      14.2472,
+      14.2509,
+      14.2553
+     ],
+     "ms_per_token": 14.2472,
+     "tokens_per_s": 70.19,
+     "effective_gbps": 992.5,
+     "ctx": 128,
+     "cache_len": 256,
+     "pct_of_B0": 80.0,
+     "mean_power_w": 267.71,
+     "joules_per_token": 3.8141,
+     "joules_per_token_net_of_idle": 1.6953,
+     "other_ms": 1.4178
+    },
+    "512": {
+     "ms_per_token_all_reps": [
+      14.4952,
+      14.5173,
+      14.5223,
+      14.526,
+      14.5313
+     ],
+     "ms_per_token": 14.5223,
+     "tokens_per_s": 68.86,
+     "effective_gbps": 973.7,
+     "ctx": 512,
+     "cache_len": 640,
+     "pct_of_B0": 78.5,
+     "mean_power_w": 280.53,
+     "joules_per_token": 4.0739,
+     "joules_per_token_net_of_idle": 1.9142,
+     "other_ms": 1.6929
+    },
+    "2048": {
+     "ms_per_token_all_reps": [
+      14.7278,
+      14.7528,
+      14.7585,
+      14.7648,
+      14.7697
+     ],
+     "ms_per_token": 14.7585,
+     "tokens_per_s": 67.76,
+     "effective_gbps": 958.1,
+     "ctx": 2048,
+     "cache_len": 2176,
+     "pct_of_B0": 77.2,
+     "mean_power_w": 292.07,
+     "joules_per_token": 4.3105,
+     "joules_per_token_net_of_idle": 2.1156,
+     "other_ms": 1.9291
+    },
+    "4096": {
+     "ms_per_token_all_reps": [
+      15.17,
+      15.1943,
+      15.2012,
+      15.204,
+      15.2074
+     ],
+     "ms_per_token": 15.2012,
+     "tokens_per_s": 65.78,
+     "effective_gbps": 930.2,
+     "ctx": 4096,
+     "cache_len": 4224,
+     "pct_of_B0": 75.0,
+     "mean_power_w": 282.73,
+     "joules_per_token": 4.2979,
+     "joules_per_token_net_of_idle": 2.0372,
+     "other_ms": 2.3719
+    }
+   },
+   "power_mode": "pynvml",
+   "idle_power_w": 148.7183,
+   "gemv_only_ms": 12.8294,
+   "gemv_only_gbps": 1102.2,
+   "ms_per_token": 14.2472,
+   "tokens_per_s": 70.19,
+   "effective_gbps": 992.5,
+   "ctx": 128,
+   "cache_len": 256,
+   "other_ms": 1.4178,
+   "pct_of_B0": 80.0,
+   "mean_power_w": 267.71,
+   "joules_per_token": 3.8141
+  },
+  "cutlass_fp8": {
+   "backend": "cutlass_fp8",
+   "quant_lm_head": false,
+   "head_kind": "bf16",
+   "variants": {
+    "qkv": {
+     "id": null,
+     "src": "-"
+    },
+    "o": {
+     "id": null,
+     "src": "-"
+    },
+    "gu": {
+     "id": null,
+     "src": "-"
+    },
+    "d": {
+     "id": null,
+     "src": "-"
+    },
+    "head": {
+     "id": null,
+     "src": "-"
+    }
+   },
+   "op_checks": [
+    {
+     "op": "qkv",
+     "N": 4608,
+     "K": 3584,
+     "rel_err": 0.0017383182421326637,
+     "ok": true
+    },
+    {
+     "op": "o",
+     "N": 3584,
+     "K": 3584,
+     "rel_err": 0.0022754676174372435,
+     "ok": true
+    },
+    {
+     "op": "gu",
+     "N": 37888,
+     "K": 3584,
+     "rel_err": 0.002406304469332099,
+     "ok": true
+    },
+    {
+     "op": "d",
+     "N": 3584,
+     "K": 18944,
+     "rel_err": 0.0024843476712703705,
+     "ok": true
+    }
+   ],
+   "e2e_check": {
+    "top1_agree": 0.7916666865348816,
+    "max_rel_logit_err": 0.4170403480529785,
+    "vs": "torch",
+    "ok": true,
+    "informational": true
+   },
+   "checks_ok": true,
+   "weight_bytes": 7620845568,
+   "by_ctx": {
+    "128": {
+     "ms_per_token_all_reps": [
+      11.6153,
+      11.6129,
+      11.6169,
+      11.6181,
+      11.6185
+     ],
+     "ms_per_token": 11.6169,
+     "tokens_per_s": 86.08,
+     "effective_gbps": 656.0,
+     "ctx": 128,
+     "cache_len": 256,
+     "pct_of_B0": 52.9,
+     "mean_power_w": 154.7,
+     "joules_per_token": 1.7972,
+     "joules_per_token_net_of_idle": 0.1936,
+     "other_ms": 1.3362
+    },
+    "512": {
+     "ms_per_token_all_reps": [
+      11.7769,
+      11.7747,
+      11.7787,
+      11.7777,
+      11.7776
+     ],
+     "ms_per_token": 11.7776,
+     "tokens_per_s": 84.91,
+     "effective_gbps": 647.1,
+     "ctx": 512,
+     "cache_len": 640,
+     "pct_of_B0": 52.2,
+     "mean_power_w": 265.49,
+     "joules_per_token": 3.1269,
+     "joules_per_token_net_of_idle": 1.5011,
+     "other_ms": 1.4969
+    },
+    "2048": {
+     "ms_per_token_all_reps": [
+      12.039,
+      12.0314,
+      12.037,
+      12.0343,
+      12.0339
+     ],
+     "ms_per_token": 12.0343,
+     "tokens_per_s": 83.1,
+     "effective_gbps": 633.3,
+     "ctx": 2048,
+     "cache_len": 2176,
+     "pct_of_B0": 51.1,
+     "mean_power_w": 243.92,
+     "joules_per_token": 2.9354,
+     "joules_per_token_net_of_idle": 1.2741,
+     "other_ms": 1.7537
+    },
+    "4096": {
+     "ms_per_token_all_reps": [
+      12.5111,
+      12.5118,
+      12.515,
+      12.5141,
+      12.5121
+     ],
+     "ms_per_token": 12.5121,
+     "tokens_per_s": 79.92,
+     "effective_gbps": 609.1,
+     "ctx": 4096,
+     "cache_len": 4224,
+     "pct_of_B0": 49.1,
+     "mean_power_w": 278.74,
+     "joules_per_token": 3.4876,
+     "joules_per_token_net_of_idle": 1.7605,
+     "other_ms": 2.2314
+    }
+   },
+   "power_mode": "pynvml",
+   "idle_power_w": 138.04185,
+   "gemv_only_ms": 10.2807,
+   "gemv_only_gbps": 741.3,
+   "ms_per_token": 11.6169,
+   "tokens_per_s": 86.08,
+   "effective_gbps": 656.0,
+   "ctx": 128,
+   "cache_len": 256,
+   "other_ms": 1.3362,
+   "pct_of_B0": 52.9,
+   "mean_power_w": 154.7,
+   "joules_per_token": 1.7972
+  }
+ }
+}

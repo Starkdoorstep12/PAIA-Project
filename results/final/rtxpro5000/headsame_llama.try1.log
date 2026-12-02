@@ -1,0 +1,22 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 15913.20it/s]
+E5 meta-llama/Llama-3.1-8B on NVIDIA RTX PRO 5000 Blackwell  ctx 128  cache 640  steps 64 x 5  quant_lm_head=True
+[torch] checks OK  {"op_checks": [], "e2e_check": {"top1_agree": 1.0, "max_rel_logit_err": 0.03030303120613098, "vs": "hf", "ok": true}}
+[torch] ctx 128: 14.376 ms/token = 69.6 tok/s | weights 15.01 GB -> 1044 GB/s (84.2% of B0) | gemv-only 12.717 ms, other 1.659 ms | 259.39 W, 3.7289 J/token
+[torch] ctx 512: 14.607 ms/token = 68.5 tok/s | weights 15.01 GB -> 1028 GB/s (82.8% of B0) | gemv-only 12.717 ms, other 1.891 ms | 295.19 W, 4.3119 J/token
+[fq_fp8] checks OK  {"op_checks": []}
+[fp8] checks OK  {"op_checks": [{"op": "qkv", "N": 6144, "K": 4096, "rel_err": 0.0015720725059509277, "ok": true}, {"op": "o", "N": 4096, "K": 4096, "rel_err": 0.001871093874797225, "ok": true}, {"op": "gu", "N": 28672, "K": 4096, "rel_err": 0.002361554652452469, "ok": true}, {"op": "d", "N": 4096, "K": 14336, "rel_err": 0.002751572523266077, "ok": true}, {"op": "head", "N": 128256, "K": 4096, "rel_err": 0.003075329354032874, "ok": true}], "e2e_check": {"top1_agree": 0.9166666865348816, "max_rel_logit_err": 0.022342994809150696, "vs": "fq_fp8", "ok": true}}
+[fp8] ctx 128: 8.001 ms/token = 125.0 tok/s | weights 7.51 GB -> 939 GB/s (75.7% of B0) | gemv-only 6.300 ms, other 1.701 ms | 195.97 W, 1.5679 J/token
+[fp8] ctx 512: 8.251 ms/token = 121.2 tok/s | weights 7.51 GB -> 910 GB/s (73.4% of B0) | gemv-only 6.300 ms, other 1.952 ms | 264.35 W, 2.1812 J/token
+[fq_int4] checks OK  {"op_checks": []}
+[int4] checks OK  {"op_checks": [{"op": "qkv", "N": 6144, "K": 4096, "rel_err": 0.0024883137084543705, "ok": true}, {"op": "o", "N": 4096, "K": 4096, "rel_err": 0.0029422747902572155, "ok": true}, {"op": "gu", "N": 28672, "K": 4096, "rel_err": 0.001495483098551631, "ok": true}, {"op": "d", "N": 4096, "K": 14336, "rel_err": 0.0025112794246524572, "ok": true}, {"op": "head", "N": 128256, "K": 4096, "rel_err": 0.0028576019685715437, "ok": true}], "e2e_check": {"top1_agree": 1.0, "max_rel_logit_err": 0.02369668334722519, "vs": "fq_int4", "ok": true}}
+[int4] ctx 128: 5.198 ms/token = 192.4 tok/s | weights 3.87 GB -> 744 GB/s (60.0% of B0) | gemv-only 3.516 ms, other 1.682 ms | 96.28 W, 0.5004 J/token
+[int4] ctx 512: 5.369 ms/token = 186.3 tok/s | weights 3.87 GB -> 721 GB/s (58.1% of B0) | gemv-only 3.516 ms, other 1.852 ms | 261.32 W, 1.4029 J/token
+
+summary (ms/token, tokens/s, speedup over the cuBLAS loop, J/token):
+  torch          ctx   128   14.376 ms     69.6 tok/s  x1.000  3.7289 J/token
+  torch          ctx   512   14.607 ms     68.5 tok/s  x1.000  4.3119 J/token
+  fp8            ctx   128    8.001 ms    125.0 tok/s  x1.797  1.5679 J/token
+  fp8            ctx   512    8.251 ms    121.2 tok/s  x1.770  2.1812 J/token
+  int4           ctx   128    5.198 ms    192.4 tok/s  x2.766  0.5004 J/token
+  int4           ctx   512    5.369 ms    186.3 tok/s  x2.721  1.4029 J/token
+DONE /data/cs3406/team18/final_rtxpro5000/headsame_llama.try1.json

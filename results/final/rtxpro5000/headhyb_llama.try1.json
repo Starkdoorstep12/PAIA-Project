@@ -1,0 +1,300 @@
+{
+ "model": "meta-llama/Llama-3.1-8B",
+ "device": "NVIDIA RTX PRO 5000 Blackwell",
+ "torch": "2.8.0+cu128",
+ "date": "2026-12-02 02:08:42",
+ "args": {
+  "model": "meta-llama/Llama-3.1-8B",
+  "out": "/data/cs3406/team18/final_rtxpro5000/headhyb_llama.try1.json",
+  "device": "cuda",
+  "tag": "rtxpro5000",
+  "backends": "torch,int4",
+  "ctx": 128,
+  "ctx_list": [
+   128,
+   512
+  ],
+  "power": true,
+  "steps": 64,
+  "reps": 5,
+  "nchk": 24,
+  "agree_min": 0.85,
+  "rel_max": 0.2,
+  "quant_lm_head": "fp8",
+  "head_kind": "fp8",
+  "tune": true,
+  "no_graph": false,
+  "check": true,
+  "time_anyway": false,
+  "b0_gbps": 1240.3,
+  "selftest": false
+ },
+ "lib": "/data/cs3406/team18/paia-vt/src/build/x86_64/libpaia_gemv.so",
+ "results": {
+  "torch": {
+   "backend": "torch",
+   "quant_lm_head": true,
+   "head_kind": "fp8",
+   "variants": {
+    "qkv": {
+     "id": null,
+     "src": "-"
+    },
+    "o": {
+     "id": null,
+     "src": "-"
+    },
+    "gu": {
+     "id": null,
+     "src": "-"
+    },
+    "d": {
+     "id": null,
+     "src": "-"
+    },
+    "head": {
+     "id": null,
+     "src": "-"
+    }
+   },
+   "op_checks": [],
+   "e2e_check": {
+    "top1_agree": 1.0,
+    "max_rel_logit_err": 0.03030303120613098,
+    "vs": "hf",
+    "ok": true
+   },
+   "checks_ok": true,
+   "weight_bytes": 15009316864,
+   "by_ctx": {
+    "128": {
+     "ms_per_token_all_reps": [
+      14.3437,
+      14.3674,
+      14.3739,
+      14.3773,
+      14.3811
+     ],
+     "ms_per_token": 14.3739,
+     "tokens_per_s": 69.57,
+     "effective_gbps": 1044.2,
+     "ctx": 128,
+     "cache_len": 256,
+     "pct_of_B0": 84.2,
+     "mean_power_w": 226.95,
+     "joules_per_token": 3.2622,
+     "joules_per_token_net_of_idle": 1.2604,
+     "other_ms": 1.6635
+    },
+    "512": {
+     "ms_per_token_all_reps": [
+      14.5719,
+      14.597,
+      14.6019,
+      14.6058,
+      14.6107
+     ],
+     "ms_per_token": 14.6019,
+     "tokens_per_s": 68.48,
+     "effective_gbps": 1027.9,
+     "ctx": 512,
+     "cache_len": 640,
+     "pct_of_B0": 82.9,
+     "mean_power_w": 290.51,
+     "joules_per_token": 4.2419,
+     "joules_per_token_net_of_idle": 2.2084,
+     "other_ms": 1.8915
+    }
+   },
+   "power_mode": "pynvml",
+   "idle_power_w": 139.264,
+   "gemv_only_ms": 12.7104,
+   "gemv_only_gbps": 1180.9,
+   "ms_per_token": 14.3739,
+   "tokens_per_s": 69.57,
+   "effective_gbps": 1044.2,
+   "ctx": 128,
+   "cache_len": 256,
+   "other_ms": 1.6635,
+   "pct_of_B0": 84.2,
+   "mean_power_w": 226.95,
+   "joules_per_token": 3.2622
+  },
+  "fq_int4": {
+   "backend": "fq_int4",
+   "quant_lm_head": true,
+   "head_kind": "fp8",
+   "variants": {
+    "qkv": {
+     "id": null,
+     "src": "-"
+    },
+    "o": {
+     "id": null,
+     "src": "-"
+    },
+    "gu": {
+     "id": null,
+     "src": "-"
+    },
+    "d": {
+     "id": null,
+     "src": "-"
+    },
+    "head": {
+     "id": null,
+     "src": "-"
+    }
+   },
+   "op_checks": [],
+   "checks_ok": true
+  },
+  "int4": {
+   "backend": "int4",
+   "quant_lm_head": true,
+   "head_kind": "fp8",
+   "tuned_now": {
+    "qkv": {
+     "variant_id": 22,
+     "ms_for_all_layers": 0.3774
+    },
+    "o": {
+     "variant_id": 6,
+     "ms_for_all_layers": 0.2704
+    },
+    "gu": {
+     "variant_id": 10,
+     "ms_for_all_layers": 1.5709
+    },
+    "d": {
+     "variant_id": 10,
+     "ms_for_all_layers": 0.8344
+    },
+    "head": {
+     "variant_id": 14,
+     "ms": 0.4261
+    }
+   },
+   "variants": {
+    "qkv": {
+     "id": 22,
+     "src": "tuned-now"
+    },
+    "o": {
+     "id": 6,
+     "src": "tuned-now"
+    },
+    "gu": {
+     "id": 10,
+     "src": "tuned-now"
+    },
+    "d": {
+     "id": 10,
+     "src": "tuned-now"
+    },
+    "head": {
+     "id": 14,
+     "src": "tuned-now"
+    }
+   },
+   "op_checks": [
+    {
+     "op": "qkv",
+     "N": 6144,
+     "K": 4096,
+     "rel_err": 0.001703574089333415,
+     "ok": true
+    },
+    {
+     "op": "o",
+     "N": 4096,
+     "K": 4096,
+     "rel_err": 0.0022501577623188496,
+     "ok": true
+    },
+    {
+     "op": "gu",
+     "N": 28672,
+     "K": 4096,
+     "rel_err": 0.0028214738704264164,
+     "ok": true
+    },
+    {
+     "op": "d",
+     "N": 4096,
+     "K": 14336,
+     "rel_err": 0.0021174787543714046,
+     "ok": true
+    },
+    {
+     "op": "head",
+     "N": 128256,
+     "K": 4096,
+     "rel_err": 0.0028104595839977264,
+     "ok": true
+    }
+   ],
+   "e2e_check": {
+    "top1_agree": 1.0,
+    "max_rel_logit_err": 0.023923445492982864,
+    "vs": "fq_int4",
+    "ok": true
+   },
+   "checks_ok": true,
+   "weight_bytes": 4124562432,
+   "by_ctx": {
+    "128": {
+     "ms_per_token_all_reps": [
+      5.4088,
+      5.4063,
+      5.4058,
+      5.407,
+      5.4058
+     ],
+     "ms_per_token": 5.4063,
+     "tokens_per_s": 184.97,
+     "effective_gbps": 762.9,
+     "ctx": 128,
+     "cache_len": 256,
+     "pct_of_B0": 61.5,
+     "mean_power_w": 109.59,
+     "joules_per_token": 0.5925,
+     "joules_per_token_net_of_idle": 0.092,
+     "other_ms": 1.7056
+    },
+    "512": {
+     "ms_per_token_all_reps": [
+      5.5817,
+      5.5753,
+      5.5745,
+      5.5751,
+      5.5749
+     ],
+     "ms_per_token": 5.5751,
+     "tokens_per_s": 179.37,
+     "effective_gbps": 739.8,
+     "ctx": 512,
+     "cache_len": 640,
+     "pct_of_B0": 59.6,
+     "mean_power_w": 258.32,
+     "joules_per_token": 1.4402,
+     "joules_per_token_net_of_idle": 0.9241,
+     "other_ms": 1.8744
+    }
+   },
+   "power_mode": "pynvml",
+   "idle_power_w": 92.568,
+   "gemv_only_ms": 3.7007,
+   "gemv_only_gbps": 1114.5,
+   "ms_per_token": 5.4063,
+   "tokens_per_s": 184.97,
+   "effective_gbps": 762.9,
+   "ctx": 128,
+   "cache_len": 256,
+   "other_ms": 1.7056,
+   "pct_of_B0": 61.5,
+   "mean_power_w": 109.59,
+   "joules_per_token": 0.5925
+  }
+ }
+}

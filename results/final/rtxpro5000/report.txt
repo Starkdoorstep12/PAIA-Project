@@ -1,0 +1,265 @@
+===== final report for /data/cs3406/team18/final_rtxpro5000
+== 2026-12-02T00:41:30+05:30 host server user team18 tag rtxpro5000 b0 1240.3 deadline 2026-12-02T05:30:00+05:30
+name, driver_version, compute_cap, power.limit [W], clocks.max.sm [MHz], clocks.max.memory [MHz]
+NVIDIA RTX PRO 5000 Blackwell, 595.99.02, 12.0, 300.00 W, 3090 MHz, 14001 MHz
+torch 2.8.0+cu128 12.8
+vllm 0.11.0
+a046c1425c775eddef06e1c131cb5da99e279b6b
+91580340f87e  /data/cs3406/team18/final/batch_cross.py
+5180eb9a1e94  /data/cs3406/team18/final/bwcheck.py
+d6b7541e52bf  /data/cs3406/team18/final/e5_decode.py
+906f3dce9c43  /data/cs3406/team18/final/final_report.py
+00ee92473558  /data/cs3406/team18/final/gpu_monitor.py
+a5c25b550fb7  /data/cs3406/team18/final/ncu_probe.py
+--- status (step try status reason)
+e5_llama	1	CLEAN	
+e5_qwen	1	CLEAN	
+batch	1	CLEAN	
+headsame_llama	1	CLEAN	
+headsame_qwen	1	CLEAN	
+headhyb_llama	1	CLEAN	
+headhyb_qwen	1	CLEAN	
+cutlass_llama	1	CLEAN	
+cutlass_qwen	1	CLEAN	
+vllm_bf16_llama	1	FAILED	rc=1 no-output-file
+vllm_fp8_llama	1	FAILED	rc=1 no-output-file
+vllm_bf16_qwen	1	FAILED	rc=1 no-output-file
+vllm_fp8_qwen	1	FAILED	rc=1 no-output-file
+ncu	1	CLEAN	
+vllm_bf16_llama	2	FAILED	rc=1 no-output-file
+vllm_fp8_llama	2	FAILED	rc=1 no-output-file
+vllm_bf16_qwen	2	FAILED	rc=1 no-output-file
+vllm_fp8_qwen	2	FAILED	rc=1 no-output-file
+--- reference read bandwidth when idle: 1224.7 GB/s
+
+--- e5_llama: meta-llama/Llama-3.1-8B on NVIDIA RTX PRO 5000 Blackwell  (2026-12-02 01:42:56, head=bf16)
+  ctx 128
+    torch            14.331 ms    69.8 tok/s  84.4 %B0 258.2 W  3.700 J/tok  xTorch 1.00  xPad2 1.06  ok
+    torch_pad2       15.248 ms    65.6 tok/s  79.4 %B0 226.6 W  3.454 J/tok  xTorch 0.94  xPad2 1.00  ok
+    bf16             13.998 ms    71.4 tok/s  86.5 %B0 225.5 W  3.157 J/tok  xTorch 1.02  xPad2 1.09  ok
+    fp8               8.418 ms   118.8 tok/s  77.0 %B0 188.3 W  1.585 J/tok  xTorch 1.70  xPad2 1.81  ok
+    int4              5.805 ms   172.3 tok/s  64.6 %B0  83.8 W  0.486 J/tok  xTorch 2.47  xPad2 2.63  ok
+    scaledmm_fp8     10.189 ms    98.2 tok/s  63.5 %B0 202.7 W  2.065 J/tok  xTorch 1.41  xPad2 1.50  ok
+    marlin_int4       6.245 ms   160.1 tok/s  60.0 %B0 184.6 W  1.153 J/tok  xTorch 2.29  xPad2 2.44  ok
+    tinygemm_int4     6.199 ms   161.3 tok/s  61.9 %B0 145.8 W  0.904 J/tok  xTorch 2.31  xPad2 2.46  ok
+  ctx 512
+    torch            14.546 ms    68.8 tok/s  83.2 %B0 287.6 W  4.184 J/tok  xTorch 1.00  xPad2 1.06  ok
+    torch_pad2       15.408 ms    64.9 tok/s  78.5 %B0 267.8 W  4.127 J/tok  xTorch 0.94  xPad2 1.00  ok
+    bf16             14.239 ms    70.2 tok/s  85.0 %B0 252.2 W  3.591 J/tok  xTorch 1.02  xPad2 1.08  ok
+    fp8               8.674 ms   115.3 tok/s  74.7 %B0 272.3 W  2.362 J/tok  xTorch 1.68  xPad2 1.78  ok
+    int4              5.971 ms   167.5 tok/s  62.8 %B0 293.5 W  1.753 J/tok  xTorch 2.44  xPad2 2.58  ok
+    scaledmm_fp8     10.338 ms    96.7 tok/s  62.6 %B0 245.5 W  2.538 J/tok  xTorch 1.41  xPad2 1.49  ok
+    marlin_int4       6.407 ms   156.1 tok/s  58.5 %B0 271.4 W  1.739 J/tok  xTorch 2.27  xPad2 2.40  ok
+    tinygemm_int4     6.377 ms   156.8 tok/s  60.2 %B0 291.6 W  1.859 J/tok  xTorch 2.28  xPad2 2.42  ok
+  ctx 2048
+    torch            14.944 ms    66.9 tok/s  81.0 %B0 300.1 W  4.485 J/tok  xTorch 1.00  xPad2 1.06  ok
+    torch_pad2       15.777 ms    63.4 tok/s  76.7 %B0 254.8 W  4.019 J/tok  xTorch 0.95  xPad2 1.00  ok
+    bf16             14.594 ms    68.5 tok/s  82.9 %B0 253.0 W  3.692 J/tok  xTorch 1.02  xPad2 1.08  ok
+    fp8               9.021 ms   110.8 tok/s  71.8 %B0 268.9 W  2.426 J/tok  xTorch 1.66  xPad2 1.75  ok
+    int4              6.319 ms   158.3 tok/s  59.3 %B0 272.7 W  1.723 J/tok  xTorch 2.36  xPad2 2.50  ok
+    scaledmm_fp8     10.716 ms    93.3 tok/s  60.4 %B0 238.1 W  2.551 J/tok  xTorch 1.39  xPad2 1.47  ok
+    marlin_int4       6.765 ms   147.8 tok/s  55.4 %B0 237.8 W  1.609 J/tok  xTorch 2.21  xPad2 2.33  ok
+    tinygemm_int4     6.711 ms   149.0 tok/s  57.2 %B0 269.6 W  1.810 J/tok  xTorch 2.23  xPad2 2.35  ok
+  ctx 4096
+    torch            15.517 ms    64.5 tok/s  78.0 %B0 288.6 W  4.479 J/tok  xTorch 1.00  xPad2 1.05  ok
+    torch_pad2       16.364 ms    61.1 tok/s  74.0 %B0 266.8 W  4.366 J/tok  xTorch 0.95  xPad2 1.00  ok
+    bf16             15.156 ms    66.0 tok/s  79.8 %B0 253.3 W  3.839 J/tok  xTorch 1.02  xPad2 1.08  ok
+    fp8               9.584 ms   104.3 tok/s  67.6 %B0 271.0 W  2.597 J/tok  xTorch 1.62  xPad2 1.71  ok
+    int4              6.877 ms   145.4 tok/s  54.5 %B0 257.9 W  1.774 J/tok  xTorch 2.26  xPad2 2.38  ok
+    scaledmm_fp8     11.290 ms    88.6 tok/s  57.3 %B0 246.6 W  2.784 J/tok  xTorch 1.37  xPad2 1.45  ok
+    marlin_int4       7.346 ms   136.1 tok/s  51.0 %B0 223.5 W  1.642 J/tok  xTorch 2.11  xPad2 2.23  ok
+    tinygemm_int4     7.280 ms   137.4 tok/s  52.7 %B0 250.0 W  1.820 J/tok  xTorch 2.13  xPad2 2.25  ok
+    e2e torch          vs hf: top1 1.000 rel 0.030
+    e2e torch_pad2     vs torch: top1 1.000 rel 0.028
+    e2e bf16           vs torch: top1 1.000 rel 0.022
+    e2e fp8            vs fq_fp8: top1 0.958 rel 0.022
+    e2e int4           vs fq_int4: top1 1.000 rel 0.023
+    e2e scaledmm_fp8   vs torch: top1 0.958 rel 0.097  (informational)
+    e2e marlin_int4    vs torch: top1 0.792 rel 0.544  (informational)
+    e2e tinygemm_int4  vs torch: top1 0.792 rel 0.375  (informational)
+
+--- e5_qwen: Qwen/Qwen2.5-7B on NVIDIA RTX PRO 5000 Blackwell  (2026-12-02 01:48:15, head=bf16)
+  ctx 128
+    torch            14.248 ms    70.2 tok/s  80.0 %B0 203.7 W  2.902 J/tok  xTorch 1.00  xPad2 1.00  ok
+    torch_pad2       14.308 ms    69.9 tok/s  79.7 %B0 207.4 W  2.967 J/tok  xTorch 1.00  xPad2 1.00  ok
+    bf16             13.130 ms    76.2 tok/s  86.8 %B0 210.5 W  2.764 J/tok  xTorch 1.09  xPad2 1.09  ok
+    fp8               7.843 ms   127.5 tok/s  78.3 %B0 195.3 W  1.532 J/tok  xTorch 1.82  xPad2 1.82  ok
+    int4              5.477 ms   182.6 tok/s  65.6 %B0  67.4 W  0.369 J/tok  xTorch 2.60  xPad2 2.61  ok
+    scaledmm_fp8      9.484 ms   105.4 tok/s  64.7 %B0 176.2 W  1.671 J/tok  xTorch 1.50  xPad2 1.51  ok
+    marlin_int4       5.823 ms   171.7 tok/s  61.7 %B0 184.9 W  1.077 J/tok  xTorch 2.45  xPad2 2.46  ok
+    tinygemm_int4     5.867 ms   170.5 tok/s  62.6 %B0  96.8 W  0.568 J/tok  xTorch 2.43  xPad2 2.44  ok
+  ctx 512
+    torch            14.390 ms    69.5 tok/s  79.2 %B0 283.8 W  4.084 J/tok  xTorch 1.00  xPad2 1.00  ok
+    torch_pad2       14.452 ms    69.2 tok/s  78.9 %B0 282.1 W  4.077 J/tok  xTorch 1.00  xPad2 1.00  ok
+    bf16             13.225 ms    75.6 tok/s  86.2 %B0 253.2 W  3.348 J/tok  xTorch 1.09  xPad2 1.09  ok
+    fp8               7.957 ms   125.7 tok/s  77.2 %B0 265.2 W  2.110 J/tok  xTorch 1.81  xPad2 1.82  ok
+    int4              5.618 ms   178.0 tok/s  63.9 %B0 281.2 W  1.580 J/tok  xTorch 2.56  xPad2 2.57  ok
+    scaledmm_fp8      9.637 ms   103.8 tok/s  63.7 %B0 242.7 W  2.339 J/tok  xTorch 1.49  xPad2 1.50  ok
+    marlin_int4       5.965 ms   167.7 tok/s  60.2 %B0 250.9 W  1.497 J/tok  xTorch 2.41  xPad2 2.42  ok
+    tinygemm_int4     6.002 ms   166.6 tok/s  61.2 %B0 300.7 W  1.805 J/tok  xTorch 2.40  xPad2 2.41  ok
+  ctx 2048
+    torch            14.761 ms    67.7 tok/s  77.2 %B0 300.1 W  4.430 J/tok  xTorch 1.00  xPad2 1.00  ok
+    torch_pad2       14.716 ms    68.0 tok/s  77.5 %B0 270.5 W  3.981 J/tok  xTorch 1.00  xPad2 1.00  ok
+    bf16             13.608 ms    73.5 tok/s  83.8 %B0 245.8 W  3.345 J/tok  xTorch 1.08  xPad2 1.08  ok
+    fp8               8.333 ms   120.0 tok/s  73.7 %B0 254.7 W  2.123 J/tok  xTorch 1.77  xPad2 1.77  ok
+    int4              5.869 ms   170.4 tok/s  61.2 %B0 272.8 W  1.601 J/tok  xTorch 2.52  xPad2 2.51  ok
+    scaledmm_fp8      9.890 ms   101.1 tok/s  62.1 %B0 231.9 W  2.293 J/tok  xTorch 1.49  xPad2 1.49  ok
+    marlin_int4       6.224 ms   160.7 tok/s  57.7 %B0 230.2 W  1.433 J/tok  xTorch 2.37  xPad2 2.36  ok
+    tinygemm_int4     6.262 ms   159.7 tok/s  58.7 %B0 299.3 W  1.874 J/tok  xTorch 2.36  xPad2 2.35  ok
+  ctx 4096
+    torch            15.198 ms    65.8 tok/s  75.0 %B0 300.5 W  4.567 J/tok  xTorch 1.00  xPad2 1.00  ok
+    torch_pad2       15.165 ms    65.9 tok/s  75.2 %B0 256.2 W  3.886 J/tok  xTorch 1.00  xPad2 1.00  ok
+    bf16             14.052 ms    71.2 tok/s  81.1 %B0 250.6 W  3.522 J/tok  xTorch 1.08  xPad2 1.08  ok
+    fp8               8.771 ms   114.0 tok/s  70.1 %B0 259.6 W  2.277 J/tok  xTorch 1.73  xPad2 1.73  ok
+    int4              6.312 ms   158.4 tok/s  56.9 %B0 270.5 W  1.708 J/tok  xTorch 2.41  xPad2 2.40  ok
+    scaledmm_fp8     10.356 ms    96.6 tok/s  59.3 %B0 236.2 W  2.446 J/tok  xTorch 1.47  xPad2 1.46  ok
+    marlin_int4       6.673 ms   149.8 tok/s  53.8 %B0 229.7 W  1.533 J/tok  xTorch 2.28  xPad2 2.27  ok
+    tinygemm_int4     6.715 ms   148.9 tok/s  54.7 %B0 295.9 W  1.987 J/tok  xTorch 2.26  xPad2 2.26  ok
+    e2e torch          vs hf: top1 0.875 rel 0.113
+    e2e torch_pad2     vs torch: top1 0.875 rel 0.085
+    e2e bf16           vs torch: top1 0.917 rel 0.064
+    e2e fp8            vs fq_fp8: top1 0.958 rel 0.212
+    e2e int4           vs fq_int4: top1 1.000 rel 0.080
+    e2e scaledmm_fp8   vs torch: top1 0.958 rel 0.318  (informational)
+    e2e marlin_int4    vs torch: top1 0.667 rel 1.081  (informational)
+    e2e tinygemm_int4  vs torch: top1 0.667 rel 1.140  (informational)
+
+--- cutlass_llama: meta-llama/Llama-3.1-8B on NVIDIA RTX PRO 5000 Blackwell  (2026-12-02 02:12:35, head=bf16)
+  ctx 128
+    torch            14.363 ms    69.6 tok/s  84.3 %B0 224.7 W  3.228 J/tok  xTorch 1.00  xPad2 -  ok
+    cutlass_fp8      12.371 ms    80.8 tok/s  52.4 %B0 187.6 W  2.321 J/tok  xTorch 1.16  xPad2 -  ok
+  ctx 512
+    torch            14.586 ms    68.6 tok/s  83.0 %B0 295.3 W  4.307 J/tok  xTorch 1.00  xPad2 -  ok
+    cutlass_fp8      12.550 ms    79.7 tok/s  51.6 %B0 291.4 W  3.658 J/tok  xTorch 1.16  xPad2 -  ok
+  ctx 2048
+    torch            14.989 ms    66.7 tok/s  80.7 %B0 289.2 W  4.335 J/tok  xTorch 1.00  xPad2 -  ok
+    cutlass_fp8      12.935 ms    77.3 tok/s  50.1 %B0 252.3 W  3.263 J/tok  xTorch 1.16  xPad2 -  ok
+  ctx 4096
+    torch            15.562 ms    64.3 tok/s  77.8 %B0 290.0 W  4.513 J/tok  xTorch 1.00  xPad2 -  ok
+    cutlass_fp8      13.438 ms    74.4 tok/s  48.2 %B0 279.6 W  3.757 J/tok  xTorch 1.16  xPad2 -  ok
+    e2e torch          vs hf: top1 1.000 rel 0.030
+    e2e cutlass_fp8    vs torch: top1 0.958 rel 0.151  (informational)
+
+--- cutlass_qwen: Qwen/Qwen2.5-7B on NVIDIA RTX PRO 5000 Blackwell  (2026-12-02 02:14:38, head=bf16)
+  ctx 128
+    torch            14.247 ms    70.2 tok/s  80.0 %B0 267.7 W  3.814 J/tok  xTorch 1.00  xPad2 -  ok
+    cutlass_fp8      11.617 ms    86.1 tok/s  52.9 %B0 154.7 W  1.797 J/tok  xTorch 1.23  xPad2 -  ok
+  ctx 512
+    torch            14.522 ms    68.9 tok/s  78.5 %B0 280.5 W  4.074 J/tok  xTorch 1.00  xPad2 -  ok
+    cutlass_fp8      11.778 ms    84.9 tok/s  52.2 %B0 265.5 W  3.127 J/tok  xTorch 1.23  xPad2 -  ok
+  ctx 2048
+    torch            14.758 ms    67.8 tok/s  77.2 %B0 292.1 W  4.311 J/tok  xTorch 1.00  xPad2 -  ok
+    cutlass_fp8      12.034 ms    83.1 tok/s  51.1 %B0 243.9 W  2.935 J/tok  xTorch 1.23  xPad2 -  ok
+  ctx 4096
+    torch            15.201 ms    65.8 tok/s  75.0 %B0 282.7 W  4.298 J/tok  xTorch 1.00  xPad2 -  ok
+    cutlass_fp8      12.512 ms    79.9 tok/s  49.1 %B0 278.7 W  3.488 J/tok  xTorch 1.21  xPad2 -  ok
+    e2e torch          vs hf: top1 0.875 rel 0.113
+    e2e cutlass_fp8    vs torch: top1 0.792 rel 0.417  (informational)
+
+--- headsame_llama: meta-llama/Llama-3.1-8B on NVIDIA RTX PRO 5000 Blackwell  (2026-12-02 02:03:55, head=same_as_body)
+  ctx 128
+    torch            14.376 ms    69.6 tok/s  84.2 %B0 259.4 W  3.729 J/tok  xTorch 1.00  xPad2 -  ok
+    fp8               8.001 ms   125.0 tok/s  75.7 %B0 196.0 W  1.568 J/tok  xTorch 1.80  xPad2 -  ok
+    int4              5.198 ms   192.4 tok/s  60.0 %B0  96.3 W  0.500 J/tok  xTorch 2.77  xPad2 -  ok
+  ctx 512
+    torch            14.607 ms    68.5 tok/s  82.8 %B0 295.2 W  4.312 J/tok  xTorch 1.00  xPad2 -  ok
+    fp8               8.251 ms   121.2 tok/s  73.4 %B0 264.4 W  2.181 J/tok  xTorch 1.77  xPad2 -  ok
+    int4              5.369 ms   186.3 tok/s  58.1 %B0 261.3 W  1.403 J/tok  xTorch 2.72  xPad2 -  ok
+    e2e torch          vs hf: top1 1.000 rel 0.030
+    e2e fp8            vs fq_fp8: top1 0.917 rel 0.022
+    e2e int4           vs fq_int4: top1 1.000 rel 0.024
+
+--- headsame_qwen: Qwen/Qwen2.5-7B on NVIDIA RTX PRO 5000 Blackwell  (2026-12-02 02:06:18, head=same_as_body)
+  ctx 128
+    torch            14.235 ms    70.2 tok/s  80.1 %B0 256.9 W  3.656 J/tok  xTorch 1.00  xPad2 -  ok
+    fp8               7.401 ms   135.1 tok/s  77.1 %B0 176.7 W  1.308 J/tok  xTorch 1.92  xPad2 -  ok
+    int4              4.833 ms   206.9 tok/s  60.8 %B0 170.6 W  0.824 J/tok  xTorch 2.95  xPad2 -  ok
+  ctx 512
+    torch            14.513 ms    68.9 tok/s  78.6 %B0 280.1 W  4.066 J/tok  xTorch 1.00  xPad2 -  ok
+    fp8               7.505 ms   133.2 tok/s  76.0 %B0 274.9 W  2.063 J/tok  xTorch 1.93  xPad2 -  ok
+    int4              4.978 ms   200.9 tok/s  59.0 %B0 287.0 W  1.429 J/tok  xTorch 2.92  xPad2 -  ok
+    e2e torch          vs hf: top1 0.875 rel 0.113
+    e2e fp8            vs fq_fp8: top1 1.000 rel 0.209
+    e2e int4           vs fq_int4: top1 1.000 rel 0.083
+
+--- headhyb_llama: meta-llama/Llama-3.1-8B on NVIDIA RTX PRO 5000 Blackwell  (2026-12-02 02:08:42, head=fp8)
+  ctx 128
+    torch            14.374 ms    69.6 tok/s  84.2 %B0 226.9 W  3.262 J/tok  xTorch 1.00  xPad2 -  ok
+    int4              5.406 ms   185.0 tok/s  61.5 %B0 109.6 W  0.593 J/tok  xTorch 2.66  xPad2 -  ok
+  ctx 512
+    torch            14.602 ms    68.5 tok/s  82.9 %B0 290.5 W  4.242 J/tok  xTorch 1.00  xPad2 -  ok
+    int4              5.575 ms   179.4 tok/s  59.6 %B0 258.3 W  1.440 J/tok  xTorch 2.62  xPad2 -  ok
+    e2e torch          vs hf: top1 1.000 rel 0.030
+    e2e int4           vs fq_int4: top1 1.000 rel 0.024
+
+--- headhyb_qwen: Qwen/Qwen2.5-7B on NVIDIA RTX PRO 5000 Blackwell  (2026-12-02 02:10:38, head=fp8)
+  ctx 128
+    torch            14.230 ms    70.3 tok/s  80.1 %B0 223.1 W  3.175 J/tok  xTorch 1.00  xPad2 -  ok
+    int4              5.041 ms   198.4 tok/s  62.5 %B0 149.1 W  0.752 J/tok  xTorch 2.82  xPad2 -  ok
+  ctx 512
+    torch            14.501 ms    69.0 tok/s  78.6 %B0 285.1 W  4.135 J/tok  xTorch 1.00  xPad2 -  ok
+    int4              5.183 ms   193.0 tok/s  60.8 %B0 282.7 W  1.465 J/tok  xTorch 2.80  xPad2 -  ok
+    e2e torch          vs hf: top1 0.875 rel 0.113
+    e2e int4           vs fq_int4: top1 1.000 rel 0.084
+--- vllm_bf16_llama: NO DATA
+--- vllm_fp8_llama: NO DATA
+--- vllm_bf16_qwen: NO DATA
+--- vllm_fp8_qwen: NO DATA
+
+--- batch crossover on NVIDIA RTX PRO 5000 Blackwell (2026-12-02 01:53:46); Ms [1, 2, 4, 8, 16, 32, 64, 128]
+  llama31_8b: layer ms/call (qkv+o+gu+d)
+     M=1   torch=0.368 bf16=0.362 fp8=0.185 int4=0.097 scaledmm_fp8=0.235 marlin_int4=0.111 tinygemm_int4=0.111
+     M=2   torch=0.391 bf16=0.669 fp8=0.310 int4=0.145 scaledmm_fp8=0.235 marlin_int4=0.111 tinygemm_int4=0.111
+     M=4   torch=0.391 bf16=1.282 fp8=0.558 int4=0.244 scaledmm_fp8=0.235 marlin_int4=0.111 tinygemm_int4=0.114
+     M=8   torch=0.392 bf16=2.500 fp8=1.059 int4=0.441 scaledmm_fp8=0.236 marlin_int4=0.112 tinygemm_int4=0.153
+     M=32  torch=0.413 bf16=9.859 fp8=4.064 int4=1.661 scaledmm_fp8=0.238 marlin_int4=0.136 tinygemm_int4=0.593
+     M=128 torch=0.522 bf16=39.305 fp8=16.436 int4=9.788 scaledmm_fp8=0.272 marlin_int4=0.289 tinygemm_int4=2.295
+     ours bf16 vs best of torch/torch_pad2 (>1 = ours faster): M=1: 1.02x  M=2: 0.58x  M=4: 0.31x  M=8: 0.16x
+     ours fp8 vs best of scaledmm_fp8/cutlass_fp8 (>1 = ours faster): M=1: 1.27x  M=2: 0.76x  M=4: 0.42x  M=8: 0.22x
+     ours int4 vs best of marlin_int4/tinygemm_int4 (>1 = ours faster): M=1: 1.14x  M=2: 0.77x  M=4: 0.46x  M=8: 0.25x
+     crossover M: {"bf16": {"vs_same_precision_library": 2, "vs_cublas_bf16": 2}, "fp8": {"vs_same_precision_library": 2, "vs_cublas_bf16": 4}, "int4": {"vs_same_precision_library": 2, "vs_cublas_bf16": 8}}
+  qwen25_7b: layer ms/call (qkv+o+gu+d)
+     M=1   torch=0.422 bf16=0.389 fp8=0.197 int4=0.104 scaledmm_fp8=0.248 marlin_int4=0.116 tinygemm_int4=0.118
+     M=2   torch=0.421 bf16=0.739 fp8=0.341 int4=0.166 scaledmm_fp8=0.249 marlin_int4=0.116 tinygemm_int4=0.118
+     M=4   torch=0.422 bf16=1.437 fp8=0.627 int4=0.289 scaledmm_fp8=0.253 marlin_int4=0.116 tinygemm_int4=0.121
+     M=8   torch=0.423 bf16=2.832 fp8=1.200 int4=0.536 scaledmm_fp8=0.250 marlin_int4=0.116 tinygemm_int4=0.166
+     M=32  torch=0.502 bf16=11.203 fp8=4.646 int4=2.109 scaledmm_fp8=0.257 marlin_int4=0.145 tinygemm_int4=0.685
+     M=128 torch=0.493 bf16=44.691 fp8=18.859 int4=11.414 scaledmm_fp8=0.297 marlin_int4=0.309 tinygemm_int4=2.720
+     ours bf16 vs best of torch/torch_pad2 (>1 = ours faster): M=1: 1.08x  M=2: 0.57x  M=4: 0.29x  M=8: 0.15x
+     ours fp8 vs best of scaledmm_fp8/cutlass_fp8 (>1 = ours faster): M=1: 1.26x  M=2: 0.73x  M=4: 0.40x  M=8: 0.21x
+     ours int4 vs best of marlin_int4/tinygemm_int4 (>1 = ours faster): M=1: 1.11x  M=2: 0.70x  M=4: 0.40x  M=8: 0.22x
+     crossover M: {"bf16": {"vs_same_precision_library": 2, "vs_cublas_bf16": 2}, "fp8": {"vs_same_precision_library": 2, "vs_cublas_bf16": 4}, "int4": {"vs_same_precision_library": 2, "vs_cublas_bf16": 8}}
+  llama32_3b: layer ms/call (qkv+o+gu+d)
+     M=1   torch=0.183 bf16=0.171 fp8=0.088 int4=0.047 scaledmm_fp8=0.131 marlin_int4=0.061 tinygemm_int4=0.051
+     M=2   torch=0.193 bf16=0.215 fp8=0.117 int4=0.076 scaledmm_fp8=0.131 marlin_int4=0.061 tinygemm_int4=0.051
+     M=4   torch=0.193 bf16=0.303 fp8=0.175 int4=0.133 scaledmm_fp8=0.131 marlin_int4=0.061 tinygemm_int4=0.053
+     M=8   torch=0.194 bf16=0.481 fp8=0.295 int4=0.247 scaledmm_fp8=0.131 marlin_int4=0.061 tinygemm_int4=0.071
+     M=32  torch=0.191 bf16=1.551 fp8=1.024 int4=0.933 scaledmm_fp8=0.131 marlin_int4=0.089 tinygemm_int4=0.317
+     M=128 torch=0.252 bf16=6.057 fp8=4.459 int4=3.846 scaledmm_fp8=0.143 marlin_int4=0.157 tinygemm_int4=1.191
+     ours bf16 vs best of torch/torch_pad2 (>1 = ours faster): M=1: 1.07x  M=2: 0.90x  M=4: 0.64x  M=8: 0.40x
+     ours fp8 vs best of scaledmm_fp8/cutlass_fp8 (>1 = ours faster): M=1: 1.49x  M=2: 1.12x  M=4: 0.75x  M=8: 0.45x
+     ours int4 vs best of marlin_int4/tinygemm_int4 (>1 = ours faster): M=1: 1.08x  M=2: 0.67x  M=4: 0.40x  M=8: 0.25x
+     crossover M: {"bf16": {"vs_same_precision_library": 2, "vs_cublas_bf16": 2}, "fp8": {"vs_same_precision_library": 4, "vs_cublas_bf16": 8}, "int4": {"vs_same_precision_library": 2, "vs_cublas_bf16": 8}}
+  qwen25_14b: layer ms/call (qkv+o+gu+d)
+     M=1   torch=0.475 bf16=0.456 fp8=0.232 int4=0.121 scaledmm_fp8=0.287 marlin_int4=0.135 tinygemm_int4=0.135
+     M=2   torch=0.496 bf16=0.829 fp8=0.382 int4=0.179 scaledmm_fp8=0.284 marlin_int4=0.135 tinygemm_int4=0.135
+     M=4   torch=0.497 bf16=1.575 fp8=0.682 int4=0.296 scaledmm_fp8=0.286 marlin_int4=0.135 tinygemm_int4=0.140
+     M=8   torch=0.497 bf16=3.072 fp8=1.289 int4=0.529 scaledmm_fp8=0.286 marlin_int4=0.135 tinygemm_int4=0.205
+     M=32  torch=0.512 bf16=12.013 fp8=4.944 int4=2.030 scaledmm_fp8=0.288 marlin_int4=0.151 tinygemm_int4=0.825
+     M=128 torch=0.726 bf16=47.959 fp8=20.113 int4=12.103 scaledmm_fp8=0.331 marlin_int4=0.348 tinygemm_int4=3.151
+     ours bf16 vs best of torch/torch_pad2 (>1 = ours faster): M=1: 1.04x  M=2: 0.60x  M=4: 0.32x  M=8: 0.16x
+     ours fp8 vs best of scaledmm_fp8/cutlass_fp8 (>1 = ours faster): M=1: 1.24x  M=2: 0.74x  M=4: 0.42x  M=8: 0.22x
+     ours int4 vs best of marlin_int4/tinygemm_int4 (>1 = ours faster): M=1: 1.11x  M=2: 0.75x  M=4: 0.45x  M=8: 0.25x
+     crossover M: {"bf16": {"vs_same_precision_library": 2, "vs_cublas_bf16": 2}, "fp8": {"vs_same_precision_library": 2, "vs_cublas_bf16": 4}, "int4": {"vs_same_precision_library": 2, "vs_cublas_bf16": 8}}
+  llama31_70b: layer ms/call (qkv+o+gu+d)
+     M=1   torch=1.412 bf16=1.393 fp8=0.765 int4=0.415 scaledmm_fp8=0.824 marlin_int4=0.386 tinygemm_int4=0.393
+     M=2   torch=1.454 bf16=2.777 fp8=1.310 int4=0.686 scaledmm_fp8=0.826 marlin_int4=0.386 tinygemm_int4=0.397
+     M=4   torch=1.457 bf16=5.549 fp8=2.549 int4=1.342 scaledmm_fp8=0.828 marlin_int4=0.387 tinygemm_int4=0.408
+     M=8   torch=1.457 bf16=11.089 fp8=4.965 int4=2.655 scaledmm_fp8=0.829 marlin_int4=0.387 tinygemm_int4=0.593
+     M=32  torch=1.875 bf16=44.330 fp8=19.646 int4=10.585 scaledmm_fp8=0.832 marlin_int4=0.414 tinygemm_int4=2.350
+     M=128 torch=1.851 bf16=177.285 fp8=82.751 int4=42.737 scaledmm_fp8=0.935 marlin_int4=1.026 tinygemm_int4=9.840
+     ours bf16 vs best of torch/torch_pad2 (>1 = ours faster): M=1: 1.01x  M=2: 0.52x  M=4: 0.26x  M=8: 0.13x
+     ours fp8 vs best of scaledmm_fp8/cutlass_fp8 (>1 = ours faster): M=1: 1.08x  M=2: 0.63x  M=4: 0.32x  M=8: 0.17x
+     ours int4 vs best of marlin_int4/tinygemm_int4 (>1 = ours faster): M=1: 0.93x  M=2: 0.56x  M=4: 0.29x  M=8: 0.15x
+     crossover M: {"bf16": {"vs_same_precision_library": 2, "vs_cublas_bf16": 2}, "fp8": {"vs_same_precision_library": 2, "vs_cublas_bf16": 4}, "int4": {"vs_same_precision_library": 1, "vs_cublas_bf16": 8}}
+--- Nsight Compute (cold weights, Llama-3.1-8B gate+up 28672x4096, per call)

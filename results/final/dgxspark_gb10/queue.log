@@ -1,0 +1,77 @@
+[07:03:21] queue start: 14 steps, tag dgxspark_gb10, B0 255.9, deadline 11:00
+[07:03:21] waiting for an idle GPU to measure the reference read bandwidth
+[07:13:23] still not idle (util 96%)
+[07:19:20] reference read bandwidth (idle) 225.3 GB/s
+[07:20:22] e5_llama try1: START (util 4%, read 224.8 GB/s)
+[07:53:34] e5_llama try1: CONTENDED (foreign GPU processes seen in 852 samples read bandwidth after the step 107.4 < 0.93 x 225.3)
+[08:23:39] e5_qwen try1: GPU busy for 1800s (util 96%), skipped for now
+[08:53:44] batch try1: GPU busy for 1800s (util 96%), skipped for now
+[09:23:50] headsame_llama try1: GPU busy for 1800s (util 96%), skipped for now
+[09:32:32] headsame_qwen try1: START (util 1%, read 243.8 GB/s)
+[09:37:57] headsame_qwen try1: CLEAN (read after 240.5 GB/s)
+[09:38:59] headhyb_llama try1: START (util 1%, read 239.6 GB/s)
+[09:43:13] headhyb_llama try1: CLEAN (read after 237.9 GB/s)
+[09:44:14] headhyb_qwen try1: START (util 1%, read 238.6 GB/s)
+[09:48:26] headhyb_qwen try1: CLEAN (read after 238.6 GB/s)
+[09:49:28] cutlass_llama try1: START (util 1%, read 239.4 GB/s)
+[09:53:21] cutlass_llama try1: CLEAN (read after 238.3 GB/s)
+[09:54:23] cutlass_qwen try1: START (util 1%, read 239.6 GB/s)
+[09:58:17] cutlass_qwen try1: CLEAN (read after 238.5 GB/s)
+[09:59:19] vllm_bf16_llama try1: START (util 1%, read 239.0 GB/s)
+[10:01:24] vllm_bf16_llama try1: FAILED (rc=1 no-output-file)  last log lines:
+    wait_for_engine_startup(
+  File "/home/vedant-tejas/paia/.venv-vllm/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 785, in wait_for_engine_startup
+    raise RuntimeError("Engine core initialization failed. "
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[10:02:26] vllm_fp8_llama try1: START (util 1%, read 240.5 GB/s)
+[10:02:44] vllm_fp8_llama try1: FAILED (rc=1 no-output-file)  last log lines:
+    wait_for_engine_startup(
+  File "/home/vedant-tejas/paia/.venv-vllm/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 785, in wait_for_engine_startup
+    raise RuntimeError("Engine core initialization failed. "
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[10:03:46] vllm_bf16_qwen try1: START (util 1%, read 240.8 GB/s)
+[10:04:05] vllm_bf16_qwen try1: FAILED (rc=1 no-output-file)  last log lines:
+    wait_for_engine_startup(
+  File "/home/vedant-tejas/paia/.venv-vllm/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 785, in wait_for_engine_startup
+    raise RuntimeError("Engine core initialization failed. "
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[10:05:07] vllm_fp8_qwen try1: START (util 1%, read 240.6 GB/s)
+[10:05:24] vllm_fp8_qwen try1: FAILED (rc=1 no-output-file)  last log lines:
+    wait_for_engine_startup(
+  File "/home/vedant-tejas/paia/.venv-vllm/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 785, in wait_for_engine_startup
+    raise RuntimeError("Engine core initialization failed. "
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[10:06:26] ncu try1: START (util 1%, read 240.4 GB/s)
+[10:06:29] ncu try1: CLEAN (read after 240.8 GB/s)
+[10:07:31] e5_llama try2: START (util 1%, read 240.4 GB/s)
+[10:22:48] e5_llama try2: CLEAN (read after 239.5 GB/s)
+[10:23:49] e5_qwen try1: START (util 1%, read 239.9 GB/s)
+[10:38:26] e5_qwen try1: CLEAN (read after 238.3 GB/s)
+[10:39:28] batch try1: START (util 1%, read 239.7 GB/s)
+[10:54:45] batch try1: CLEAN (read after 238.2 GB/s)
+[10:54:45] headsame_llama: deadline within 10 minutes, not starting
+[10:54:45] vllm_bf16_llama: deadline within 10 minutes, not starting
+[10:54:45] vllm_fp8_llama: deadline within 10 minutes, not starting
+[10:54:45] vllm_bf16_qwen: deadline within 10 minutes, not starting
+[10:54:45] vllm_fp8_qwen: deadline within 10 minutes, not starting
+[10:54:45] headsame_llama: deadline within 10 minutes, not starting
+[10:54:45] vllm_bf16_llama: deadline within 10 minutes, not starting
+[10:54:45] vllm_fp8_llama: deadline within 10 minutes, not starting
+[10:54:45] vllm_bf16_qwen: deadline within 10 minutes, not starting
+[10:54:45] vllm_fp8_qwen: deadline within 10 minutes, not starting
+[10:54:45] SUMMARY
+[10:54:45]   e5_llama: CLEAN -> /home/vedant-tejas/final_dgxspark_gb10/e5_llama.try2.json
+[10:54:45]   e5_qwen: CLEAN -> /home/vedant-tejas/final_dgxspark_gb10/e5_qwen.try1.json
+[10:54:45]   batch: CLEAN -> /home/vedant-tejas/final_dgxspark_gb10/batch.try1.json
+[10:54:45]   headsame_llama: NO DATA (see status.tsv)
+[10:54:45]   headsame_qwen: CLEAN -> /home/vedant-tejas/final_dgxspark_gb10/headsame_qwen.try1.json
+[10:54:45]   headhyb_llama: CLEAN -> /home/vedant-tejas/final_dgxspark_gb10/headhyb_llama.try1.json
+[10:54:45]   headhyb_qwen: CLEAN -> /home/vedant-tejas/final_dgxspark_gb10/headhyb_qwen.try1.json
+[10:54:45]   cutlass_llama: CLEAN -> /home/vedant-tejas/final_dgxspark_gb10/cutlass_llama.try1.json
+[10:54:45]   cutlass_qwen: CLEAN -> /home/vedant-tejas/final_dgxspark_gb10/cutlass_qwen.try1.json
+[10:54:45]   vllm_bf16_llama: NO DATA (see status.tsv)
+[10:54:45]   vllm_fp8_llama: NO DATA (see status.tsv)
+[10:54:45]   vllm_bf16_qwen: NO DATA (see status.tsv)
+[10:54:45]   vllm_fp8_qwen: NO DATA (see status.tsv)
+[10:54:45]   ncu: CLEAN -> /home/vedant-tejas/final_dgxspark_gb10/ncu.try1.json
+[10:54:45] FINAL QUEUE DONE tag dgxspark_gb10

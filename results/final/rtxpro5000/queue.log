@@ -1,0 +1,92 @@
+[00:41:33] queue start: 14 steps, tag rtxpro5000, B0 1240.3, deadline 05:30
+[00:41:33] waiting for an idle GPU to measure the reference read bandwidth
+[00:51:36] still not idle (util 98%)
+[01:01:39] still not idle (util 98%)
+[01:11:42] still not idle (util 98%)
+[01:21:45] still not idle (util 98%)
+[01:31:48] still not idle (util 98%)
+[01:41:47] reference read bandwidth (idle) 1224.7 GB/s
+[01:42:49] e5_llama try1: START (util 2%, read 1223.0 GB/s)
+[01:47:08] e5_llama try1: CLEAN (read after 1223.7 GB/s)
+[01:48:09] e5_qwen try1: START (util 3%, read 1224.6 GB/s)
+[01:52:43] e5_qwen try1: CLEAN (read after 1224.3 GB/s)
+[01:53:45] batch try1: START (util 0%, read 1224.5 GB/s)
+[02:02:47] batch try1: CLEAN (read after 1224.5 GB/s)
+[02:03:49] headsame_llama try1: START (util 3%, read 1224.3 GB/s)
+[02:05:10] headsame_llama try1: CLEAN (read after 1224.1 GB/s)
+[02:06:12] headsame_qwen try1: START (util 3%, read 1224.8 GB/s)
+[02:07:34] headsame_qwen try1: CLEAN (read after 1224.2 GB/s)
+[02:08:36] headhyb_llama try1: START (util 3%, read 1224.3 GB/s)
+[02:09:30] headhyb_llama try1: CLEAN (read after 1223.7 GB/s)
+[02:10:32] headhyb_qwen try1: START (util 3%, read 1224.4 GB/s)
+[02:11:27] headhyb_qwen try1: CLEAN (read after 1224.5 GB/s)
+[02:12:29] cutlass_llama try1: START (util 0%, read 1224.5 GB/s)
+[02:13:30] cutlass_llama try1: CLEAN (read after 1224.6 GB/s)
+[02:14:32] cutlass_qwen try1: START (util 3%, read 1224.6 GB/s)
+[02:15:32] cutlass_qwen try1: CLEAN (read after 1223.8 GB/s)
+[02:16:34] vllm_bf16_llama try1: START (util 0%, read 1224.4 GB/s)
+[02:16:58] vllm_bf16_llama try1: FAILED (rc=1 no-output-file)  last log lines:
+    wait_for_engine_startup(
+  File "/data/cs3406/team18/paia/.venv-vllm/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 785, in wait_for_engine_startup
+    raise RuntimeError("Engine core initialization failed. "
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[02:18:00] vllm_fp8_llama try1: START (util 2%, read 1224.4 GB/s)
+[02:18:21] vllm_fp8_llama try1: FAILED (rc=1 no-output-file)  last log lines:
+    wait_for_engine_startup(
+  File "/data/cs3406/team18/paia/.venv-vllm/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 785, in wait_for_engine_startup
+    raise RuntimeError("Engine core initialization failed. "
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[02:19:23] vllm_bf16_qwen try1: START (util 0%, read 1224.3 GB/s)
+[02:19:46] vllm_bf16_qwen try1: FAILED (rc=1 no-output-file)  last log lines:
+    wait_for_engine_startup(
+  File "/data/cs3406/team18/paia/.venv-vllm/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 785, in wait_for_engine_startup
+    raise RuntimeError("Engine core initialization failed. "
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[02:20:48] vllm_fp8_qwen try1: START (util 3%, read 1224.7 GB/s)
+[02:21:08] vllm_fp8_qwen try1: FAILED (rc=1 no-output-file)  last log lines:
+    wait_for_engine_startup(
+  File "/data/cs3406/team18/paia/.venv-vllm/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 785, in wait_for_engine_startup
+    raise RuntimeError("Engine core initialization failed. "
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[02:22:10] ncu try1: START (util 3%, read 1224.5 GB/s)
+[02:22:14] ncu try1: CLEAN (read after 1222.8 GB/s)
+[02:23:16] vllm_bf16_llama try2: START (util 0%, read 1224.7 GB/s)
+[02:23:34] vllm_bf16_llama try2: FAILED (rc=1 no-output-file)  last log lines:
+    wait_for_engine_startup(
+  File "/data/cs3406/team18/paia/.venv-vllm/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 785, in wait_for_engine_startup
+    raise RuntimeError("Engine core initialization failed. "
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[02:24:36] vllm_fp8_llama try2: START (util 3%, read 1224.0 GB/s)
+[02:24:58] vllm_fp8_llama try2: FAILED (rc=1 no-output-file)  last log lines:
+    wait_for_engine_startup(
+  File "/data/cs3406/team18/paia/.venv-vllm/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 785, in wait_for_engine_startup
+    raise RuntimeError("Engine core initialization failed. "
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[02:26:00] vllm_bf16_qwen try2: START (util 3%, read 1224.3 GB/s)
+[02:26:19] vllm_bf16_qwen try2: FAILED (rc=1 no-output-file)  last log lines:
+    wait_for_engine_startup(
+  File "/data/cs3406/team18/paia/.venv-vllm/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 785, in wait_for_engine_startup
+    raise RuntimeError("Engine core initialization failed. "
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[02:27:21] vllm_fp8_qwen try2: START (util 0%, read 1224.3 GB/s)
+[02:27:43] vllm_fp8_qwen try2: FAILED (rc=1 no-output-file)  last log lines:
+    wait_for_engine_startup(
+  File "/data/cs3406/team18/paia/.venv-vllm/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 785, in wait_for_engine_startup
+    raise RuntimeError("Engine core initialization failed. "
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[02:27:43] SUMMARY
+[02:27:43]   e5_llama: CLEAN -> /data/cs3406/team18/final_rtxpro5000/e5_llama.try1.json
+[02:27:43]   e5_qwen: CLEAN -> /data/cs3406/team18/final_rtxpro5000/e5_qwen.try1.json
+[02:27:43]   batch: CLEAN -> /data/cs3406/team18/final_rtxpro5000/batch.try1.json
+[02:27:43]   headsame_llama: CLEAN -> /data/cs3406/team18/final_rtxpro5000/headsame_llama.try1.json
+[02:27:43]   headsame_qwen: CLEAN -> /data/cs3406/team18/final_rtxpro5000/headsame_qwen.try1.json
+[02:27:43]   headhyb_llama: CLEAN -> /data/cs3406/team18/final_rtxpro5000/headhyb_llama.try1.json
+[02:27:43]   headhyb_qwen: CLEAN -> /data/cs3406/team18/final_rtxpro5000/headhyb_qwen.try1.json
+[02:27:43]   cutlass_llama: CLEAN -> /data/cs3406/team18/final_rtxpro5000/cutlass_llama.try1.json
+[02:27:43]   cutlass_qwen: CLEAN -> /data/cs3406/team18/final_rtxpro5000/cutlass_qwen.try1.json
+[02:27:43]   vllm_bf16_llama: NO DATA (see status.tsv)
+[02:27:43]   vllm_fp8_llama: NO DATA (see status.tsv)
+[02:27:43]   vllm_bf16_qwen: NO DATA (see status.tsv)
+[02:27:43]   vllm_fp8_qwen: NO DATA (see status.tsv)
+[02:27:43]   ncu: CLEAN -> /data/cs3406/team18/final_rtxpro5000/ncu.try1.json
+[02:27:43] FINAL QUEUE DONE tag rtxpro5000

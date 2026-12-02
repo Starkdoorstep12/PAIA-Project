@@ -1,0 +1,43 @@
+{
+ "model": "Qwen/Qwen2.5-7B",
+ "quant": "none",
+ "engine": "vllm 0.11.0",
+ "ctx": 512,
+ "gen": 128,
+ "util": 0.23,
+ "no_inductor": true,
+ "max_batched": 2048,
+ "device": "NVIDIA GB10",
+ "date": "2026-12-02 13:06:48",
+ "ms_per_token": 77.6849,
+ "tokens_per_s": 12.87,
+ "ms_per_token_all_reps": [
+  77.3954,
+  77.4927,
+  77.6849,
+  77.8809,
+  77.8197
+ ],
+ "runs": [
+  {
+   "prefill_plus_1_s": 0.069,
+   "gen_s": 9.8983
+  },
+  {
+   "prefill_plus_1_s": 0.069,
+   "gen_s": 9.9106
+  },
+  {
+   "prefill_plus_1_s": 0.0687,
+   "gen_s": 9.9347
+  },
+  {
+   "prefill_plus_1_s": 0.0701,
+   "gen_s": 9.961
+  },
+  {
+   "prefill_plus_1_s": 0.0697,
+   "gen_s": 9.9528
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+== 2026-12-02T00:41:30+05:30 host server user team18 tag rtxpro5000 b0 1240.3 deadline 2026-12-02T05:30:00+05:30
+name, driver_version, compute_cap, power.limit [W], clocks.max.sm [MHz], clocks.max.memory [MHz]
+NVIDIA RTX PRO 5000 Blackwell, 595.99.02, 12.0, 300.00 W, 3090 MHz, 14001 MHz
+torch 2.8.0+cu128 12.8
+vllm 0.11.0
+a046c1425c775eddef06e1c131cb5da99e279b6b
+91580340f87e  /data/cs3406/team18/final/batch_cross.py
+5180eb9a1e94  /data/cs3406/team18/final/bwcheck.py
+d6b7541e52bf  /data/cs3406/team18/final/e5_decode.py
+906f3dce9c43  /data/cs3406/team18/final/final_report.py
+00ee92473558  /data/cs3406/team18/final/gpu_monitor.py
+a5c25b550fb7  /data/cs3406/team18/final/ncu_probe.py
+2b33e86fe772  /data/cs3406/team18/final/vllm_decode.py
+6f1c5f8b5b11  /data/cs3406/team18/final/env.sh
+1a2fb88482d6  /data/cs3406/team18/final/final_preflight.sh
+bd6557c0e7dd  /data/cs3406/team18/final/final_queue.sh

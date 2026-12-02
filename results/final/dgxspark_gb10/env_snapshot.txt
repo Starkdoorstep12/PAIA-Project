@@ -1,0 +1,16 @@
+== 2026-12-02T07:03:16+05:30 host edgexpert-bc70 user vedant-tejas tag dgxspark_gb10 b0 255.9 deadline 2026-12-02T11:00:00+05:30
+name, driver_version, compute_cap, power.limit [W], clocks.max.sm [MHz], clocks.max.memory [MHz]
+NVIDIA GB10, 580.178.04, 12.1, [N/A], 3003 MHz, [N/A]
+torch 2.8.0+cu129 12.9
+vllm 0.11.0
+aa58768e10ebd65b29c66d04d04fcd091222b8db
+91580340f87e  /home/vedant-tejas/final/batch_cross.py
+5180eb9a1e94  /home/vedant-tejas/final/bwcheck.py
+d6b7541e52bf  /home/vedant-tejas/final/e5_decode.py
+906f3dce9c43  /home/vedant-tejas/final/final_report.py
+00ee92473558  /home/vedant-tejas/final/gpu_monitor.py
+a5c25b550fb7  /home/vedant-tejas/final/ncu_probe.py
+2b33e86fe772  /home/vedant-tejas/final/vllm_decode.py
+57764360f5ca  /home/vedant-tejas/final/env.sh
+1a2fb88482d6  /home/vedant-tejas/final/final_preflight.sh
+bd6557c0e7dd  /home/vedant-tejas/final/final_queue.sh

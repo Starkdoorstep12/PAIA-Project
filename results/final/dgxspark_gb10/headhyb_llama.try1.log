@@ -1,0 +1,23 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 2964.49it/s]
+/home/vedant-tejas/paia/.venv-vllm/lib/python3.12/site-packages/torch/cuda/__init__.py:283: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  warnings.warn(
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (289077 > 131072). Running this sequence through the model will result in indexing errors
+E5 meta-llama/Llama-3.1-8B on NVIDIA GB10  ctx 128  cache 640  steps 64 x 5  quant_lm_head=fp8
+[torch] checks OK  {"op_checks": [], "e2e_check": {"top1_agree": 1.0, "max_rel_logit_err": 0.017316017299890518, "vs": "hf", "ok": true}}
+[torch] ctx 128: 71.192 ms/token = 14.0 tok/s | weights 15.01 GB -> 211 GB/s (82.4% of B0) | gemv-only 68.631 ms, other 2.562 ms | 29.43 W, 2.0951 J/token
+[torch] ctx 512: 71.669 ms/token = 14.0 tok/s | weights 15.01 GB -> 209 GB/s (81.8% of B0) | gemv-only 68.631 ms, other 3.039 ms | 30.52 W, 2.1876 J/token
+[fq_int4] checks OK  {"op_checks": []}
+[int4] checks OK  {"op_checks": [{"op": "qkv", "N": 6144, "K": 4096, "rel_err": 0.001948466058820486, "ok": true}, {"op": "o", "N": 4096, "K": 4096, "rel_err": 0.0023449603468179703, "ok": true}, {"op": "gu", "N": 28672, "K": 4096, "rel_err": 0.0025260921102017164, "ok": true}, {"op": "d", "N": 4096, "K": 14336, "rel_err": 0.0018143493216484785, "ok": true}, {"op": "head", "N": 128256, "K": 4096, "rel_err": 0.0029642877634614706, "ok": true}], "e2e_check": {"top1_agree": 1.0, "max_rel_logit_err": 0.027310924604535103, "vs": "fq_int4", "ok": true}}
+[int4] ctx 128: 19.679 ms/token = 50.8 tok/s | weights 4.12 GB -> 210 GB/s (81.9% of B0) | gemv-only 17.007 ms, other 2.672 ms | 29.98 W, 0.59 J/token
+[int4] ctx 512: 19.980 ms/token = 50.1 tok/s | weights 4.12 GB -> 206 GB/s (80.7% of B0) | gemv-only 17.007 ms, other 2.973 ms | 32.33 W, 0.646 J/token
+
+summary (ms/token, tokens/s, speedup over the cuBLAS loop, J/token):
+  torch          ctx   128   71.192 ms     14.1 tok/s  x1.000  2.0951 J/token
+  torch          ctx   512   71.669 ms     13.9 tok/s  x1.000  2.1876 J/token
+  int4           ctx   128   19.679 ms     50.8 tok/s  x3.618  0.59 J/token
+  int4           ctx   512   19.980 ms     50.0 tok/s  x3.587  0.646 J/token
+DONE /home/vedant-tejas/final_dgxspark_gb10/headhyb_llama.try1.json

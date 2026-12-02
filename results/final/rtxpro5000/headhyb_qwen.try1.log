@@ -1,0 +1,16 @@
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 12770.51it/s]
+E5 Qwen/Qwen2.5-7B on NVIDIA RTX PRO 5000 Blackwell  ctx 128  cache 640  steps 64 x 5  quant_lm_head=fp8
+[torch] checks OK  {"op_checks": [], "e2e_check": {"top1_agree": 0.875, "max_rel_logit_err": 0.11313868314027786, "vs": "hf", "ok": true}}
+[torch] ctx 128: 14.231 ms/token = 70.3 tok/s | weights 14.14 GB -> 994 GB/s (80.1% of B0) | gemv-only 12.803 ms, other 1.428 ms | 223.09 W, 3.1747 J/token
+[torch] ctx 512: 14.501 ms/token = 69.0 tok/s | weights 14.14 GB -> 975 GB/s (78.6% of B0) | gemv-only 12.803 ms, other 1.698 ms | 285.15 W, 4.1349 J/token
+[fq_int4] checks OK  {"op_checks": []}
+[int4] checks OK  {"op_checks": [{"op": "qkv", "N": 4608, "K": 3584, "rel_err": 0.0023545080330222845, "ok": true}, {"op": "o", "N": 3584, "K": 3584, "rel_err": 0.001964773051440716, "ok": true}, {"op": "gu", "N": 37888, "K": 3584, "rel_err": 0.0031979791820049286, "ok": true}, {"op": "d", "N": 3584, "K": 18944, "rel_err": 0.0034398569259792566, "ok": true}, {"op": "head", "N": 152064, "K": 3584, "rel_err": 0.0035220507998019457, "ok": true}], "e2e_check": {"top1_agree": 1.0, "max_rel_logit_err": 0.08399999886751175, "vs": "fq_int4", "ok": true}}
+[int4] ctx 128: 5.041 ms/token = 198.4 tok/s | weights 3.91 GB -> 776 GB/s (62.5% of B0) | gemv-only 3.486 ms, other 1.556 ms | 149.08 W, 0.7516 J/token
+[int4] ctx 512: 5.182 ms/token = 193.0 tok/s | weights 3.91 GB -> 755 GB/s (60.8% of B0) | gemv-only 3.486 ms, other 1.697 ms | 282.74 W, 1.4653 J/token
+
+summary (ms/token, tokens/s, speedup over the cuBLAS loop, J/token):
+  torch          ctx   128   14.230 ms     70.3 tok/s  x1.000  3.1747 J/token
+  torch          ctx   512   14.501 ms     69.0 tok/s  x1.000  4.1349 J/token
+  int4           ctx   128    5.041 ms    198.4 tok/s  x2.823  0.7516 J/token
+  int4           ctx   512    5.183 ms    193.0 tok/s  x2.798  1.4653 J/token
+DONE /data/cs3406/team18/final_rtxpro5000/headhyb_qwen.try1.json

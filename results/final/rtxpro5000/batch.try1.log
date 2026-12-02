@@ -1,0 +1,467 @@
+[llama31_8b qkv 6144x4096 torch copies=6] 1:0.0438 2:0.0464 4:0.0464 8:0.0464 16:0.0462 32:0.0462 64:0.0523 128:0.0488
+[llama31_8b qkv 6144x4096 bf16 copies=6] 1:0.0431 2:0.0542 4:0.0765 8:0.1202 16:0.2081 32:0.3834 64:0.7365 128:1.4532
+[llama31_8b qkv 6144x4096 fp8 copies=11] 1:0.0221 2:0.0297 4:0.0448 8:0.0755 16:0.1376 32:0.2624 64:0.5124 128:1.0822
+[llama31_8b qkv 6144x4096 int4 copies=16] 1:0.0120 2:0.0186 4:0.0315 8:0.0576 16:0.1100 32:0.2148 64:0.4294 128:0.8769
+INFO 12-02 01:53:54 [__init__.py:216] Automatically detected platform cuda.
+[llama31_8b qkv 6144x4096 scaledmm_fp8 copies=11] 1:0.0308 2:0.0308 4:0.0308 8:0.0310 16:0.0310 32:0.0310 64:0.0334 128:0.0338
+[llama31_8b qkv 6144x4096 marlin_int4 copies=16] 1:0.0149 2:0.0148 4:0.0148 8:0.0149 16:0.0154 32:0.0206 64:0.0289 128:0.0374
+[llama31_8b qkv 6144x4096 tinygemm_int4 copies=16] 1:0.0130 2:0.0131 4:0.0134 8:0.0164 16:0.0353 32:0.0683 64:0.1361 128:0.2653
+[llama31_8b o 4096x4096 torch copies=8] 1:0.0301 2:0.0327 4:0.0327 8:0.0327 16:0.0328 32:0.0337 64:0.0346 128:0.0367
+[llama31_8b o 4096x4096 bf16 copies=8] 1:0.0287 2:0.0361 4:0.0505 8:0.0796 16:0.1371 32:0.2526 64:0.4830 128:0.9457
+[llama31_8b o 4096x4096 fp8 copies=16] 1:0.0151 2:0.0205 4:0.0312 8:0.0527 16:0.0968 32:0.1844 64:0.3609 128:0.7535
+[llama31_8b o 4096x4096 int4 copies=16] 1:0.0086 2:0.0136 4:0.0237 8:0.0438 16:0.0841 32:0.1641 64:0.3246 128:0.6593
+[llama31_8b o 4096x4096 scaledmm_fp8 copies=16] 1:0.0235 2:0.0236 4:0.0239 8:0.0240 16:0.0240 32:0.0244 64:0.0245 128:0.0272
+[llama31_8b o 4096x4096 marlin_int4 copies=16] 1:0.0117 2:0.0116 4:0.0117 8:0.0117 16:0.0122 32:0.0199 64:0.0299 128:0.0309
+[llama31_8b o 4096x4096 tinygemm_int4 copies=16] 1:0.0103 2:0.0103 4:0.0109 8:0.0134 16:0.0260 32:0.0464 64:0.0912 128:0.1796
+[llama31_8b gu 28672x4096 torch copies=2] 1:0.1930 2:0.1997 4:0.1999 8:0.2004 16:0.2011 32:0.2235 64:0.3007 128:0.3145
+[llama31_8b gu 28672x4096 bf16 copies=2] 1:0.1924 2:0.3841 4:0.7664 8:1.5330 16:3.0609 32:6.1202 64:12.2400 128:24.4781
+[llama31_8b gu 28672x4096 fp8 copies=3] 1:0.0969 2:0.1926 4:0.3839 8:0.7690 16:1.5336 32:3.0665 64:6.1359 128:12.2770
+[llama31_8b gu 28672x4096 int4 copies=5] 1:0.0496 2:0.0729 4:0.1215 8:0.2172 16:0.4121 32:0.8263 64:2.0572 128:6.3334
+[llama31_8b gu 28672x4096 scaledmm_fp8 copies=3] 1:0.1087 2:0.1089 4:0.1089 8:0.1093 16:0.1104 32:0.1109 64:0.1139 128:0.1245
+[llama31_8b gu 28672x4096 marlin_int4 copies=5] 1:0.0549 2:0.0549 4:0.0549 8:0.0549 16:0.0559 32:0.0565 64:0.0781 128:0.1426
+[llama31_8b gu 28672x4096 tinygemm_int4 copies=5] 1:0.0532 2:0.0533 4:0.0536 8:0.0772 16:0.1784 32:0.3094 64:0.6198 128:1.2206
+[llama31_8b d 4096x14336 torch copies=3] 1:0.1016 2:0.1123 4:0.1123 8:0.1126 16:0.1130 32:0.1092 64:0.1514 128:0.1223
+[llama31_8b d 4096x14336 bf16 copies=3] 1:0.0980 2:0.1947 4:0.3884 8:0.7674 16:1.5335 32:3.1025 64:6.1899 128:12.4279
+[llama31_8b d 4096x14336 fp8 copies=5] 1:0.0512 2:0.0669 4:0.0979 8:0.1616 16:0.2907 32:0.5510 64:1.0742 128:2.3228
+[llama31_8b d 4096x14336 int4 copies=9] 1:0.0263 2:0.0399 4:0.0673 8:0.1225 16:0.2333 32:0.4555 64:0.9436 128:1.9179
+[llama31_8b d 4096x14336 scaledmm_fp8 copies=5] 1:0.0718 2:0.0717 4:0.0718 8:0.0719 16:0.0718 32:0.0718 64:0.0770 128:0.0864
+[llama31_8b d 4096x14336 marlin_int4 copies=9] 1:0.0301 2:0.0300 4:0.0300 8:0.0301 16:0.0308 32:0.0388 64:0.0530 128:0.0779
+[llama31_8b d 4096x14336 tinygemm_int4 copies=9] 1:0.0341 2:0.0346 4:0.0365 8:0.0457 16:0.0873 32:0.1687 64:0.3227 128:0.6300
+== llama31_8b layer (qkv+o+gu+d)   ms per call (ours = M launches of the M=1 kernel)
+    M            torch           bf16            fp8           int4   scaledmm_fp8    marlin_int4  tinygemm_int4
+    1           0.3685         0.3622         0.1854         0.0966         0.2348         0.1115         0.1106
+    2           0.3911         0.6691         0.3096         0.1450         0.2350         0.1114         0.1112
+    4           0.3913         1.2817         0.5578         0.2440         0.2354         0.1114         0.1143
+    8           0.3921         2.5002         1.0589         0.4412         0.2362         0.1116         0.1527
+   16           0.3932         4.9395         2.0587         0.8394         0.2373         0.1143         0.3270
+   32           0.4126         9.8587         4.0643         1.6606         0.2380         0.1357         0.5928
+   64           0.5390        19.6494         8.0835         3.7549         0.2489         0.1899         1.1697
+  128           0.5223        39.3049        16.4355         9.7875         0.2719         0.2888         2.2955
+   bf16: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 2   (None = never within M <= 128)
+   fp8: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 4   (None = never within M <= 128)
+   int4: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+== llama31_8b qkv   ms per call (ours = M launches of the M=1 kernel)
+    M            torch           bf16            fp8           int4   scaledmm_fp8    marlin_int4  tinygemm_int4
+    1           0.0438         0.0431         0.0221         0.0120         0.0308         0.0149         0.0130
+    2           0.0464         0.0542         0.0297         0.0186         0.0308         0.0148         0.0131
+    4           0.0464         0.0765         0.0448         0.0315         0.0308         0.0148         0.0134
+    8           0.0464         0.1202         0.0755         0.0576         0.0310         0.0149         0.0164
+   16           0.0462         0.2081         0.1376         0.1100         0.0310         0.0154         0.0353
+   32           0.0462         0.3834         0.2624         0.2148         0.0310         0.0206         0.0683
+   64           0.0523         0.7365         0.5124         0.4294         0.0334         0.0289         0.1361
+  128           0.0488         1.4532         1.0822         0.8769         0.0338         0.0374         0.2653
+   bf16: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 2   (None = never within M <= 128)
+   fp8: crossover M (library beats M x ours) vs same-precision library: 4 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+   int4: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+== llama31_8b o   ms per call (ours = M launches of the M=1 kernel)
+    M            torch           bf16            fp8           int4   scaledmm_fp8    marlin_int4  tinygemm_int4
+    1           0.0301         0.0287         0.0151         0.0086         0.0235         0.0117         0.0103
+    2           0.0327         0.0361         0.0205         0.0136         0.0236         0.0116         0.0103
+    4           0.0327         0.0505         0.0312         0.0237         0.0239         0.0117         0.0109
+    8           0.0327         0.0796         0.0527         0.0438         0.0240         0.0117         0.0134
+   16           0.0328         0.1371         0.0968         0.0841         0.0240         0.0122         0.0260
+   32           0.0337         0.2526         0.1844         0.1641         0.0244         0.0199         0.0464
+   64           0.0346         0.4830         0.3609         0.3246         0.0245         0.0299         0.0912
+  128           0.0367         0.9457         0.7535         0.6593         0.0272         0.0309         0.1796
+   bf16: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 2   (None = never within M <= 128)
+   fp8: crossover M (library beats M x ours) vs same-precision library: 4 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+   int4: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+== llama31_8b gu   ms per call (ours = M launches of the M=1 kernel)
+    M            torch           bf16            fp8           int4   scaledmm_fp8    marlin_int4  tinygemm_int4
+    1           0.1930         0.1924         0.0969         0.0496         0.1087         0.0549         0.0532
+    2           0.1997         0.3841         0.1926         0.0729         0.1089         0.0549         0.0533
+    4           0.1999         0.7664         0.3839         0.1215         0.1089         0.0549         0.0536
+    8           0.2004         1.5330         0.7690         0.2172         0.1093         0.0549         0.0772
+   16           0.2011         3.0609         1.5336         0.4121         0.1104         0.0559         0.1784
+   32           0.2235         6.1202         3.0665         0.8263         0.1109         0.0565         0.3094
+   64           0.3007        12.2400         6.1359         2.0572         0.1139         0.0781         0.6198
+  128           0.3145        24.4781        12.2770         6.3334         0.1245         0.1426         1.2206
+   bf16: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 2   (None = never within M <= 128)
+   fp8: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 4   (None = never within M <= 128)
+   int4: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+== llama31_8b d   ms per call (ours = M launches of the M=1 kernel)
+    M            torch           bf16            fp8           int4   scaledmm_fp8    marlin_int4  tinygemm_int4
+    1           0.1016         0.0980         0.0512         0.0263         0.0718         0.0301         0.0341
+    2           0.1123         0.1947         0.0669         0.0399         0.0717         0.0300         0.0346
+    4           0.1123         0.3884         0.0979         0.0673         0.0718         0.0300         0.0365
+    8           0.1126         0.7674         0.1616         0.1225         0.0719         0.0301         0.0457
+   16           0.1130         1.5335         0.2907         0.2333         0.0718         0.0308         0.0873
+   32           0.1092         3.1025         0.5510         0.4555         0.0718         0.0388         0.1687
+   64           0.1514         6.1899         1.0742         0.9436         0.0770         0.0530         0.3227
+  128           0.1223        12.4279         2.3228         1.9179         0.0864         0.0779         0.6300
+   bf16: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 2   (None = never within M <= 128)
+   fp8: crossover M (library beats M x ours) vs same-precision library: 4 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+   int4: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+[qwen25_7b qkv 4608x3584 torch copies=8] 1:0.0321 2:0.0315 4:0.0314 8:0.0316 16:0.0315 32:0.0324 64:0.0346 128:0.0367
+[qwen25_7b qkv 4608x3584 bf16 copies=8] 1:0.0285 2:0.0356 4:0.0499 8:0.0783 16:0.1354 32:0.2486 64:0.4763 128:0.9313
+[qwen25_7b qkv 4608x3584 fp8 copies=16] 1:0.0149 2:0.0239 4:0.0405 8:0.0723 16:0.1357 32:0.2609 64:0.5068 128:1.0598
+[qwen25_7b qkv 4608x3584 int4 copies=16] 1:0.0086 2:0.0152 4:0.0284 8:0.0545 16:0.1070 32:0.2119 64:0.4226 128:0.8555
+[qwen25_7b qkv 4608x3584 scaledmm_fp8 copies=16] 1:0.0229 2:0.0229 4:0.0231 8:0.0232 16:0.0233 32:0.0267 64:0.0235 128:0.0266
+[qwen25_7b qkv 4608x3584 marlin_int4 copies=16] 1:0.0112 2:0.0111 4:0.0112 8:0.0112 16:0.0117 32:0.0185 64:0.0277 128:0.0298
+[qwen25_7b qkv 4608x3584 tinygemm_int4 copies=16] 1:0.0102 2:0.0103 4:0.0109 8:0.0141 16:0.0256 32:0.0516 64:0.0979 128:0.1935
+[qwen25_7b o 3584x3584 torch copies=10] 1:0.0279 2:0.0265 4:0.0264 8:0.0265 16:0.0265 32:0.0279 64:0.0271 128:0.0312
+[qwen25_7b o 3584x3584 bf16 copies=10] 1:0.0225 2:0.0285 4:0.0406 8:0.0645 16:0.1123 32:0.2086 64:0.3999 128:0.7837
+[qwen25_7b o 3584x3584 fp8 copies=16] 1:0.0120 2:0.0173 4:0.0278 8:0.0487 16:0.0907 32:0.1759 64:0.3454 128:0.7191
+[qwen25_7b o 3584x3584 int4 copies=16] 1:0.0072 2:0.0122 4:0.0220 8:0.0421 16:0.0820 32:0.1617 64:0.3210 128:0.6391
+[qwen25_7b o 3584x3584 scaledmm_fp8 copies=16] 1:0.0226 2:0.0226 4:0.0226 8:0.0226 16:0.0226 32:0.0226 64:0.0206 128:0.0245
+[qwen25_7b o 3584x3584 marlin_int4 copies=16] 1:0.0080 2:0.0080 4:0.0080 8:0.0080 16:0.0088 32:0.0168 64:0.0261 128:0.0260
+[qwen25_7b o 3584x3584 tinygemm_int4 copies=16] 1:0.0068 2:0.0069 4:0.0083 8:0.0118 16:0.0207 32:0.0410 64:0.0735 128:0.1511
+[qwen25_7b gu 37888x3584 torch copies=1] 1:0.2382 2:0.2305 4:0.2308 8:0.2315 16:0.2323 32:0.3159 64:0.3247 128:0.2794
+[qwen25_7b gu 37888x3584 bf16 copies=1] 1:0.2218 2:0.4433 4:0.8838 8:1.7658 16:3.5310 32:7.0549 64:14.1074 128:28.2133
+[qwen25_7b gu 37888x3584 fp8 copies=2] 1:0.1125 2:0.2234 4:0.4457 8:0.8919 16:1.7784 32:3.5546 64:7.1088 128:14.2220
+[qwen25_7b gu 37888x3584 int4 copies=4] 1:0.0576 2:0.0896 4:0.1534 8:0.2820 16:0.5384 32:1.1426 64:3.6994 128:7.4552
+[qwen25_7b gu 37888x3584 scaledmm_fp8 copies=2] 1:0.1241 2:0.1244 4:0.1279 8:0.1253 16:0.1266 32:0.1270 64:0.1311 128:0.1430
+[qwen25_7b gu 37888x3584 marlin_int4 copies=4] 1:0.0624 2:0.0624 4:0.0625 8:0.0624 16:0.0636 32:0.0657 64:0.0901 128:0.1651
+[qwen25_7b gu 37888x3584 tinygemm_int4 copies=4] 1:0.0618 2:0.0619 4:0.0623 8:0.0843 16:0.2045 32:0.4000 64:0.8028 128:1.6484
+[qwen25_7b d 3584x18944 torch copies=2] 1:0.1236 2:0.1329 4:0.1331 8:0.1337 16:0.1346 32:0.1255 64:0.1295 128:0.1457
+[qwen25_7b d 3584x18944 bf16 copies=2] 1:0.1164 2:0.2319 4:0.4626 8:0.9239 16:1.8474 32:3.6910 64:7.3829 128:14.7624
+[qwen25_7b d 3584x18944 fp8 copies=4] 1:0.0575 2:0.0759 4:0.1127 8:0.1876 16:0.3393 32:0.6549 64:1.2667 128:2.8585
+[qwen25_7b d 3584x18944 int4 copies=8] 1:0.0309 2:0.0490 4:0.0850 8:0.1572 16:0.3024 32:0.5929 64:1.2280 128:2.4642
+[qwen25_7b d 3584x18944 scaledmm_fp8 copies=4] 1:0.0783 2:0.0792 4:0.0797 8:0.0787 16:0.0796 32:0.0804 64:0.0877 128:0.1034
+[qwen25_7b d 3584x18944 marlin_int4 copies=8] 1:0.0342 2:0.0342 4:0.0341 8:0.0342 16:0.0349 32:0.0443 64:0.0601 128:0.0879
+[qwen25_7b d 3584x18944 tinygemm_int4 copies=8] 1:0.0389 2:0.0390 4:0.0396 8:0.0562 16:0.1016 32:0.1923 64:0.3648 128:0.7266
+== qwen25_7b layer (qkv+o+gu+d)   ms per call (ours = M launches of the M=1 kernel)
+    M            torch           bf16            fp8           int4   scaledmm_fp8    marlin_int4  tinygemm_int4
+    1           0.4217         0.3892         0.1969         0.1043         0.2478         0.1158         0.1177
+    2           0.4214         0.7394         0.3405         0.1660         0.2491         0.1157         0.1181
+    4           0.4218         1.4369         0.6266         0.2888         0.2533         0.1157         0.1211
+    8           0.4233         2.8324         1.2005         0.5358         0.2498         0.1158         0.1664
+   16           0.4249         5.6261         2.3441         1.0298         0.2520         0.1191         0.3525
+   32           0.5016        11.2031         4.6463         2.1091         0.2566         0.1452         0.6849
+   64           0.5159        22.3664         9.2277         5.6711         0.2629         0.2039         1.3390
+  128           0.4930        44.6906        18.8594        11.4140         0.2974         0.3088         2.7196
+   bf16: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 2   (None = never within M <= 128)
+   fp8: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 4   (None = never within M <= 128)
+   int4: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+== qwen25_7b qkv   ms per call (ours = M launches of the M=1 kernel)
+    M            torch           bf16            fp8           int4   scaledmm_fp8    marlin_int4  tinygemm_int4
+    1           0.0321         0.0285         0.0149         0.0086         0.0229         0.0112         0.0102
+    2           0.0315         0.0356         0.0239         0.0152         0.0229         0.0111         0.0103
+    4           0.0314         0.0499         0.0405         0.0284         0.0231         0.0112         0.0109
+    8           0.0316         0.0783         0.0723         0.0545         0.0232         0.0112         0.0141
+   16           0.0315         0.1354         0.1357         0.1070         0.0233         0.0117         0.0256
+   32           0.0324         0.2486         0.2609         0.2119         0.0267         0.0185         0.0516
+   64           0.0346         0.4763         0.5068         0.4226         0.0235         0.0277         0.0979
+  128           0.0367         0.9313         1.0598         0.8555         0.0266         0.0298         0.1935
+   bf16: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 2   (None = never within M <= 128)
+   fp8: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 4   (None = never within M <= 128)
+   int4: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+== qwen25_7b o   ms per call (ours = M launches of the M=1 kernel)
+    M            torch           bf16            fp8           int4   scaledmm_fp8    marlin_int4  tinygemm_int4
+    1           0.0279         0.0225         0.0120         0.0072         0.0226         0.0080         0.0068
+    2           0.0265         0.0285         0.0173         0.0122         0.0226         0.0080         0.0069
+    4           0.0264         0.0406         0.0278         0.0220         0.0226         0.0080         0.0083
+    8           0.0265         0.0645         0.0487         0.0421         0.0226         0.0080         0.0118
+   16           0.0265         0.1123         0.0907         0.0820         0.0226         0.0088         0.0207
+   32           0.0279         0.2086         0.1759         0.1617         0.0226         0.0168         0.0410
+   64           0.0271         0.3999         0.3454         0.3210         0.0206         0.0261         0.0735
+  128           0.0312         0.7837         0.7191         0.6391         0.0245         0.0260         0.1511
+   bf16: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 2   (None = never within M <= 128)
+   fp8: crossover M (library beats M x ours) vs same-precision library: 4 | vs cuBLAS BF16: 4   (None = never within M <= 128)
+   int4: crossover M (library beats M x ours) vs same-precision library: 1 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+== qwen25_7b gu   ms per call (ours = M launches of the M=1 kernel)
+    M            torch           bf16            fp8           int4   scaledmm_fp8    marlin_int4  tinygemm_int4
+    1           0.2382         0.2218         0.1125         0.0576         0.1241         0.0624         0.0618
+    2           0.2305         0.4433         0.2234         0.0896         0.1244         0.0624         0.0619
+    4           0.2308         0.8838         0.4457         0.1534         0.1279         0.0625         0.0623
+    8           0.2315         1.7658         0.8919         0.2820         0.1253         0.0624         0.0843
+   16           0.2323         3.5310         1.7784         0.5384         0.1266         0.0636         0.2045
+   32           0.3159         7.0549         3.5546         1.1426         0.1270         0.0657         0.4000
+   64           0.3247        14.1074         7.1088         3.6994         0.1311         0.0901         0.8028
+  128           0.2794        28.2133        14.2220         7.4552         0.1430         0.1651         1.6484
+   bf16: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 2   (None = never within M <= 128)
+   fp8: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 4   (None = never within M <= 128)
+   int4: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+== qwen25_7b d   ms per call (ours = M launches of the M=1 kernel)
+    M            torch           bf16            fp8           int4   scaledmm_fp8    marlin_int4  tinygemm_int4
+    1           0.1236         0.1164         0.0575         0.0309         0.0783         0.0342         0.0389
+    2           0.1329         0.2319         0.0759         0.0490         0.0792         0.0342         0.0390
+    4           0.1331         0.4626         0.1127         0.0850         0.0797         0.0341         0.0396
+    8           0.1337         0.9239         0.1876         0.1572         0.0787         0.0342         0.0562
+   16           0.1346         1.8474         0.3393         0.3024         0.0796         0.0349         0.1016
+   32           0.1255         3.6910         0.6549         0.5929         0.0804         0.0443         0.1923
+   64           0.1295         7.3829         1.2667         1.2280         0.0877         0.0601         0.3648
+  128           0.1457        14.7624         2.8585         2.4642         0.1034         0.0879         0.7266
+   bf16: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 2   (None = never within M <= 128)
+   fp8: crossover M (library beats M x ours) vs same-precision library: 4 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+   int4: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+[llama32_3b qkv 5120x3072 torch copies=9] 1:0.0292 2:0.0298 4:0.0298 8:0.0297 16:0.0298 32:0.0302 64:0.0396 128:0.0368
+[llama32_3b qkv 5120x3072 bf16 copies=9] 1:0.0272 2:0.0346 4:0.0494 8:0.0790 16:0.1377 32:0.2555 64:0.4908 128:0.9624
+[llama32_3b qkv 5120x3072 fp8 copies=16] 1:0.0144 2:0.0199 4:0.0309 8:0.0531 16:0.0981 32:0.1886 64:0.3699 128:0.7887
+[llama32_3b qkv 5120x3072 int4 copies=16] 1:0.0078 2:0.0137 4:0.0254 8:0.0489 16:0.0956 32:0.1894 64:0.3765 128:0.7596
+[llama32_3b qkv 5120x3072 scaledmm_fp8 copies=16] 1:0.0226 2:0.0226 4:0.0226 8:0.0227 16:0.0226 32:0.0226 64:0.0245 128:0.0246
+[llama32_3b qkv 5120x3072 marlin_int4 copies=16] 1:0.0107 2:0.0107 4:0.0106 8:0.0107 16:0.0111 32:0.0166 64:0.0250 128:0.0280
+[llama32_3b qkv 5120x3072 tinygemm_int4 copies=16] 1:0.0094 2:0.0094 4:0.0097 8:0.0128 16:0.0262 32:0.0473 64:0.0936 128:0.1781
+[llama32_3b o 3072x3072 torch copies=14] 1:0.0186 2:0.0208 4:0.0209 8:0.0209 16:0.0209 32:0.0208 64:0.0231 128:0.0228
+[llama32_3b o 3072x3072 bf16 copies=14] 1:0.0169 2:0.0223 4:0.0328 8:0.0536 16:0.0961 32:0.1804 64:0.3490 128:0.6877
+[llama32_3b o 3072x3072 fp8 copies=16] 1:0.0091 2:0.0128 4:0.0202 8:0.0349 16:0.0645 32:0.1242 64:0.2436 128:0.4956
+[llama32_3b o 3072x3072 int4 copies=16] 1:0.0053 2:0.0095 4:0.0176 8:0.0339 16:0.0666 32:0.1320 64:0.2631 128:0.5255
+[llama32_3b o 3072x3072 scaledmm_fp8 copies=16] 1:0.0204 2:0.0204 4:0.0204 8:0.0204 16:0.0204 32:0.0204 64:0.0206 128:0.0185
+[llama32_3b o 3072x3072 marlin_int4 copies=16] 1:0.0064 2:0.0063 4:0.0064 8:0.0065 16:0.0075 32:0.0168 64:0.0264 128:0.0225
+[llama32_3b o 3072x3072 tinygemm_int4 copies=16] 1:0.0044 2:0.0045 4:0.0060 8:0.0084 16:0.0169 32:0.0295 64:0.0570 128:0.1130
+[llama32_3b gu 16384x3072 torch copies=3] 1:0.0907 2:0.0874 4:0.0873 8:0.0876 16:0.0880 32:0.0930 64:0.1350 128:0.1406
+[llama32_3b gu 16384x3072 bf16 copies=3] 1:0.0836 2:0.1043 4:0.1459 8:0.2316 16:0.4025 32:0.7504 64:1.4515 128:3.0359
+[llama32_3b gu 16384x3072 fp8 copies=6] 1:0.0427 2:0.0555 4:0.0811 8:0.1352 16:0.2439 32:0.4633 64:0.9065 128:2.1244
+[llama32_3b gu 16384x3072 int4 copies=11] 1:0.0220 2:0.0337 4:0.0572 8:0.1041 16:0.1988 32:0.3881 64:0.8160 128:1.6467
+[llama32_3b gu 16384x3072 scaledmm_fp8 copies=6] 1:0.0514 2:0.0513 4:0.0513 8:0.0514 16:0.0504 32:0.0507 64:0.0515 128:0.0614
+[llama32_3b gu 16384x3072 marlin_int4 copies=11] 1:0.0264 2:0.0265 4:0.0264 8:0.0264 16:0.0271 32:0.0279 64:0.0371 128:0.0645
+[llama32_3b gu 16384x3072 tinygemm_int4 copies=11] 1:0.0240 2:0.0240 4:0.0242 8:0.0316 16:0.0824 32:0.1659 64:0.3268 128:0.6239
+[llama32_3b d 3072x8192 torch copies=6] 1:0.0448 2:0.0552 4:0.0553 8:0.0555 16:0.0554 32:0.0470 64:0.0608 128:0.0522
+[llama32_3b d 3072x8192 bf16 copies=6] 1:0.0431 2:0.0538 4:0.0745 8:0.1166 16:0.1995 32:0.3652 64:0.7007 128:1.3705
+[llama32_3b d 3072x8192 fp8 copies=11] 1:0.0220 2:0.0292 4:0.0431 8:0.0719 16:0.1303 32:0.2476 64:0.4829 128:1.0497
+[llama32_3b d 3072x8192 int4 copies=16] 1:0.0122 2:0.0191 4:0.0328 8:0.0601 16:0.1148 32:0.2238 64:0.4455 128:0.9138
+[llama32_3b d 3072x8192 scaledmm_fp8 copies=11] 1:0.0369 2:0.0369 4:0.0369 8:0.0369 16:0.0369 32:0.0373 64:0.0376 128:0.0385
+[llama32_3b d 3072x8192 marlin_int4 copies=16] 1:0.0172 2:0.0172 4:0.0173 8:0.0172 16:0.0180 32:0.0273 64:0.0398 128:0.0418
+[llama32_3b d 3072x8192 tinygemm_int4 copies=16] 1:0.0132 2:0.0132 4:0.0135 8:0.0178 16:0.0379 32:0.0747 64:0.1420 128:0.2760
+== llama32_3b layer (qkv+o+gu+d)   ms per call (ours = M launches of the M=1 kernel)
+    M            torch           bf16            fp8           int4   scaledmm_fp8    marlin_int4  tinygemm_int4
+    1           0.1832         0.1708         0.0882         0.0474         0.1312         0.0607         0.0510
+    2           0.1932         0.2149         0.1174         0.0760         0.1312         0.0607         0.0511
+    4           0.1933         0.3026         0.1753         0.1330         0.1312         0.0607         0.0533
+    8           0.1937         0.4808         0.2951         0.2470         0.1313         0.0607         0.0706
+   16           0.1941         0.8358         0.5367         0.4759         0.1304         0.0636         0.1634
+   32           0.1910         1.5515         1.0237         0.9333         0.1311         0.0886         0.3174
+   64           0.2586         2.9919         2.0029         1.9010         0.1342         0.1283         0.6193
+  128           0.2524         6.0565         4.4585         3.8456         0.1430         0.1567         1.1908
+   bf16: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 2   (None = never within M <= 128)
+   fp8: crossover M (library beats M x ours) vs same-precision library: 4 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+   int4: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+== llama32_3b qkv   ms per call (ours = M launches of the M=1 kernel)
+    M            torch           bf16            fp8           int4   scaledmm_fp8    marlin_int4  tinygemm_int4
+    1           0.0292         0.0272         0.0144         0.0078         0.0226         0.0107         0.0094
+    2           0.0298         0.0346         0.0199         0.0137         0.0226         0.0107         0.0094
+    4           0.0298         0.0494         0.0309         0.0254         0.0226         0.0106         0.0097
+    8           0.0297         0.0790         0.0531         0.0489         0.0227         0.0107         0.0128
+   16           0.0298         0.1377         0.0981         0.0956         0.0226         0.0111         0.0262
+   32           0.0302         0.2555         0.1886         0.1894         0.0226         0.0166         0.0473
+   64           0.0396         0.4908         0.3699         0.3765         0.0245         0.0250         0.0936
+  128           0.0368         0.9624         0.7887         0.7596         0.0246         0.0280         0.1781
+   bf16: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 2   (None = never within M <= 128)
+   fp8: crossover M (library beats M x ours) vs same-precision library: 4 | vs cuBLAS BF16: 4   (None = never within M <= 128)
+   int4: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+== llama32_3b o   ms per call (ours = M launches of the M=1 kernel)
+    M            torch           bf16            fp8           int4   scaledmm_fp8    marlin_int4  tinygemm_int4
+    1           0.0186         0.0169         0.0091         0.0053         0.0204         0.0064         0.0044
+    2           0.0208         0.0223         0.0128         0.0095         0.0204         0.0063         0.0045
+    4           0.0209         0.0328         0.0202         0.0176         0.0204         0.0064         0.0060
+    8           0.0209         0.0536         0.0349         0.0339         0.0204         0.0065         0.0084
+   16           0.0209         0.0961         0.0645         0.0666         0.0204         0.0075         0.0169
+   32           0.0208         0.1804         0.1242         0.1320         0.0204         0.0168         0.0295
+   64           0.0231         0.3490         0.2436         0.2631         0.0206         0.0264         0.0570
+  128           0.0228         0.6877         0.4956         0.5255         0.0185         0.0225         0.1130
+   bf16: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 2   (None = never within M <= 128)
+   fp8: crossover M (library beats M x ours) vs same-precision library: 8 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+   int4: crossover M (library beats M x ours) vs same-precision library: 1 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+== llama32_3b gu   ms per call (ours = M launches of the M=1 kernel)
+    M            torch           bf16            fp8           int4   scaledmm_fp8    marlin_int4  tinygemm_int4
+    1           0.0907         0.0836         0.0427         0.0220         0.0514         0.0264         0.0240
+    2           0.0874         0.1043         0.0555         0.0337         0.0513         0.0265         0.0240
+    4           0.0873         0.1459         0.0811         0.0572         0.0513         0.0264         0.0242
+    8           0.0876         0.2316         0.1352         0.1041         0.0514         0.0264         0.0316
+   16           0.0880         0.4025         0.2439         0.1988         0.0504         0.0271         0.0824
+   32           0.0930         0.7504         0.4633         0.3881         0.0507         0.0279         0.1659
+   64           0.1350         1.4515         0.9065         0.8160         0.0515         0.0371         0.3268
+  128           0.1406         3.0359         2.1244         1.6467         0.0614         0.0645         0.6239
+   bf16: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 2   (None = never within M <= 128)
+   fp8: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+   int4: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+== llama32_3b d   ms per call (ours = M launches of the M=1 kernel)
+    M            torch           bf16            fp8           int4   scaledmm_fp8    marlin_int4  tinygemm_int4
+    1           0.0448         0.0431         0.0220         0.0122         0.0369         0.0172         0.0132
+    2           0.0552         0.0538         0.0292         0.0191         0.0369         0.0172         0.0132
+    4           0.0553         0.0745         0.0431         0.0328         0.0369         0.0173         0.0135
+    8           0.0555         0.1166         0.0719         0.0601         0.0369         0.0172         0.0178
+   16           0.0554         0.1995         0.1303         0.1148         0.0369         0.0180         0.0379
+   32           0.0470         0.3652         0.2476         0.2238         0.0373         0.0273         0.0747
+   64           0.0608         0.7007         0.4829         0.4455         0.0376         0.0398         0.1420
+  128           0.0522         1.3705         1.0497         0.9138         0.0385         0.0418         0.2760
+   bf16: crossover M (library beats M x ours) vs same-precision library: 4 | vs cuBLAS BF16: 4   (None = never within M <= 128)
+   fp8: crossover M (library beats M x ours) vs same-precision library: 4 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+   int4: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+[qwen25_14b qkv 7168x5120 torch copies=4] 1:0.0661 2:0.0674 4:0.0675 8:0.0674 16:0.0680 32:0.0689 64:0.0802 128:0.1792
+[qwen25_14b qkv 7168x5120 bf16 copies=4] 1:0.0618 2:0.0771 4:0.1073 8:0.1736 16:0.2881 32:0.5325 64:1.0207 128:2.1442
+[qwen25_14b qkv 7168x5120 fp8 copies=7] 1:0.0317 2:0.0414 4:0.0609 8:0.1010 16:0.1816 32:0.3435 64:0.6712 128:1.4420
+[qwen25_14b qkv 7168x5120 int4 copies=14] 1:0.0167 2:0.0258 4:0.0440 8:0.0805 16:0.1539 32:0.3008 64:0.6216 128:1.2594
+[qwen25_14b qkv 7168x5120 scaledmm_fp8 copies=7] 1:0.0432 2:0.0414 4:0.0412 8:0.0412 16:0.0412 32:0.0413 64:0.0434 128:0.0494
+[qwen25_14b qkv 7168x5120 marlin_int4 copies=14] 1:0.0194 2:0.0194 4:0.0193 8:0.0194 16:0.0199 32:0.0241 64:0.0341 128:0.0495
+[qwen25_14b qkv 7168x5120 tinygemm_int4 copies=14] 1:0.0189 2:0.0190 4:0.0195 8:0.0277 16:0.0540 32:0.1114 64:0.2124 128:0.4386
+[qwen25_14b o 5120x5120 torch copies=5] 1:0.0479 2:0.0503 4:0.0502 8:0.0503 16:0.0502 32:0.0508 64:0.0510 128:0.0564
+[qwen25_14b o 5120x5120 bf16 copies=5] 1:0.0444 2:0.0558 4:0.0789 8:0.1234 16:0.2150 32:0.3980 64:0.7658 128:1.4947
+[qwen25_14b o 5120x5120 fp8 copies=10] 1:0.0230 2:0.0306 4:0.0456 8:0.0764 16:0.1386 32:0.2633 64:0.5138 128:1.0951
+[qwen25_14b o 5120x5120 int4 copies=16] 1:0.0125 2:0.0190 4:0.0322 8:0.0585 16:0.1112 32:0.2173 64:0.4353 128:0.9043
+[qwen25_14b o 5120x5120 scaledmm_fp8 copies=10] 1:0.0349 2:0.0328 4:0.0328 8:0.0329 16:0.0329 32:0.0329 64:0.0328 128:0.0368
+[qwen25_14b o 5120x5120 marlin_int4 copies=16] 1:0.0151 2:0.0151 4:0.0151 8:0.0151 16:0.0157 32:0.0208 64:0.0296 128:0.0391
+[qwen25_14b o 5120x5120 tinygemm_int4 copies=16] 1:0.0145 2:0.0145 4:0.0152 8:0.0218 16:0.0403 32:0.0777 64:0.1612 128:0.3158
+[qwen25_14b gu 27648x5120 torch copies=1] 1:0.2385 2:0.2524 4:0.2532 8:0.2531 16:0.2544 32:0.2547 64:0.3203 128:0.3415
+[qwen25_14b gu 27648x5120 bf16 copies=1] 1:0.2321 2:0.4619 4:0.9218 8:1.8416 16:3.6785 32:7.3532 64:14.7048 128:29.4015
+[qwen25_14b gu 27648x5120 fp8 copies=2] 1:0.1172 2:0.2333 4:0.4648 8:0.9307 16:1.8566 32:3.7103 64:7.4216 128:14.8470
+[qwen25_14b gu 27648x5120 int4 copies=4] 1:0.0601 2:0.0861 4:0.1400 8:0.2440 16:0.4616 32:0.9708 64:3.2318 128:7.6405
+[qwen25_14b gu 27648x5120 scaledmm_fp8 copies=2] 1:0.1305 2:0.1310 4:0.1315 8:0.1316 16:0.1320 32:0.1334 64:0.1359 128:0.1536
+[qwen25_14b gu 27648x5120 marlin_int4 copies=4] 1:0.0657 2:0.0656 4:0.0657 8:0.0658 16:0.0668 32:0.0649 64:0.0894 128:0.1697
+[qwen25_14b gu 27648x5120 tinygemm_int4 copies=4] 1:0.0642 2:0.0641 4:0.0665 8:0.1051 16:0.2132 32:0.4356 64:0.8276 128:1.6412
+[qwen25_14b d 5120x13824 torch copies=2] 1:0.1224 2:0.1261 4:0.1261 8:0.1265 16:0.1277 32:0.1372 64:0.1588 128:0.1492
+[qwen25_14b d 5120x13824 bf16 copies=2] 1:0.1177 2:0.2343 4:0.4674 8:0.9335 16:1.8656 32:3.7296 64:7.4613 128:14.9185
+[qwen25_14b d 5120x13824 fp8 copies=4] 1:0.0596 2:0.0767 4:0.1104 8:0.1813 16:0.3273 32:0.6272 64:1.2126 128:2.7290
+[qwen25_14b d 5120x13824 int4 copies=8] 1:0.0314 2:0.0477 4:0.0803 8:0.1458 16:0.2774 32:0.5410 64:1.1348 128:2.2989
+[qwen25_14b d 5120x13824 scaledmm_fp8 copies=4] 1:0.0782 2:0.0783 4:0.0801 8:0.0801 16:0.0801 32:0.0805 64:0.0826 128:0.0912
+[qwen25_14b d 5120x13824 marlin_int4 copies=8] 1:0.0346 2:0.0345 4:0.0345 8:0.0345 16:0.0353 32:0.0415 64:0.0568 128:0.0894
+[qwen25_14b d 5120x13824 tinygemm_int4 copies=8] 1:0.0370 2:0.0376 4:0.0387 8:0.0505 16:0.1016 32:0.2001 64:0.3850 128:0.7559
+== qwen25_14b layer (qkv+o+gu+d)   ms per call (ours = M launches of the M=1 kernel)
+    M            torch           bf16            fp8           int4   scaledmm_fp8    marlin_int4  tinygemm_int4
+    1           0.4748         0.4560         0.2316         0.1208         0.2868         0.1347         0.1346
+    2           0.4962         0.8290         0.3820         0.1787         0.2836         0.1346         0.1351
+    4           0.4970         1.5755         0.6818         0.2965         0.2856         0.1347         0.1400
+    8           0.4974         3.0721         1.2894         0.5289         0.2857         0.1347         0.2051
+   16           0.5002         6.0471         2.5041         1.0041         0.2862         0.1377         0.4091
+   32           0.5116        12.0133         4.9444         2.0299         0.2880         0.1512         0.8249
+   64           0.6103        23.9526         9.8192         5.4236         0.2947         0.2099         1.5861
+  128           0.7263        47.9588        20.1131        12.1031         0.3310         0.3477         3.1515
+   bf16: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 2   (None = never within M <= 128)
+   fp8: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 4   (None = never within M <= 128)
+   int4: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+== qwen25_14b qkv   ms per call (ours = M launches of the M=1 kernel)
+    M            torch           bf16            fp8           int4   scaledmm_fp8    marlin_int4  tinygemm_int4
+    1           0.0661         0.0618         0.0317         0.0167         0.0432         0.0194         0.0189
+    2           0.0674         0.0771         0.0414         0.0258         0.0414         0.0194         0.0190
+    4           0.0675         0.1073         0.0609         0.0440         0.0412         0.0193         0.0195
+    8           0.0674         0.1736         0.1010         0.0805         0.0412         0.0194         0.0277
+   16           0.0680         0.2881         0.1816         0.1539         0.0412         0.0199         0.0540
+   32           0.0689         0.5325         0.3435         0.3008         0.0413         0.0241         0.1114
+   64           0.0802         1.0207         0.6712         0.6216         0.0434         0.0341         0.2124
+  128           0.1792         2.1442         1.4420         1.2594         0.0494         0.0495         0.4386
+   bf16: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 2   (None = never within M <= 128)
+   fp8: crossover M (library beats M x ours) vs same-precision library: 4 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+   int4: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+== qwen25_14b o   ms per call (ours = M launches of the M=1 kernel)
+    M            torch           bf16            fp8           int4   scaledmm_fp8    marlin_int4  tinygemm_int4
+    1           0.0479         0.0444         0.0230         0.0125         0.0349         0.0151         0.0145
+    2           0.0503         0.0558         0.0306         0.0190         0.0328         0.0151         0.0145
+    4           0.0502         0.0789         0.0456         0.0322         0.0328         0.0151         0.0152
+    8           0.0503         0.1234         0.0764         0.0585         0.0329         0.0151         0.0218
+   16           0.0502         0.2150         0.1386         0.1112         0.0329         0.0157         0.0403
+   32           0.0508         0.3980         0.2633         0.2173         0.0329         0.0208         0.0777
+   64           0.0510         0.7658         0.5138         0.4353         0.0328         0.0296         0.1612
+  128           0.0564         1.4947         1.0951         0.9043         0.0368         0.0391         0.3158
+   bf16: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 2   (None = never within M <= 128)
+   fp8: crossover M (library beats M x ours) vs same-precision library: 4 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+   int4: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+== qwen25_14b gu   ms per call (ours = M launches of the M=1 kernel)
+    M            torch           bf16            fp8           int4   scaledmm_fp8    marlin_int4  tinygemm_int4
+    1           0.2385         0.2321         0.1172         0.0601         0.1305         0.0657         0.0642
+    2           0.2524         0.4619         0.2333         0.0861         0.1310         0.0656         0.0641
+    4           0.2532         0.9218         0.4648         0.1400         0.1315         0.0657         0.0665
+    8           0.2531         1.8416         0.9307         0.2440         0.1316         0.0658         0.1051
+   16           0.2544         3.6785         1.8566         0.4616         0.1320         0.0668         0.2132
+   32           0.2547         7.3532         3.7103         0.9708         0.1334         0.0649         0.4356
+   64           0.3203        14.7048         7.4216         3.2318         0.1359         0.0894         0.8276
+  128           0.3415        29.4015        14.8470         7.6405         0.1536         0.1697         1.6412
+   bf16: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 2   (None = never within M <= 128)
+   fp8: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 4   (None = never within M <= 128)
+   int4: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 16   (None = never within M <= 128)
+== qwen25_14b d   ms per call (ours = M launches of the M=1 kernel)
+    M            torch           bf16            fp8           int4   scaledmm_fp8    marlin_int4  tinygemm_int4
+    1           0.1224         0.1177         0.0596         0.0314         0.0782         0.0346         0.0370
+    2           0.1261         0.2343         0.0767         0.0477         0.0783         0.0345         0.0376
+    4           0.1261         0.4674         0.1104         0.0803         0.0801         0.0345         0.0387
+    8           0.1265         0.9335         0.1813         0.1458         0.0801         0.0345         0.0505
+   16           0.1277         1.8656         0.3273         0.2774         0.0801         0.0353         0.1016
+   32           0.1372         3.7296         0.6272         0.5410         0.0805         0.0415         0.2001
+   64           0.1588         7.4613         1.2126         1.1348         0.0826         0.0568         0.3850
+  128           0.1492        14.9185         2.7290         2.2989         0.0912         0.0894         0.7559
+   bf16: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 2   (None = never within M <= 128)
+   fp8: crossover M (library beats M x ours) vs same-precision library: 4 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+   int4: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+[llama31_70b qkv 10240x8192 torch copies=2] 1:0.1402 2:0.1488 4:0.1497 8:0.1477 16:0.1484 32:0.1552 64:0.1887 128:0.2331
+[llama31_70b qkv 10240x8192 bf16 copies=2] 1:0.1382 2:0.2750 4:0.5489 8:1.0977 16:2.1939 32:4.3836 64:8.7660 128:17.5312
+[llama31_70b qkv 10240x8192 fp8 copies=4] 1:0.0699 2:0.0887 4:0.1471 8:0.2061 16:0.3619 32:0.7153 64:1.7027 128:6.8435
+[llama31_70b qkv 10240x8192 int4 copies=7] 1:0.0360 2:0.0592 4:0.1054 8:0.1980 16:0.3836 32:0.7560 64:1.6123 128:3.2430
+[llama31_70b qkv 10240x8192 scaledmm_fp8 copies=4] 1:0.0882 2:0.0883 4:0.0884 8:0.0885 16:0.0887 32:0.0840 64:0.0862 128:0.0937
+[llama31_70b qkv 10240x8192 marlin_int4 copies=7] 1:0.0394 2:0.0394 4:0.0394 8:0.0395 16:0.0401 32:0.0441 64:0.0591 128:0.1026
+[llama31_70b qkv 10240x8192 tinygemm_int4 copies=7] 1:0.0391 2:0.0392 4:0.0412 8:0.0554 16:0.1164 32:0.2343 64:0.4609 128:0.9087
+[llama31_70b o 8192x8192 torch copies=2] 1:0.1139 2:0.1201 4:0.1206 8:0.1206 16:0.1221 32:0.1301 64:0.1547 128:0.1682
+[llama31_70b o 8192x8192 bf16 copies=2] 1:0.1115 2:0.2218 4:0.4419 8:0.8833 16:1.7646 32:3.5285 64:7.0551 128:14.1099
+[llama31_70b o 8192x8192 fp8 copies=4] 1:0.0565 2:0.0724 4:0.1049 8:0.1729 16:0.3107 32:0.5987 64:1.1512 128:2.5869
+[llama31_70b o 8192x8192 int4 copies=8] 1:0.0297 2:0.0448 4:0.0750 8:0.1361 16:0.2592 32:0.5049 64:1.0493 128:2.1495
+[llama31_70b o 8192x8192 scaledmm_fp8 copies=4] 1:0.0687 2:0.0687 4:0.0687 8:0.0689 16:0.0688 32:0.0691 64:0.0710 128:0.0796
+[llama31_70b o 8192x8192 marlin_int4 copies=8] 1:0.0326 2:0.0326 4:0.0326 8:0.0326 16:0.0333 32:0.0371 64:0.0509 128:0.0842
+[llama31_70b o 8192x8192 tinygemm_int4 copies=8] 1:0.0329 2:0.0331 4:0.0339 8:0.0445 16:0.0962 32:0.1891 64:0.3704 128:0.7393
+[llama31_70b gu 57344x8192 torch copies=1] 1:0.7634 2:0.7896 4:0.7907 8:0.7913 16:0.7926 32:1.1523 64:1.1653 128:1.0036
+[llama31_70b gu 57344x8192 bf16 copies=1] 1:0.7601 2:1.5173 4:3.0329 8:6.0598 16:12.1166 32:24.2314 64:48.4587 128:96.9136
+[llama31_70b gu 57344x8192 fp8 copies=1] 1:0.4450 2:0.7631 4:1.5249 8:3.0449 16:6.0853 32:12.1682 64:24.3370 128:48.6727
+[llama31_70b gu 57344x8192 int4 copies=2] 1:0.2498 2:0.3833 4:0.7651 8:1.5283 16:3.0577 32:6.1242 64:12.2529 128:24.5090
+[llama31_70b gu 57344x8192 scaledmm_fp8 copies=1] 1:0.4028 2:0.4026 4:0.4046 8:0.4055 16:0.4063 32:0.4109 64:0.4362 128:0.4698
+[llama31_70b gu 57344x8192 marlin_int4 copies=2] 1:0.2075 2:0.2076 4:0.2078 8:0.2081 16:0.2119 32:0.2202 64:0.2969 128:0.5569
+[llama31_70b gu 57344x8192 tinygemm_int4 copies=2] 1:0.2071 2:0.2077 4:0.2178 8:0.3267 16:0.6493 32:1.2980 64:2.6007 128:5.6234
+[llama31_70b d 8192x28672 torch copies=1] 1:0.3943 2:0.3960 4:0.3959 8:0.3970 16:0.3989 32:0.4377 64:0.5280 128:0.4458
+[llama31_70b d 8192x28672 bf16 copies=1] 1:0.3830 2:0.7631 4:1.5258 8:3.0480 16:6.0950 32:12.1867 64:24.3670 128:48.7299
+[llama31_70b d 8192x28672 fp8 copies=2] 1:0.1938 2:0.3862 4:0.7718 8:1.5415 16:3.0815 32:6.1643 64:12.3215 128:24.6480
+[llama31_70b d 8192x28672 int4 copies=3] 1:0.0999 2:0.1989 4:0.3965 8:0.7930 16:1.5851 32:3.1994 64:6.4100 128:12.8359
+[llama31_70b d 8192x28672 scaledmm_fp8 copies=2] 1:0.2646 2:0.2659 4:0.2658 8:0.2661 16:0.2669 32:0.2681 64:0.2692 128:0.2922
+[llama31_70b d 8192x28672 marlin_int4 copies=3] 1:0.1065 2:0.1069 4:0.1067 8:0.1068 16:0.1087 32:0.1123 64:0.1526 128:0.2827
+[llama31_70b d 8192x28672 tinygemm_int4 copies=3] 1:0.1143 2:0.1165 4:0.1148 8:0.1663 16:0.3235 32:0.6284 64:1.2421 128:2.5686
+== llama31_70b layer (qkv+o+gu+d)   ms per call (ours = M launches of the M=1 kernel)
+    M            torch           bf16            fp8           int4   scaledmm_fp8    marlin_int4  tinygemm_int4
+    1           1.4117         1.3928         0.7651         0.4153         0.8242         0.3859         0.3934
+    2           1.4545         2.7772         1.3104         0.6862         0.8256         0.3865         0.3965
+    4           1.4568         5.5494         2.5487         1.3420         0.8275         0.3866         0.4077
+    8           1.4566        11.0887         4.9655         2.6554         0.8290         0.3871         0.5929
+   16           1.4620        22.1702         9.8394         5.2857         0.8307         0.3940         1.1855
+   32           1.8753        44.3301        19.6465        10.5845         0.8321         0.4138         2.3497
+   64           2.0366        88.6468        39.5124        21.3245         0.8625         0.5594         4.6741
+  128           1.8508       177.2846        82.7511        42.7374         0.9354         1.0263         9.8400
+   bf16: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 2   (None = never within M <= 128)
+   fp8: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 4   (None = never within M <= 128)
+   int4: crossover M (library beats M x ours) vs same-precision library: 1 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+== llama31_70b qkv   ms per call (ours = M launches of the M=1 kernel)
+    M            torch           bf16            fp8           int4   scaledmm_fp8    marlin_int4  tinygemm_int4
+    1           0.1402         0.1382         0.0699         0.0360         0.0882         0.0394         0.0391
+    2           0.1488         0.2750         0.0887         0.0592         0.0883         0.0394         0.0392
+    4           0.1497         0.5489         0.1471         0.1054         0.0884         0.0394         0.0412
+    8           0.1477         1.0977         0.2061         0.1980         0.0885         0.0395         0.0554
+   16           0.1484         2.1939         0.3619         0.3836         0.0887         0.0401         0.1164
+   32           0.1552         4.3836         0.7153         0.7560         0.0840         0.0441         0.2343
+   64           0.1887         8.7660         1.7027         1.6123         0.0862         0.0591         0.4609
+  128           0.2331        17.5312         6.8435         3.2430         0.0937         0.1026         0.9087
+   bf16: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 2   (None = never within M <= 128)
+   fp8: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+   int4: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+== llama31_70b o   ms per call (ours = M launches of the M=1 kernel)
+    M            torch           bf16            fp8           int4   scaledmm_fp8    marlin_int4  tinygemm_int4
+    1           0.1139         0.1115         0.0565         0.0297         0.0687         0.0326         0.0329
+    2           0.1201         0.2218         0.0724         0.0448         0.0687         0.0326         0.0331
+    4           0.1206         0.4419         0.1049         0.0750         0.0687         0.0326         0.0339
+    8           0.1206         0.8833         0.1729         0.1361         0.0689         0.0326         0.0445
+   16           0.1221         1.7646         0.3107         0.2592         0.0688         0.0333         0.0962
+   32           0.1301         3.5285         0.5987         0.5049         0.0691         0.0371         0.1891
+   64           0.1547         7.0551         1.1512         1.0493         0.0710         0.0509         0.3704
+  128           0.1682        14.1099         2.5869         2.1495         0.0796         0.0842         0.7393
+   bf16: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 2   (None = never within M <= 128)
+   fp8: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+   int4: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+== llama31_70b gu   ms per call (ours = M launches of the M=1 kernel)
+    M            torch           bf16            fp8           int4   scaledmm_fp8    marlin_int4  tinygemm_int4
+    1           0.7634         0.7601         0.4450         0.2498         0.4028         0.2075         0.2071
+    2           0.7896         1.5173         0.7631         0.3833         0.4026         0.2076         0.2077
+    4           0.7907         3.0329         1.5249         0.7651         0.4046         0.2078         0.2178
+    8           0.7913         6.0598         3.0449         1.5283         0.4055         0.2081         0.3267
+   16           0.7926        12.1166         6.0853         3.0577         0.4063         0.2119         0.6493
+   32           1.1523        24.2314        12.1682         6.1242         0.4109         0.2202         1.2980
+   64           1.1653        48.4587        24.3370        12.2529         0.4362         0.2969         2.6007
+  128           1.0036        96.9136        48.6727        24.5090         0.4698         0.5569         5.6234
+   bf16: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 2   (None = never within M <= 128)
+   fp8: crossover M (library beats M x ours) vs same-precision library: 1 | vs cuBLAS BF16: 4   (None = never within M <= 128)
+   int4: crossover M (library beats M x ours) vs same-precision library: 1 | vs cuBLAS BF16: 8   (None = never within M <= 128)
+== llama31_70b d   ms per call (ours = M launches of the M=1 kernel)
+    M            torch           bf16            fp8           int4   scaledmm_fp8    marlin_int4  tinygemm_int4
+    1           0.3943         0.3830         0.1938         0.0999         0.2646         0.1065         0.1143
+    2           0.3960         0.7631         0.3862         0.1989         0.2659         0.1069         0.1165
+    4           0.3959         1.5258         0.7718         0.3965         0.2658         0.1067         0.1148
+    8           0.3970         3.0480         1.5415         0.7930         0.2661         0.1068         0.1663
+   16           0.3989         6.0950         3.0815         1.5851         0.2669         0.1087         0.3235
+   32           0.4377        12.1867         6.1643         3.1994         0.2681         0.1123         0.6284
+   64           0.5280        24.3670        12.3215         6.4100         0.2692         0.1526         1.2421
+  128           0.4458        48.7299        24.6480        12.8359         0.2922         0.2827         2.5686
+   bf16: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 2   (None = never within M <= 128)
+   fp8: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 4   (None = never within M <= 128)
+   int4: crossover M (library beats M x ours) vs same-precision library: 2 | vs cuBLAS BF16: 4   (None = never within M <= 128)
+DONE /data/cs3406/team18/final_rtxpro5000/batch.try1.json

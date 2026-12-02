@@ -1,0 +1,24 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 2959.97it/s]
+/home/vedant-tejas/paia/.venv-vllm/lib/python3.12/site-packages/torch/cuda/__init__.py:283: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  warnings.warn(
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (289077 > 131072). Running this sequence through the model will result in indexing errors
+E5 meta-llama/Llama-3.1-8B on NVIDIA GB10  ctx 128  cache 4224  steps 64 x 5  quant_lm_head=False
+[torch] checks OK  {"op_checks": [], "e2e_check": {"top1_agree": 1.0, "max_rel_logit_err": 0.017316017299890518, "vs": "hf", "ok": true}}
+[torch] ctx 128: 71.728 ms/token = 13.9 tok/s | weights 15.01 GB -> 209 GB/s (81.8% of B0) | gemv-only 69.280 ms, other 2.448 ms | 29.09 W, 2.0864 J/token
+[torch] ctx 512: 72.342 ms/token = 13.8 tok/s | weights 15.01 GB -> 207 GB/s (81.1% of B0) | gemv-only 69.280 ms, other 3.061 ms | 30.16 W, 2.1816 J/token
+[torch] ctx 2048: 73.210 ms/token = 13.7 tok/s | weights 15.01 GB -> 205 GB/s (80.1% of B0) | gemv-only 69.280 ms, other 3.929 ms | 30.34 W, 2.2211 J/token
+[torch] ctx 4096: 74.752 ms/token = 13.4 tok/s | weights 15.01 GB -> 201 GB/s (78.5% of B0) | gemv-only 69.280 ms, other 5.472 ms | 30.48 W, 2.2786 J/token
+INFO 12-02 09:53:16 [__init__.py:216] Automatically detected platform cuda.
+[cutlass_fp8] could not be built: RuntimeError: Error Internal
+
+summary (ms/token, tokens/s, speedup over the cuBLAS loop, J/token):
+  torch          ctx   128   71.728 ms     13.9 tok/s  x1.000  2.0864 J/token
+  torch          ctx   512   72.342 ms     13.8 tok/s  x1.000  2.1816 J/token
+  torch          ctx  2048   73.210 ms     13.7 tok/s  x1.000  2.2211 J/token
+  torch          ctx  4096   74.752 ms     13.4 tok/s  x1.000  2.2786 J/token
+  cutlass_fp8    ERROR RuntimeError: Error Internal
+DONE /home/vedant-tejas/final_dgxspark_gb10/cutlass_llama.try1.json

@@ -1,0 +1,17 @@
+e5_llama	1	CONTENDED	foreign GPU processes seen in 852 samples read bandwidth after the step 107.4 < 0.93 x 225.3
+e5_qwen	1	SKIPPED_BUSY	
+batch	1	SKIPPED_BUSY	
+headsame_llama	1	SKIPPED_BUSY	
+headsame_qwen	1	CLEAN	
+headhyb_llama	1	CLEAN	
+headhyb_qwen	1	CLEAN	
+cutlass_llama	1	CLEAN	
+cutlass_qwen	1	CLEAN	
+vllm_bf16_llama	1	FAILED	rc=1 no-output-file
+vllm_fp8_llama	1	FAILED	rc=1 no-output-file
+vllm_bf16_qwen	1	FAILED	rc=1 no-output-file
+vllm_fp8_qwen	1	FAILED	rc=1 no-output-file
+ncu	1	CLEAN	
+e5_llama	2	CLEAN	
+e5_qwen	1	CLEAN	
+batch	1	CLEAN	

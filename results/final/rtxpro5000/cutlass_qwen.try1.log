@@ -1,0 +1,24 @@
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 15398.36it/s]
+E5 Qwen/Qwen2.5-7B on NVIDIA RTX PRO 5000 Blackwell  ctx 128  cache 4224  steps 64 x 5  quant_lm_head=False
+[torch] checks OK  {"op_checks": [], "e2e_check": {"top1_agree": 0.875, "max_rel_logit_err": 0.11313868314027786, "vs": "hf", "ok": true}}
+[torch] ctx 128: 14.247 ms/token = 70.2 tok/s | weights 14.14 GB -> 993 GB/s (80.0% of B0) | gemv-only 12.829 ms, other 1.418 ms | 267.71 W, 3.8141 J/token
+[torch] ctx 512: 14.522 ms/token = 68.9 tok/s | weights 14.14 GB -> 974 GB/s (78.5% of B0) | gemv-only 12.829 ms, other 1.693 ms | 280.53 W, 4.0739 J/token
+[torch] ctx 2048: 14.759 ms/token = 67.8 tok/s | weights 14.14 GB -> 958 GB/s (77.2% of B0) | gemv-only 12.829 ms, other 1.929 ms | 292.07 W, 4.3105 J/token
+[torch] ctx 4096: 15.201 ms/token = 65.8 tok/s | weights 14.14 GB -> 930 GB/s (75.0% of B0) | gemv-only 12.829 ms, other 2.372 ms | 282.73 W, 4.2979 J/token
+INFO 12-02 02:15:05 [__init__.py:216] Automatically detected platform cuda.
+[cutlass_fp8] checks OK  {"op_checks": [{"op": "qkv", "N": 4608, "K": 3584, "rel_err": 0.0017383182421326637, "ok": true}, {"op": "o", "N": 3584, "K": 3584, "rel_err": 0.0022754676174372435, "ok": true}, {"op": "gu", "N": 37888, "K": 3584, "rel_err": 0.002406304469332099, "ok": true}, {"op": "d", "N": 3584, "K": 18944, "rel_err": 0.0024843476712703705, "ok": true}], "e2e_check": {"top1_agree": 0.7916666865348816, "max_rel_logit_err": 0.4170403480529785, "vs": "torch", "ok": true, "informational": true}}
+[cutlass_fp8] ctx 128: 11.617 ms/token = 86.1 tok/s | weights 7.62 GB -> 656 GB/s (52.9% of B0) | gemv-only 10.281 ms, other 1.336 ms | 154.7 W, 1.7972 J/token
+[cutlass_fp8] ctx 512: 11.778 ms/token = 84.9 tok/s | weights 7.62 GB -> 647 GB/s (52.2% of B0) | gemv-only 10.281 ms, other 1.497 ms | 265.49 W, 3.1269 J/token
+[cutlass_fp8] ctx 2048: 12.034 ms/token = 83.1 tok/s | weights 7.62 GB -> 633 GB/s (51.1% of B0) | gemv-only 10.281 ms, other 1.754 ms | 243.92 W, 2.9354 J/token
+[cutlass_fp8] ctx 4096: 12.512 ms/token = 79.9 tok/s | weights 7.62 GB -> 609 GB/s (49.1% of B0) | gemv-only 10.281 ms, other 2.231 ms | 278.74 W, 3.4876 J/token
+
+summary (ms/token, tokens/s, speedup over the cuBLAS loop, J/token):
+  torch          ctx   128   14.247 ms     70.2 tok/s  x1.000  3.8141 J/token
+  torch          ctx   512   14.522 ms     68.9 tok/s  x1.000  4.0739 J/token
+  torch          ctx  2048   14.758 ms     67.8 tok/s  x1.000  4.3105 J/token
+  torch          ctx  4096   15.201 ms     65.8 tok/s  x1.000  4.2979 J/token
+  cutlass_fp8    ctx   128   11.617 ms     86.1 tok/s  x1.226  1.7972 J/token
+  cutlass_fp8    ctx   512   11.778 ms     84.9 tok/s  x1.233  3.1269 J/token
+  cutlass_fp8    ctx  2048   12.034 ms     83.1 tok/s  x1.226  2.9354 J/token
+  cutlass_fp8    ctx  4096   12.512 ms     79.9 tok/s  x1.215  3.4876 J/token
+DONE /data/cs3406/team18/final_rtxpro5000/cutlass_qwen.try1.json

@@ -1,0 +1,17 @@
+14:16:51 llama32_3b attempt 1: waiting for idle GPU
+14:17:51 llama32_3b attempt 1: running; other GPU processes:
+4143237, 25393 MiB
+2471899, 28189 MiB
+3074227, 170 MiB
+3076815, 36009 MiB
+14:26:46 llama32_3b OK on attempt 1
+14:26:46 waiting for Qwen2.5-14B download
+15:27:18 waiting for >= 80 GB available memory before the 14B
+15:27:18 qwen14b attempt 1: waiting for idle GPU
+15:28:19 qwen14b attempt 1: running; other GPU processes:
+15:54:10 qwen14b OK on attempt 1
+15:54:10 ALL DONE
+16:06:44 llama32_3b_r2 attempt 1: waiting for idle GPU
+16:07:45 llama32_3b_r2 attempt 1: running; other GPU processes:
+16:15:50 llama32_3b_r2 OK on attempt 1
+16:15:50 ALL DONE

@@ -1,0 +1,120 @@
+Loading weights:   0%|          | 0/579 [00:00<?, ?it/s]Loading weights: 100%|██████████| 579/579 [00:00<00:00, 17783.28it/s]
+E5 /data/cs3406/team18/models/qwen14b on NVIDIA RTX PRO 5000 Blackwell  ctx 128  cache 4224  steps 64 x 5  quant_lm_head=False
+[torch] checks OK  {"op_checks": [], "e2e_check": {"top1_agree": 1.0, "max_rel_logit_err": 0.02380952425301075, "vs": "hf", "ok": true}}
+[torch] ctx 128: 26.664 ms/token = 37.5 tok/s | weights 27.98 GB -> 1049 GB/s (84.6% of B0) | gemv-only 24.202 ms, other 2.462 ms | 245.19 W, 6.5378 J/token
+[torch] ctx 512: 27.102 ms/token = 36.9 tok/s | weights 27.98 GB -> 1032 GB/s (83.2% of B0) | gemv-only 24.202 ms, other 2.899 ms | 293.01 W, 7.941 J/token
+[torch] ctx 2048: 27.679 ms/token = 36.1 tok/s | weights 27.98 GB -> 1011 GB/s (81.5% of B0) | gemv-only 24.202 ms, other 3.476 ms | 300.1 W, 8.3064 J/token
+[torch] ctx 4096: 28.573 ms/token = 35.0 tok/s | weights 27.98 GB -> 979 GB/s (79.0% of B0) | gemv-only 24.202 ms, other 4.371 ms | 293.49 W, 8.3859 J/token
+[torch_pad2] checks OK  {"op_checks": [], "e2e_check": {"top1_agree": 1.0, "max_rel_logit_err": 0.024242423474788666, "vs": "torch", "ok": true}}
+[torch_pad2] ctx 128: 27.851 ms/token = 35.9 tok/s | weights 27.98 GB -> 1005 GB/s (81.0% of B0) | gemv-only 25.034 ms, other 2.817 ms | 234.46 W, 6.5301 J/token
+[torch_pad2] ctx 512: 28.123 ms/token = 35.6 tok/s | weights 27.98 GB -> 995 GB/s (80.2% of B0) | gemv-only 25.034 ms, other 3.089 ms | 274.73 W, 7.7265 J/token
+[torch_pad2] ctx 2048: 28.664 ms/token = 34.9 tok/s | weights 27.98 GB -> 976 GB/s (78.7% of B0) | gemv-only 25.034 ms, other 3.630 ms | 282.19 W, 8.0887 J/token
+[torch_pad2] ctx 4096: 29.538 ms/token = 33.9 tok/s | weights 27.98 GB -> 947 GB/s (76.4% of B0) | gemv-only 25.034 ms, other 4.504 ms | 277.74 W, 8.2039 J/token
+[bf16] checks OK  {"op_checks": [{"op": "qkv", "N": 7168, "K": 5120, "rel_err": 0.0027240084018558264, "ok": true}, {"op": "o", "N": 5120, "K": 5120, "rel_err": 0.0021574588026851416, "ok": true}, {"op": "gu", "N": 27648, "K": 5120, "rel_err": 0.0020603358279913664, "ok": true}, {"op": "d", "N": 5120, "K": 13824, "rel_err": 0.002710483968257904, "ok": true}, {"op": "head", "N": 152064, "K": 5120, "rel_err": 0.0021049652714282274, "ok": true}], "e2e_check": {"top1_agree": 1.0, "max_rel_logit_err": 0.024242423474788666, "vs": "torch", "ok": true}}
+[bf16] ctx 128: 25.544 ms/token = 39.1 tok/s | weights 27.98 GB -> 1095 GB/s (88.3% of B0) | gemv-only 22.850 ms, other 2.695 ms | 237.69 W, 6.0717 J/token
+[bf16] ctx 512: 25.811 ms/token = 38.7 tok/s | weights 27.98 GB -> 1084 GB/s (87.4% of B0) | gemv-only 22.850 ms, other 2.962 ms | 266.04 W, 6.867 J/token
+[bf16] ctx 2048: 26.343 ms/token = 38.0 tok/s | weights 27.98 GB -> 1062 GB/s (85.6% of B0) | gemv-only 22.850 ms, other 3.493 ms | 268.41 W, 7.0707 J/token
+[bf16] ctx 4096: 27.195 ms/token = 36.8 tok/s | weights 27.98 GB -> 1029 GB/s (83.0% of B0) | gemv-only 22.850 ms, other 4.345 ms | 269.95 W, 7.3413 J/token
+Traceback (most recent call last):
+  File "/data/cs3406/team18/final/e5_decode.py", line 906, in main
+    out["results"][kind] = run_backend(M, kind, args, ids, lib, dev, refs, P)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cs3406/team18/final/e5_decode.py", line 628, in run_backend
+    dec = Decoder(M, kind, lib, args.tag, args.quant_lm_head, dev, graph=not args.no_graph)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cs3406/team18/final/e5_decode.py", line 336, in __init__
+    L.gu, L.d = make_lin(kind, d["Wgu"], lib, tag), make_lin(kind, d["Wd"], lib, tag)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cs3406/team18/final/e5_decode.py", line 272, in make_lin
+    inner = OursLin(kind[3:], W, lib, tag)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cs3406/team18/final/e5_decode.py", line 86, in __init__
+    q, s = quantize_fp8_rowwise(W.float())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cs3406/team18/paia-vt/src/paia_gemv/quant.py", line 10, in quantize_fp8_rowwise
+    amax = W.abs().amax(dim=1)
+           ^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 540.00 MiB. GPU 0 has a total capacity of 47.27 GiB of which 539.81 MiB is free. Including non-PyTorch memory, this process has 46.73 GiB memory in use. Of the allocated memory 45.30 GiB is allocated by PyTorch, with 11.88 MiB allocated in private pools (e.g., CUDA Graphs), and 980.91 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[fp8] checks OK  {"op_checks": [{"op": "qkv", "N": 7168, "K": 5120, "rel_err": 0.0029861268121749163, "ok": true}, {"op": "o", "N": 5120, "K": 5120, "rel_err": 0.0026278195437043905, "ok": true}, {"op": "gu", "N": 27648, "K": 5120, "rel_err": 0.001994331832975149, "ok": true}, {"op": "d", "N": 5120, "K": 13824, "rel_err": 0.002222098410129547, "ok": true}, {"op": "head", "N": 152064, "K": 5120, "rel_err": 0.0020875984337180853, "ok": true}]}
+[fp8] ctx 128: 14.880 ms/token = 67.2 tok/s | weights 14.78 GB -> 993 GB/s (80.1% of B0) | gemv-only 12.246 ms, other 2.634 ms | 245.65 W, 3.6554 J/token
+[fp8] ctx 512: 15.243 ms/token = 65.6 tok/s | weights 14.78 GB -> 969 GB/s (78.2% of B0) | gemv-only 12.246 ms, other 2.996 ms | 287.79 W, 4.3867 J/token
+[fp8] ctx 2048: 15.759 ms/token = 63.5 tok/s | weights 14.78 GB -> 938 GB/s (75.6% of B0) | gemv-only 12.246 ms, other 3.512 ms | 285.07 W, 4.4923 J/token
+[fp8] ctx 4096: 16.611 ms/token = 60.2 tok/s | weights 14.78 GB -> 890 GB/s (71.7% of B0) | gemv-only 12.246 ms, other 4.364 ms | 286.55 W, 4.7598 J/token
+Traceback (most recent call last):
+  File "/data/cs3406/team18/final/e5_decode.py", line 906, in main
+    out["results"][kind] = run_backend(M, kind, args, ids, lib, dev, refs, P)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cs3406/team18/final/e5_decode.py", line 628, in run_backend
+    dec = Decoder(M, kind, lib, args.tag, args.quant_lm_head, dev, graph=not args.no_graph)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cs3406/team18/final/e5_decode.py", line 336, in __init__
+    L.gu, L.d = make_lin(kind, d["Wgu"], lib, tag), make_lin(kind, d["Wd"], lib, tag)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cs3406/team18/final/e5_decode.py", line 273, in make_lin
+    return TorchLin(inner.deq().to(torch.bfloat16))
+                    ^^^^^^^^^^^
+  File "/data/cs3406/team18/final/e5_decode.py", line 110, in deq
+    return dequant_fp8(self.q, self.s) if self.kind == "fp8" else dequant_int4(self.q, self.s)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cs3406/team18/paia-vt/src/paia_gemv/quant.py", line 38, in dequant_int4
+    return (n - 8.0) * s16.float().repeat_interleave(128, dim=1)
+           ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 540.00 MiB. GPU 0 has a total capacity of 47.27 GiB of which 99.81 MiB is free. Including non-PyTorch memory, this process has 47.16 GiB memory in use. Of the allocated memory 45.70 GiB is allocated by PyTorch, with 11.88 MiB allocated in private pools (e.g., CUDA Graphs), and 1002.16 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[int4] checks OK  {"op_checks": [{"op": "qkv", "N": 7168, "K": 5120, "rel_err": 0.0014864596305415034, "ok": true}, {"op": "o", "N": 5120, "K": 5120, "rel_err": 0.003527972847223282, "ok": true}, {"op": "gu", "N": 27648, "K": 5120, "rel_err": 0.0018144623609259725, "ok": true}, {"op": "d", "N": 5120, "K": 13824, "rel_err": 0.0021199958864599466, "ok": true}, {"op": "head", "N": 152064, "K": 5120, "rel_err": 0.002351746428757906, "ok": true}]}
+[int4] ctx 128: 9.882 ms/token = 101.2 tok/s | weights 8.37 GB -> 847 GB/s (68.3% of B0) | gemv-only 7.261 ms, other 2.621 ms | 192.44 W, 1.9017 J/token
+[int4] ctx 512: 10.135 ms/token = 98.7 tok/s | weights 8.37 GB -> 826 GB/s (66.6% of B0) | gemv-only 7.261 ms, other 2.874 ms | 282.61 W, 2.8642 J/token
+[int4] ctx 2048: 10.647 ms/token = 93.9 tok/s | weights 8.37 GB -> 786 GB/s (63.4% of B0) | gemv-only 7.261 ms, other 3.386 ms | 280.1 W, 2.9822 J/token
+[int4] ctx 4096: 11.502 ms/token = 86.9 tok/s | weights 8.37 GB -> 728 GB/s (58.7% of B0) | gemv-only 7.261 ms, other 4.241 ms | 291.89 W, 3.3572 J/token
+INFO 12-03 17:13:27 [__init__.py:216] Automatically detected platform cuda.
+[scaledmm_fp8] checks OK  {"op_checks": [{"op": "qkv", "N": 7168, "K": 5120, "rel_err": 0.002860777312889695, "ok": true}, {"op": "o", "N": 5120, "K": 5120, "rel_err": 0.0029592469800263643, "ok": true}, {"op": "gu", "N": 27648, "K": 5120, "rel_err": 0.002473345259204507, "ok": true}, {"op": "d", "N": 5120, "K": 13824, "rel_err": 0.0026876803021878004, "ok": true}], "e2e_check": {"top1_agree": 0.9583333134651184, "max_rel_logit_err": 0.08030302822589874, "vs": "torch", "ok": true, "informational": true}}
+[scaledmm_fp8] ctx 128: 18.005 ms/token = 55.5 tok/s | weights 14.77 GB -> 820 GB/s (66.1% of B0) | gemv-only 15.719 ms, other 2.286 ms | 218.67 W, 3.9371 J/token
+[scaledmm_fp8] ctx 512: 18.238 ms/token = 54.8 tok/s | weights 14.77 GB -> 810 GB/s (65.3% of B0) | gemv-only 15.719 ms, other 2.518 ms | 266.54 W, 4.8611 J/token
+[scaledmm_fp8] ctx 2048: 18.827 ms/token = 53.1 tok/s | weights 14.77 GB -> 784 GB/s (63.2% of B0) | gemv-only 15.719 ms, other 3.107 ms | 261.97 W, 4.9321 J/token
+[scaledmm_fp8] ctx 4096: 19.646 ms/token = 50.9 tok/s | weights 14.77 GB -> 752 GB/s (60.6% of B0) | gemv-only 15.719 ms, other 3.927 ms | 255.71 W, 5.0239 J/token
+[marlin_int4] checks OK  {"op_checks": [{"op": "qkv", "N": 7168, "K": 5120, "rel_err": 0.0029870884027332067, "ok": true}, {"op": "o", "N": 5120, "K": 5120, "rel_err": 0.003151104785501957, "ok": true}, {"op": "gu", "N": 27648, "K": 5120, "rel_err": 0.0026831047143787146, "ok": true}, {"op": "d", "N": 5120, "K": 13824, "rel_err": 0.0031873409170657396, "ok": true}], "e2e_check": {"top1_agree": 0.9166666865348816, "max_rel_logit_err": 1.0696970224380493, "vs": "torch", "ok": true, "informational": true}}
+[marlin_int4] ctx 128: 10.524 ms/token = 95.0 tok/s | weights 8.37 GB -> 795 GB/s (64.1% of B0) | gemv-only 7.773 ms, other 2.751 ms | 192.29 W, 2.0237 J/token
+[marlin_int4] ctx 512: 10.780 ms/token = 92.8 tok/s | weights 8.37 GB -> 776 GB/s (62.6% of B0) | gemv-only 7.773 ms, other 3.008 ms | 272.31 W, 2.9356 J/token
+[marlin_int4] ctx 2048: 11.331 ms/token = 88.3 tok/s | weights 8.37 GB -> 739 GB/s (59.6% of B0) | gemv-only 7.773 ms, other 3.558 ms | 267.53 W, 3.0312 J/token
+[marlin_int4] ctx 4096: 12.214 ms/token = 81.9 tok/s | weights 8.37 GB -> 685 GB/s (55.2% of B0) | gemv-only 7.773 ms, other 4.442 ms | 282.6 W, 3.4518 J/token
+[tinygemm_int4] checks OK  {"op_checks": [{"op": "qkv", "N": 7168, "K": 5120, "rel_err": 0.0034660976380109787, "ok": true}, {"op": "o", "N": 5120, "K": 5120, "rel_err": 0.0023710348177701235, "ok": true}, {"op": "gu", "N": 27648, "K": 5120, "rel_err": 0.0028058458119630814, "ok": true}, {"op": "d", "N": 5120, "K": 13824, "rel_err": 0.00269247405230999, "ok": true}], "e2e_check": {"top1_agree": 0.7916666865348816, "max_rel_logit_err": 0.7903172373771667, "vs": "torch", "ok": true, "informational": true}}
+[tinygemm_int4] ctx 128: 10.628 ms/token = 94.1 tok/s | weights 8.58 GB -> 807 GB/s (65.1% of B0) | gemv-only 8.127 ms, other 2.501 ms | 187.23 W, 1.9899 J/token
+[tinygemm_int4] ctx 512: 10.882 ms/token = 91.9 tok/s | weights 8.58 GB -> 788 GB/s (63.5% of B0) | gemv-only 8.127 ms, other 2.755 ms | 283.86 W, 3.0889 J/token
+[tinygemm_int4] ctx 2048: 11.411 ms/token = 87.6 tok/s | weights 8.58 GB -> 752 GB/s (60.6% of B0) | gemv-only 8.127 ms, other 3.285 ms | 284.78 W, 3.2496 J/token
+[tinygemm_int4] ctx 4096: 12.273 ms/token = 81.5 tok/s | weights 8.58 GB -> 699 GB/s (56.3% of B0) | gemv-only 8.127 ms, other 4.146 ms | 285.71 W, 3.5065 J/token
+
+summary (ms/token, tokens/s, speedup over the cuBLAS loop, J/token):
+  torch          ctx   128   26.664 ms     37.5 tok/s  x1.000  6.5378 J/token
+  torch          ctx   512   27.102 ms     36.9 tok/s  x1.000  7.941 J/token
+  torch          ctx  2048   27.678 ms     36.1 tok/s  x1.000  8.3064 J/token
+  torch          ctx  4096   28.573 ms     35.0 tok/s  x1.000  8.3859 J/token
+  torch_pad2     ctx   128   27.851 ms     35.9 tok/s  x0.957  6.5301 J/token
+  torch_pad2     ctx   512   28.123 ms     35.6 tok/s  x0.964  7.7265 J/token
+  torch_pad2     ctx  2048   28.664 ms     34.9 tok/s  x0.966  8.0887 J/token
+  torch_pad2     ctx  4096   29.538 ms     33.9 tok/s  x0.967  8.2039 J/token
+  bf16           ctx   128   25.544 ms     39.1 tok/s  x1.044  6.0717 J/token
+  bf16           ctx   512   25.811 ms     38.7 tok/s  x1.050  6.867 J/token
+  bf16           ctx  2048   26.343 ms     38.0 tok/s  x1.051  7.0707 J/token
+  bf16           ctx  4096   27.195 ms     36.8 tok/s  x1.051  7.3413 J/token
+  fq_fp8         ERROR OutOfMemoryError: CUDA out of memory. Tried to allocate 540.00 MiB. GPU 0 has a total capacity of 47.27 GiB of which 539.81 MiB is free. Including non-PyTorch memory, this process has 46.73 GiB memory in use. Of the allocated memory 45.30 GiB is allocated by PyTorch, with 11.88 MiB allocated in private pools (e.g., C
+  fp8            ctx   128   14.880 ms     67.2 tok/s  x1.792  3.6554 J/token
+  fp8            ctx   512   15.243 ms     65.6 tok/s  x1.778  4.3867 J/token
+  fp8            ctx  2048   15.758 ms     63.5 tok/s  x1.756  4.4923 J/token
+  fp8            ctx  4096   16.611 ms     60.2 tok/s  x1.720  4.7598 J/token
+  fq_int4        ERROR OutOfMemoryError: CUDA out of memory. Tried to allocate 540.00 MiB. GPU 0 has a total capacity of 47.27 GiB of which 99.81 MiB is free. Including non-PyTorch memory, this process has 47.16 GiB memory in use. Of the allocated memory 45.70 GiB is allocated by PyTorch, with 11.88 MiB allocated in private pools (e.g., CU
+  int4           ctx   128    9.882 ms    101.2 tok/s  x2.698  1.9017 J/token
+  int4           ctx   512   10.135 ms     98.7 tok/s  x2.674  2.8642 J/token
+  int4           ctx  2048   10.647 ms     93.9 tok/s  x2.600  2.9822 J/token
+  int4           ctx  4096   11.502 ms     86.9 tok/s  x2.484  3.3572 J/token
+  scaledmm_fp8   ctx   128   18.005 ms     55.5 tok/s  x1.481  3.9371 J/token
+  scaledmm_fp8   ctx   512   18.238 ms     54.8 tok/s  x1.486  4.8611 J/token
+  scaledmm_fp8   ctx  2048   18.827 ms     53.1 tok/s  x1.470  4.9321 J/token
+  scaledmm_fp8   ctx  4096   19.646 ms     50.9 tok/s  x1.454  5.0239 J/token
+  marlin_int4    ctx   128   10.524 ms     95.0 tok/s  x2.534  2.0237 J/token
+  marlin_int4    ctx   512   10.780 ms     92.8 tok/s  x2.514  2.9356 J/token
+  marlin_int4    ctx  2048   11.331 ms     88.3 tok/s  x2.443  3.0312 J/token
+  marlin_int4    ctx  4096   12.214 ms     81.9 tok/s  x2.339  3.4518 J/token
+  tinygemm_int4  ctx   128   10.628 ms     94.1 tok/s  x2.509  1.9899 J/token
+  tinygemm_int4  ctx   512   10.882 ms     91.9 tok/s  x2.491  3.0889 J/token
+  tinygemm_int4  ctx  2048   11.411 ms     87.6 tok/s  x2.426  3.2496 J/token
+  tinygemm_int4  ctx  4096   12.273 ms     81.5 tok/s  x2.328  3.5065 J/token
+DONE /data/cs3406/team18/rtx_last/sizes/e5_qwen14b.try1.json

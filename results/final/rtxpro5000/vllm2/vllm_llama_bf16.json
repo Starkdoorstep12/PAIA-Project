@@ -1,0 +1,43 @@
+{
+ "model": "/data/cs3406/team18/.cache/huggingface/hub/models--meta-llama--Llama-3.1-8B/snapshots/d04e592bb4f6aa9cfee91e2e20afa771667e1d4b",
+ "quant": "none",
+ "engine": "vllm 0.11.0",
+ "ctx": 128,
+ "gen": 128,
+ "util": 0.6,
+ "no_inductor": true,
+ "max_batched": 2048,
+ "device": "NVIDIA RTX PRO 5000 Blackwell",
+ "date": "2026-12-03 17:16:06",
+ "ms_per_token": 13.8369,
+ "tokens_per_s": 72.27,
+ "ms_per_token_all_reps": [
+  13.7781,
+  13.7926,
+  13.8369,
+  13.8511,
+  13.8389
+ ],
+ "runs": [
+  {
+   "prefill_plus_1_s": 0.0161,
+   "gen_s": 1.7659
+  },
+  {
+   "prefill_plus_1_s": 0.0162,
+   "gen_s": 1.7679
+  },
+  {
+   "prefill_plus_1_s": 0.0162,
+   "gen_s": 1.7735
+  },
+  {
+   "prefill_plus_1_s": 0.0162,
+   "gen_s": 1.7753
+  },
+  {
+   "prefill_plus_1_s": 0.0163,
+   "gen_s": 1.7738
+  }
+ ]
+}

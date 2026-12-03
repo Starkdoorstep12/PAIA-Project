@@ -1,0 +1,25 @@
+nohup: ignoring input
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 4027.59it/s]
+/home/vedant-tejas/paia/.venv-vllm/lib/python3.12/site-packages/torch/cuda/__init__.py:283: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  warnings.warn(
+Using the latest cached version of the dataset since Salesforce/wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /home/vedant-tejas/.cache/huggingface/datasets/Salesforce___wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Thu Nov 26 17:23:42 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+E5 Qwen/Qwen2.5-7B on NVIDIA GB10  ctx 512  cache 576  steps 16 x 1  quant_lm_head=False
+[torch] checks FAIL  {"op_checks": [], "e2e_check": {"top1_agree": 0.8958333134651184, "max_rel_logit_err": 0.6034849286079407, "vs": "hf", "ok": false}}
+[torch] ctx 512: 76.379 ms/token = 13.1 tok/s | weights 14.14 GB -> 185 GB/s (72.3% of B0) | gemv-only 73.836 ms, other 2.543 ms
+[bf16] checks OK  {"op_checks": [{"op": "qkv", "N": 4608, "K": 3584, "rel_err": 0.00208451715297997, "ok": true}, {"op": "o", "N": 3584, "K": 3584, "rel_err": 0.0025019824970513582, "ok": true}, {"op": "gu", "N": 37888, "K": 3584, "rel_err": 0.0029830795247107744, "ok": true}, {"op": "d", "N": 3584, "K": 18944, "rel_err": 0.002116831950843334, "ok": true}, {"op": "head", "N": 152064, "K": 3584, "rel_err": 0.002286390168592334, "ok": true}], "e2e_check": {"top1_agree": 0.9375, "max_rel_logit_err": 0.14908257126808167, "vs": "torch", "ok": true}}
+[bf16] ctx 512: 61.877 ms/token = 16.2 tok/s | weights 14.14 GB -> 229 GB/s (89.3% of B0) | gemv-only 59.063 ms, other 2.814 ms
+[fq_fp8] checks OK  {"op_checks": []}
+[fp8] checks FAIL  {"op_checks": [{"op": "qkv", "N": 4608, "K": 3584, "rel_err": 0.001985748065635562, "ok": true}, {"op": "o", "N": 3584, "K": 3584, "rel_err": 0.002378812525421381, "ok": true}, {"op": "gu", "N": 37888, "K": 3584, "rel_err": 0.0026330002583563328, "ok": true}, {"op": "d", "N": 3584, "K": 18944, "rel_err": 0.0025556061882525682, "ok": true}, {"op": "head", "N": 152064, "K": 3584, "rel_err": 0.0019996846094727516, "ok": true}], "e2e_check": {"top1_agree": 0.9375, "max_rel_logit_err": 0.9098712205886841, "vs": "fq_fp8", "ok": false}}
+[fp8] ctx 512: 34.875 ms/token = 28.7 tok/s | weights 7.62 GB -> 219 GB/s (85.4% of B0) | gemv-only 32.258 ms, other 2.617 ms
+
+summary (ms/token, tokens/s, speedup over the cuBLAS loop, J/token):
+  torch          ctx   512   76.379 ms     13.1 tok/s  x1.000  
+  bf16           ctx   512   61.877 ms     16.2 tok/s  x1.234  
+  fp8            ctx   512   34.875 ms     28.7 tok/s  x2.190  
+DONE /home/vedant-tejas/final_dgxspark_gb10/qwen_fp8check_n96.json

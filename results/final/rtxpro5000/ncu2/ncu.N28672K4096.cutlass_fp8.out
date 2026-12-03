@@ -1,0 +1,2 @@
+INFO 12-03 18:13:45 [__init__.py:216] Automatically detected platform cuda.
+probe cutlass_fp8 28672x4096 done, weight bytes 117555200

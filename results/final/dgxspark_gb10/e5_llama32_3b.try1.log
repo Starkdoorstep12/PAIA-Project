@@ -1,0 +1,89 @@
+Loading weights:   0%|          | 0/254 [00:00<?, ?it/s]Loading weights:  84%|████████▍ | 214/254 [00:00<00:00, 2104.45it/s]Loading weights: 100%|██████████| 254/254 [00:00<00:00, 2394.96it/s]
+/home/vedant-tejas/paia/.venv-vllm/lib/python3.12/site-packages/torch/cuda/__init__.py:283: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  warnings.warn(
+Using the latest cached version of the dataset since Salesforce/wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /home/vedant-tejas/.cache/huggingface/datasets/Salesforce___wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Thu Nov 26 17:23:42 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (289077 > 131072). Running this sequence through the model will result in indexing errors
+E5 meta-llama/Llama-3.2-3B on NVIDIA GB10  ctx 128  cache 4224  steps 64 x 5  quant_lm_head=False
+[torch] checks OK  {"op_checks": [], "e2e_check": {"top1_agree": 1.0, "max_rel_logit_err": 0.012500000186264515, "vs": "hf", "ok": true}}
+[torch] ctx 128: 36.437 ms/token = 27.4 tok/s | weights 6.43 GB -> 176 GB/s (68.9% of B0) | gemv-only 34.637 ms, other 1.800 ms | 27.88 W, 1.0159 J/token
+[torch] ctx 512: 37.351 ms/token = 26.8 tok/s | weights 6.43 GB -> 172 GB/s (67.2% of B0) | gemv-only 34.637 ms, other 2.714 ms | 27.78 W, 1.0378 J/token
+[torch] ctx 2048: 38.215 ms/token = 26.2 tok/s | weights 6.43 GB -> 168 GB/s (65.7% of B0) | gemv-only 34.637 ms, other 3.578 ms | 27.88 W, 1.0654 J/token
+[torch] ctx 4096: 39.465 ms/token = 25.3 tok/s | weights 6.43 GB -> 163 GB/s (63.6% of B0) | gemv-only 34.637 ms, other 4.828 ms | 27.99 W, 1.1047 J/token
+[torch_pad2] checks OK  {"op_checks": [], "e2e_check": {"top1_agree": 0.9583333134651184, "max_rel_logit_err": 0.016574585810303688, "vs": "torch", "ok": true}}
+[torch_pad2] ctx 128: 29.385 ms/token = 34.0 tok/s | weights 6.43 GB -> 219 GB/s (85.4% of B0) | gemv-only 27.003 ms, other 2.382 ms | 21.33 W, 0.6268 J/token
+[torch_pad2] ctx 512: 29.692 ms/token = 33.7 tok/s | weights 6.43 GB -> 216 GB/s (84.6% of B0) | gemv-only 27.003 ms, other 2.689 ms | 22.12 W, 0.6568 J/token
+[torch_pad2] ctx 2048: 30.550 ms/token = 32.7 tok/s | weights 6.43 GB -> 210 GB/s (82.2% of B0) | gemv-only 27.003 ms, other 3.547 ms | 22.3 W, 0.6813 J/token
+[torch_pad2] ctx 4096: 31.847 ms/token = 31.4 tok/s | weights 6.43 GB -> 202 GB/s (78.8% of B0) | gemv-only 27.003 ms, other 4.844 ms | 22.42 W, 0.7141 J/token
+[bf16] checks OK  {"op_checks": [{"op": "qkv", "N": 5120, "K": 3072, "rel_err": 0.0024781827814877033, "ok": true}, {"op": "o", "N": 3072, "K": 3072, "rel_err": 0.0022815840784460306, "ok": true}, {"op": "gu", "N": 16384, "K": 3072, "rel_err": 0.003087477758526802, "ok": true}, {"op": "d", "N": 3072, "K": 8192, "rel_err": 0.002297555562108755, "ok": true}, {"op": "head", "N": 128256, "K": 3072, "rel_err": 0.0024706164840608835, "ok": true}], "e2e_check": {"top1_agree": 1.0, "max_rel_logit_err": 0.013636363670229912, "vs": "torch", "ok": true}}
+[bf16] ctx 128: 27.650 ms/token = 36.2 tok/s | weights 6.43 GB -> 232 GB/s (90.8% of B0) | gemv-only 25.270 ms, other 2.380 ms | 19.14 W, 0.5291 J/token
+[bf16] ctx 512: 27.986 ms/token = 35.7 tok/s | weights 6.43 GB -> 230 GB/s (89.7% of B0) | gemv-only 25.270 ms, other 2.717 ms | 20.09 W, 0.5621 J/token
+[bf16] ctx 2048: 28.875 ms/token = 34.6 tok/s | weights 6.43 GB -> 223 GB/s (87.0% of B0) | gemv-only 25.270 ms, other 3.606 ms | 20.43 W, 0.5901 J/token
+[bf16] ctx 4096: 30.152 ms/token = 33.2 tok/s | weights 6.43 GB -> 213 GB/s (83.3% of B0) | gemv-only 25.270 ms, other 4.883 ms | 20.86 W, 0.6289 J/token
+[fq_fp8] checks OK  {"op_checks": []}
+[fp8] checks OK  {"op_checks": [{"op": "qkv", "N": 5120, "K": 3072, "rel_err": 0.0023687733337283134, "ok": true}, {"op": "o", "N": 3072, "K": 3072, "rel_err": 0.00254393694922328, "ok": true}, {"op": "gu", "N": 16384, "K": 3072, "rel_err": 0.0033022647257894278, "ok": true}, {"op": "d", "N": 3072, "K": 8192, "rel_err": 0.002258124528452754, "ok": true}, {"op": "head", "N": 128256, "K": 3072, "rel_err": 0.002593747805804014, "ok": true}], "e2e_check": {"top1_agree": 0.9583333134651184, "max_rel_logit_err": 0.015391791239380836, "vs": "fq_fp8", "ok": true}}
+[fp8] ctx 128: 17.156 ms/token = 58.3 tok/s | weights 3.61 GB -> 210 GB/s (82.2% of B0) | gemv-only 14.844 ms, other 2.311 ms | 22.16 W, 0.3801 J/token
+[fp8] ctx 512: 17.447 ms/token = 57.3 tok/s | weights 3.61 GB -> 207 GB/s (80.9% of B0) | gemv-only 14.844 ms, other 2.602 ms | 24.07 W, 0.4199 J/token
+[fp8] ctx 2048: 18.300 ms/token = 54.6 tok/s | weights 3.61 GB -> 197 GB/s (77.1% of B0) | gemv-only 14.844 ms, other 3.456 ms | 25.41 W, 0.4649 J/token
+[fp8] ctx 4096: 22.984 ms/token = 43.5 tok/s | weights 3.61 GB -> 157 GB/s (61.4% of B0) | gemv-only 14.844 ms, other 8.140 ms | 26.79 W, 0.6157 J/token
+[fq_int4] checks OK  {"op_checks": []}
+[int4] checks OK  {"op_checks": [{"op": "qkv", "N": 5120, "K": 3072, "rel_err": 0.0018960960442200303, "ok": true}, {"op": "o", "N": 3072, "K": 3072, "rel_err": 0.003253206377848983, "ok": true}, {"op": "gu", "N": 16384, "K": 3072, "rel_err": 0.002717216033488512, "ok": true}, {"op": "d", "N": 3072, "K": 8192, "rel_err": 0.0019900130573660135, "ok": true}, {"op": "head", "N": 128256, "K": 3072, "rel_err": 0.002307684626430273, "ok": true}], "e2e_check": {"top1_agree": 1.0, "max_rel_logit_err": 0.021291209384799004, "vs": "fq_int4", "ok": true}}
+[int4] ctx 128: 21.044 ms/token = 47.5 tok/s | weights 2.24 GB -> 107 GB/s (41.6% of B0) | gemv-only 15.564 ms, other 5.481 ms | 28.8 W, 0.606 J/token
+[int4] ctx 512: 21.795 ms/token = 45.9 tok/s | weights 2.24 GB -> 103 GB/s (40.2% of B0) | gemv-only 15.564 ms, other 6.231 ms | 29.22 W, 0.6369 J/token
+[int4] ctx 2048: 12.639 ms/token = 79.1 tok/s | weights 2.24 GB -> 177 GB/s (69.3% of B0) | gemv-only 15.564 ms, other -2.924 ms | 27.59 W, 0.3487 J/token
+[int4] ctx 4096: 25.864 ms/token = 38.7 tok/s | weights 2.24 GB -> 87 GB/s (33.9% of B0) | gemv-only 15.564 ms, other 10.300 ms | 28.76 W, 0.7439 J/token
+INFO 12-03 14:24:40 [__init__.py:216] Automatically detected platform cuda.
+[scaledmm_fp8] checks OK  {"op_checks": [{"op": "qkv", "N": 5120, "K": 3072, "rel_err": 0.0019431526307016611, "ok": true}, {"op": "o", "N": 3072, "K": 3072, "rel_err": 0.0023927760776132345, "ok": true}, {"op": "gu", "N": 16384, "K": 3072, "rel_err": 0.0033026200253516436, "ok": true}, {"op": "d", "N": 3072, "K": 8192, "rel_err": 0.0019300871063023806, "ok": true}], "e2e_check": {"top1_agree": 0.8333333134651184, "max_rel_logit_err": 0.09556284546852112, "vs": "torch", "ok": true, "informational": true}}
+[scaledmm_fp8] ctx 128: 22.669 ms/token = 44.1 tok/s | weights 3.61 GB -> 159 GB/s (62.2% of B0) | gemv-only 20.801 ms, other 1.868 ms | 23.23 W, 0.5267 J/token
+[scaledmm_fp8] ctx 512: 43.183 ms/token = 23.2 tok/s | weights 3.61 GB -> 84 GB/s (32.6% of B0) | gemv-only 20.801 ms, other 22.382 ms | 25.82 W, 1.1148 J/token
+[scaledmm_fp8] ctx 2048: 44.811 ms/token = 22.3 tok/s | weights 3.61 GB -> 80 GB/s (31.5% of B0) | gemv-only 20.801 ms, other 24.010 ms | 26.72 W, 1.1972 J/token
+[scaledmm_fp8] ctx 4096: 25.129 ms/token = 39.8 tok/s | weights 3.61 GB -> 144 GB/s (56.1% of B0) | gemv-only 20.801 ms, other 4.328 ms | 25.95 W, 0.652 J/token
+[marlin_int4] checks OK  {"op_checks": [{"op": "qkv", "N": 5120, "K": 3072, "rel_err": 0.002599856583401561, "ok": true}, {"op": "o", "N": 3072, "K": 3072, "rel_err": 0.002538262400776148, "ok": true}, {"op": "gu", "N": 16384, "K": 3072, "rel_err": 0.0029488136060535908, "ok": true}, {"op": "d", "N": 3072, "K": 8192, "rel_err": 0.003999876324087381, "ok": true}], "e2e_check": {"top1_agree": 0.875, "max_rel_logit_err": 0.42817679047584534, "vs": "torch", "ok": true, "informational": true}}
+[marlin_int4] ctx 128: 13.459 ms/token = 74.3 tok/s | weights 2.24 GB -> 167 GB/s (65.1% of B0) | gemv-only 11.318 ms, other 2.141 ms | 23.17 W, 0.3119 J/token
+[marlin_int4] ctx 512: 14.006 ms/token = 71.4 tok/s | weights 2.24 GB -> 160 GB/s (62.5% of B0) | gemv-only 11.318 ms, other 2.688 ms | 25.3 W, 0.3544 J/token
+[marlin_int4] ctx 2048: 14.538 ms/token = 68.8 tok/s | weights 2.24 GB -> 154 GB/s (60.2% of B0) | gemv-only 11.318 ms, other 3.220 ms | 25.33 W, 0.3682 J/token
+[marlin_int4] ctx 4096: 15.763 ms/token = 63.4 tok/s | weights 2.24 GB -> 142 GB/s (55.6% of B0) | gemv-only 11.318 ms, other 4.445 ms | 25.58 W, 0.4033 J/token
+[tinygemm_int4] checks OK  {"op_checks": [{"op": "qkv", "N": 5120, "K": 3072, "rel_err": 0.0032670400105416775, "ok": true}, {"op": "o", "N": 3072, "K": 3072, "rel_err": 0.00294973305426538, "ok": true}, {"op": "gu", "N": 16384, "K": 3072, "rel_err": 0.002715497277677059, "ok": true}, {"op": "d", "N": 3072, "K": 8192, "rel_err": 0.002803520066663623, "ok": true}], "e2e_check": {"top1_agree": 0.75, "max_rel_logit_err": 0.2917817533016205, "vs": "torch", "ok": true, "informational": true}}
+[tinygemm_int4] ctx 128: 13.383 ms/token = 74.7 tok/s | weights 2.29 GB -> 171 GB/s (66.7% of B0) | gemv-only 11.060 ms, other 2.323 ms | 26.58 W, 0.3558 J/token
+[tinygemm_int4] ctx 512: 13.678 ms/token = 73.1 tok/s | weights 2.29 GB -> 167 GB/s (65.3% of B0) | gemv-only 11.060 ms, other 2.618 ms | 29.69 W, 0.4061 J/token
+[tinygemm_int4] ctx 2048: 27.546 ms/token = 36.3 tok/s | weights 2.29 GB -> 83 GB/s (32.4% of B0) | gemv-only 11.060 ms, other 16.486 ms | 29.82 W, 0.8214 J/token
+[tinygemm_int4] ctx 4096: 29.319 ms/token = 34.1 tok/s | weights 2.29 GB -> 78 GB/s (30.5% of B0) | gemv-only 11.060 ms, other 18.259 ms | 30.06 W, 0.8812 J/token
+
+summary (ms/token, tokens/s, speedup over the cuBLAS loop, J/token):
+  torch          ctx   128   36.437 ms     27.4 tok/s  x1.000  1.0159 J/token
+  torch          ctx   512   37.351 ms     26.8 tok/s  x1.000  1.0378 J/token
+  torch          ctx  2048   38.215 ms     26.2 tok/s  x1.000  1.0654 J/token
+  torch          ctx  4096   39.465 ms     25.3 tok/s  x1.000  1.1047 J/token
+  torch_pad2     ctx   128   29.385 ms     34.0 tok/s  x1.240  0.6268 J/token
+  torch_pad2     ctx   512   29.692 ms     33.7 tok/s  x1.258  0.6568 J/token
+  torch_pad2     ctx  2048   30.550 ms     32.7 tok/s  x1.251  0.6813 J/token
+  torch_pad2     ctx  4096   31.847 ms     31.4 tok/s  x1.239  0.7141 J/token
+  bf16           ctx   128   27.650 ms     36.2 tok/s  x1.318  0.5291 J/token
+  bf16           ctx   512   27.986 ms     35.7 tok/s  x1.335  0.5621 J/token
+  bf16           ctx  2048   28.875 ms     34.6 tok/s  x1.323  0.5901 J/token
+  bf16           ctx  4096   30.152 ms     33.2 tok/s  x1.309  0.6289 J/token
+  fp8            ctx   128   17.156 ms     58.3 tok/s  x2.124  0.3801 J/token
+  fp8            ctx   512   17.447 ms     57.3 tok/s  x2.141  0.4199 J/token
+  fp8            ctx  2048   18.300 ms     54.6 tok/s  x2.088  0.4649 J/token
+  fp8            ctx  4096   22.984 ms     43.5 tok/s  x1.717  0.6157 J/token
+  int4           ctx   128   21.044 ms     47.5 tok/s  x1.731  0.606 J/token
+  int4           ctx   512   21.795 ms     45.9 tok/s  x1.714  0.6369 J/token
+  int4           ctx  2048   12.639 ms     79.1 tok/s  x3.024  0.3487 J/token
+  int4           ctx  4096   25.864 ms     38.7 tok/s  x1.526  0.7439 J/token
+  scaledmm_fp8   ctx   128   22.669 ms     44.1 tok/s  x1.607  0.5267 J/token
+  scaledmm_fp8   ctx   512   43.183 ms     23.2 tok/s  x0.865  1.1148 J/token
+  scaledmm_fp8   ctx  2048   44.811 ms     22.3 tok/s  x0.853  1.1972 J/token
+  scaledmm_fp8   ctx  4096   25.129 ms     39.8 tok/s  x1.570  0.652 J/token
+  marlin_int4    ctx   128   13.459 ms     74.3 tok/s  x2.707  0.3119 J/token
+  marlin_int4    ctx   512   14.006 ms     71.4 tok/s  x2.667  0.3544 J/token
+  marlin_int4    ctx  2048   14.538 ms     68.8 tok/s  x2.629  0.3682 J/token
+  marlin_int4    ctx  4096   15.763 ms     63.4 tok/s  x2.504  0.4033 J/token
+  tinygemm_int4  ctx   128   13.383 ms     74.7 tok/s  x2.723  0.3558 J/token
+  tinygemm_int4  ctx   512   13.678 ms     73.1 tok/s  x2.731  0.4061 J/token
+  tinygemm_int4  ctx  2048   27.546 ms     36.3 tok/s  x1.387  0.8214 J/token
+  tinygemm_int4  ctx  4096   29.319 ms     34.1 tok/s  x1.346  0.8812 J/token
+DONE /home/vedant-tejas/final_dgxspark_gb10/e5_llama32_3b.try1.json

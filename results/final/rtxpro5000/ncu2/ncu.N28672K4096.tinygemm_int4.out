@@ -1,0 +1,1 @@
+probe tinygemm_int4 28672x4096 done, weight bytes 62390272

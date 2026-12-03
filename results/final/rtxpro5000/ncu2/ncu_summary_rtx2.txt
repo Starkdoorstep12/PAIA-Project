@@ -1,0 +1,26 @@
+
+--- Nsight Compute, RTX PRO 5000, cold weights, GEMV 28672x4096, per call (DRAM bytes; L2 sectors x 32 B; B0 1240.3 GB/s; ncu time is informational)
+  kind           kernel                             dram rd MB dram wr MB  L2 rd MB weights MB  rd/wt       us    GB/s    %B0
+  bf16           void gemv_bf16_kernel<4, 8, 8, 1,       234.9       3.15     236.0      234.9   1.00    195.0  1204.6   97.1
+  cutlass_fp8    void cutlass::device_kernel<cutlas      117.6       3.76     235.3      117.6   1.00    144.0   816.7   65.8
+  cutlass_fp8    void vllm::dynamic_per_token_scale        0.0       0.00       0.3      117.6   0.00      3.1    12.3    1.0
+  fp8            void gemv_fp8_kernel<2, 2, 4, 1>(c      117.6       3.46     118.6      117.6   1.00     99.5  1182.0   95.3
+  int4           void gemv_int4_kernel<4, 2, 4, 1>(       60.6       0.00      61.9       60.6   1.00     52.7  1150.4   92.8
+  marlin_int4    void Marlin<__nv_bfloat16, 1125899       60.6       0.00      63.1       60.6   1.00     54.9  1102.9   88.9
+  scaledmm_fp8   sm89_xmma_gemm_e4m3bf16_e4m3f32_f3      117.5       3.53     178.2      117.4   1.00    101.8  1153.5   93.0
+  scaledmm_fp8   void vllm::segmented_max_reduction        0.0       0.00       0.1      117.4   0.00      7.9     1.7    0.1
+  tinygemm_int4  void tinygemm_m16n8k16_chunk_kerne       62.4       0.00      65.4       62.4   1.00     54.1  1154.5   93.1
+  torch          enable_if<!T7, void>::type kernel<      234.9       3.39     236.1      234.9   1.00    197.4  1190.1   95.9
+
+--- Nsight Compute, RTX PRO 5000, cold weights, GEMV 4096x14336, per call (DRAM bytes; L2 sectors x 32 B; B0 1240.3 GB/s; ncu time is informational)
+  kind           kernel                             dram rd MB dram wr MB  L2 rd MB weights MB  rd/wt       us    GB/s    %B0
+  bf16           void gemv_bf16_kernel<1, 8, 4, 1,       117.5       3.00     124.0      117.4   1.00     99.1  1185.4   95.6
+  cutlass_fp8    void cutlass::device_kernel<cutlas       58.8       0.00     117.8       58.7   1.00     97.4   603.7   48.7
+  cutlass_fp8    void vllm::dynamic_per_token_scale        0.1       0.00       0.3       58.7   0.00      4.9    11.9    1.0
+  fp8            void gemv_fp8_kernel<2, 2, 4, 1>(c       58.8       0.00      62.0       58.7   1.00     52.1  1129.2   91.0
+  int4           void gemv_int4_kernel<4, 2, 4, 1>(       30.4       0.00      33.9       30.3   1.00     28.4  1070.5   86.3
+  marlin_int4    void Marlin<__nv_bfloat16, 1125899       30.3       0.00      32.0       30.3   1.00     30.9   982.8   79.2
+  scaledmm_fp8   sm89_xmma_gemm_e4m3bf16_e4m3f32_f3       58.8       0.00      90.9       58.7   1.00     56.7  1036.0   83.5
+  scaledmm_fp8   void vllm::segmented_max_reduction        0.0       0.00       0.1       58.7   0.00     22.2     1.5    0.1
+  tinygemm_int4  void tinygemm_m16n8k16_chunk_kerne       31.2       0.00      35.4       31.2   1.00     37.5   833.5   67.2
+  torch          enable_if<!T7, void>::type kernel<      117.5       3.14     121.0      117.4   1.00    104.3  1126.8   90.9

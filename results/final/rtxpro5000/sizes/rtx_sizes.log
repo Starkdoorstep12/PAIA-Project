@@ -1,0 +1,10 @@
+[16:13:32] waiting for rtx_last.sh and the downloads
+[16:17:24] waiting for rtx_last.sh and the downloads
+[16:30:14] waiting for rtx_last.sh and the downloads
+[16:51:17] waiting for rtx_last.sh and the downloads
+[17:01:10] waiting for rtx_last.sh
+[17:02:10] llama32_3b attempt 1: running; other GPU procs: 
+[17:05:11] llama32_3b OK on attempt 1
+[17:08:31] qwen14b attempt 1: running; other GPU procs: 
+[17:14:44] qwen14b OK on attempt 1
+[17:14:44] ALL DONE

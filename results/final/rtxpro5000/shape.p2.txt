@@ -1,0 +1,14 @@
+INFO 12-03 16:06:42 [__init__.py:216] Automatically detected platform cuda.
+--- per-shape M=1 GEMV, cold weights, CUDA graph over rotated copies (B0 1240.3 GB/s)
+  shape         N x K            torch            bf16    scaledmm_fp8             fp8     marlin_int4   tinygemm_int4            int4
+  qkv     6144x4096       43.6us   93%    42.3us   96%    30.8us   66%    22.2us   92%    14.8us   71%    12.9us   84%    11.8us   89%
+  o       4096x4096       29.9us   90%    29.5us   92%    24.2us   56%    15.4us   88%    11.5us   60%    10.3us   70%     8.4us   83%
+  gu     28672x4096      192.5us   98%   191.6us   99%   108.9us   87%    96.8us   98%    54.6us   89%    52.8us   95%    49.4us   99%
+  d       4096x14336     101.6us   93%    97.0us   98%    72.0us   66%    51.5us   92%    30.1us   81%    34.1us   74%    26.4us   93%
+  speed-up of ours over the library (library us / our us), per shape and summed over the four shapes (= one layer):
+  bf16  vs torch          qkv 1.03x  o 1.01x  gu 1.00x  d 1.05x   layer 1.02x
+  fp8   vs scaledmm_fp8   qkv 1.39x  o 1.57x  gu 1.13x  d 1.40x   layer 1.27x
+  int4  vs marlin_int4    qkv 1.25x  o 1.37x  gu 1.11x  d 1.14x   layer 1.16x
+  int4  vs tinygemm_int4  qkv 1.09x  o 1.22x  gu 1.07x  d 1.29x   layer 1.15x
+  layer sum (us): torch 368  bf16 361  scaledmm_fp8 236  fp8 186  marlin_int4 111  tinygemm_int4 110  int4 96
+DONE /data/cs3406/team18/rtx_last/shape.p2.json

@@ -1,0 +1,15 @@
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 21054.75it/s]
+E5 Qwen/Qwen2.5-7B on NVIDIA RTX PRO 5000 Blackwell  ctx 512  cache 576  steps 16 x 1  quant_lm_head=False
+[torch] checks OK  {"op_checks": [], "e2e_check": {"top1_agree": 0.9583333134651184, "max_rel_logit_err": 0.11313868314027786, "vs": "hf", "ok": true}}
+[torch] ctx 512: 14.272 ms/token = 70.1 tok/s | weights 14.14 GB -> 991 GB/s (79.9% of B0) | gemv-only 12.622 ms, other 1.651 ms
+[bf16] checks OK  {"op_checks": [{"op": "qkv", "N": 4608, "K": 3584, "rel_err": 0.0021115364506840706, "ok": true}, {"op": "o", "N": 3584, "K": 3584, "rel_err": 0.0021167006343603134, "ok": true}, {"op": "gu", "N": 37888, "K": 3584, "rel_err": 0.0025875065475702286, "ok": true}, {"op": "d", "N": 3584, "K": 18944, "rel_err": 0.002911390271037817, "ok": true}, {"op": "head", "N": 152064, "K": 3584, "rel_err": 0.002882786560803652, "ok": true}], "e2e_check": {"top1_agree": 0.9791666865348816, "max_rel_logit_err": 0.09595959633588791, "vs": "torch", "ok": true}}
+[bf16] ctx 512: 13.382 ms/token = 74.7 tok/s | weights 14.14 GB -> 1057 GB/s (85.2% of B0) | gemv-only 11.665 ms, other 1.716 ms
+[fq_fp8] checks OK  {"op_checks": []}
+[fp8] checks FAIL  {"op_checks": [{"op": "qkv", "N": 4608, "K": 3584, "rel_err": 0.0018180583138018847, "ok": true}, {"op": "o", "N": 3584, "K": 3584, "rel_err": 0.002359932754188776, "ok": true}, {"op": "gu", "N": 37888, "K": 3584, "rel_err": 0.0017558475956320763, "ok": true}, {"op": "d", "N": 3584, "K": 18944, "rel_err": 0.0024805553257465363, "ok": true}, {"op": "head", "N": 152064, "K": 3584, "rel_err": 0.003589405445381999, "ok": true}], "e2e_check": {"top1_agree": 0.9791666865348816, "max_rel_logit_err": 0.21232876181602478, "vs": "fq_fp8", "ok": false}}
+[fp8] ctx 512: 7.947 ms/token = 125.8 tok/s | weights 7.62 GB -> 959 GB/s (77.3% of B0) | gemv-only 6.337 ms, other 1.609 ms
+
+summary (ms/token, tokens/s, speedup over the cuBLAS loop, J/token):
+  torch          ctx   512   14.273 ms     70.1 tok/s  x1.000  
+  bf16           ctx   512   13.382 ms     74.7 tok/s  x1.067  
+  fp8            ctx   512    7.947 ms    125.8 tok/s  x1.796  
+DONE /data/cs3406/team18/rtx_last/qwen_fp8check.json

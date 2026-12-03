@@ -1,0 +1,17 @@
+[16:04:31] start; B0=1240.3 tag=rtxpro5000 deadline=1735
+[16:05:31] shape pass 1: start; other GPU procs: 
+[16:05:40] shape pass 1: rc=0 util_after=0%
+[16:06:40] shape pass 2: start; other GPU procs: 
+[16:06:49] shape pass 2: rc=0 util_after=0%
+[16:07:50] qwen fp8 check: start; other GPU procs: 
+[16:08:05] qwen fp8 check: rc=0 util_after=0%
+[16:08:05] vLLM: CPATH=/data/cs3406/team18/pyhdr/usr/include/python3.12
+[16:09:10] vllm llama_bf16: start; other GPU procs: 
+[16:09:13] vllm llama_bf16: rc=1 util_after=0%
+[16:10:14] vllm llama_fp8: start; other GPU procs: 
+[16:10:17] vllm llama_fp8: rc=1 util_after=0%
+[16:11:17] vllm qwen_bf16: start; other GPU procs: 
+[16:11:20] vllm qwen_bf16: rc=1 util_after=0%
+[16:12:21] vllm qwen_fp8: start; other GPU procs: 
+[16:12:24] vllm qwen_fp8: rc=1 util_after=0%
+[16:12:24] ALL DONE, results in /data/cs3406/team18/rtx_last

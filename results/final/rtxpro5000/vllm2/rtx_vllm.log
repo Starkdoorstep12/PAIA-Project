@@ -1,0 +1,20 @@
+[16:17:21] start; cache=/data/cs3406/team18/.cache/huggingface/hub
+[16:30:12] start; cache=/data/cs3406/team18/.cache/huggingface/hub
+[16:46:28] vllm llama_bf16: start (/data/cs3406/team18/.cache/huggingface/hub/models--meta-llama--Llama-3.1-8B/snapshots/d04e592bb4f6aa9cfee91e2e20afa771667e1d4b); other GPU procs: 2487747, 738 MiB 
+[16:47:24] vllm llama_bf16: rc=0 util_after=0%
+[16:48:25] vllm llama_fp8: start (/data/cs3406/team18/.cache/huggingface/hub/models--meta-llama--Llama-3.1-8B/snapshots/d04e592bb4f6aa9cfee91e2e20afa771667e1d4b); other GPU procs: 2487747, 738 MiB 
+[16:48:49] vllm llama_fp8: rc=0 util_after=0%
+[16:49:49] vllm qwen_bf16: start (/data/cs3406/team18/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B/snapshots/d149729398750b98c0af14eb82c78cfe92750796); other GPU procs: 2487747, 738 MiB 
+[16:50:15] vllm qwen_bf16: rc=0 util_after=0%
+[16:51:15] vllm qwen_fp8: start (/data/cs3406/team18/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B/snapshots/d149729398750b98c0af14eb82c78cfe92750796); other GPU procs: 2487747, 738 MiB 
+[16:51:19] start; cache=/data/cs3406/team18/.cache/huggingface/hub
+[17:01:12] start; cache=/data/cs3406/team18/.cache/huggingface/hub
+[17:15:53] vllm llama_bf16: start (/data/cs3406/team18/.cache/huggingface/hub/models--meta-llama--Llama-3.1-8B/snapshots/d04e592bb4f6aa9cfee91e2e20afa771667e1d4b); other GPU procs: 
+[17:16:19] vllm llama_bf16: rc=0 util_after=0%
+[17:17:19] vllm llama_fp8: start (/data/cs3406/team18/.cache/huggingface/hub/models--meta-llama--Llama-3.1-8B/snapshots/d04e592bb4f6aa9cfee91e2e20afa771667e1d4b); other GPU procs: 
+[17:17:44] vllm llama_fp8: rc=0 util_after=0%
+[17:18:44] vllm qwen_bf16: start (/data/cs3406/team18/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B/snapshots/d149729398750b98c0af14eb82c78cfe92750796); other GPU procs: 
+[17:19:09] vllm qwen_bf16: rc=0 util_after=0%
+[17:20:10] vllm qwen_fp8: start (/data/cs3406/team18/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B/snapshots/d149729398750b98c0af14eb82c78cfe92750796); other GPU procs: 
+[17:20:33] vllm qwen_fp8: rc=0 util_after=0%
+[17:20:33] ALL DONE

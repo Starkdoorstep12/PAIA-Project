@@ -1,0 +1,2 @@
+INFO 12-03 18:10:36 [__init__.py:216] Automatically detected platform cuda.
+probe scaledmm_fp8 28672x4096 done, weight bytes 117440516

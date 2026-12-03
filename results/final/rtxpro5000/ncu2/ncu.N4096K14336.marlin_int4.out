@@ -1,0 +1,2 @@
+INFO 12-03 18:15:52 [__init__.py:216] Automatically detected platform cuda.
+probe marlin_int4 4096x14336 done, weight bytes 30277632

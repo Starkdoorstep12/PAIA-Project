@@ -1,0 +1,7 @@
+/home/vedant-tejas/paia/.venv-vllm/lib/python3.12/site-packages/torch/cuda/__init__.py:283: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  warnings.warn(
+probe tinygemm_int4 28672x4096 done, weight bytes 62390272

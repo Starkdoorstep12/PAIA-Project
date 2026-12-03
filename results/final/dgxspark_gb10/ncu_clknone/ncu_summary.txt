@@ -1,0 +1,11 @@
+--- Nsight Compute, GB10, cold weights, Llama-3.1-8B gate+up 28672x4096, per call (sector counters x 32 B; B0 255.9 GB/s)
+  kind           kernel                              read MB  miss MB write MB weights MB read/wt       us    GB/s    %B0
+  bf16           void gemv_bf16_kernel<1, 8, 8, 1,     235.6    235.0     0.70      234.9    1.00    997.2   236.3   92.3
+  cutlass_fp8    no data (==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profili)
+  fp8            void gemv_fp8_kernel<1, 1, 8, 0>(c    118.1    117.6     0.66      117.6    1.00    550.7   214.5   83.8
+  int4           void gemv_int4_kernel<1, 4, 4, 1>(     61.2     60.6     0.82       60.6    1.01    322.7   189.7   74.1
+  marlin_int4    void Marlin<__nv_bfloat16, 1125899     62.7     60.8     0.28       60.6    1.04    302.1   207.7   81.2
+  scaledmm_fp8   sm89_xmma_gemm_e4m3bf16_e4m3f32_f3    119.5    117.5     0.10      117.4    1.02    615.8   194.0   75.8
+  scaledmm_fp8   void vllm::segmented_max_reduction      0.0      0.0     0.01      117.4    0.00     22.3     1.5    0.6
+  tinygemm_int4  void tinygemm_m16n8k16_chunk_kerne     64.9     62.4     0.16       62.4    1.04    341.0   190.4   74.4
+  torch          enable_if<!T7, void>::type kernel<    235.7    235.0     0.48      234.9    1.00   1107.2   212.9   83.2

@@ -1,0 +1,6 @@
+[12:44:41] start, waiting for an idle GPU
+[12:45:41] pass 1: GPU idle, running
+[12:46:01] pass 1: finished rc=0 util_after=0%
+[12:47:01] pass 2: GPU idle, running
+[12:47:21] pass 2: finished rc=0 util_after=1%
+[12:47:21] ALL DONE, tables in /home/vedant-tejas/final_dgxspark_gb10/shape/shape.p1.txt and shape.p2.txt

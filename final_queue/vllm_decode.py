@@ -46,6 +46,8 @@ def main():
     ap.add_argument("--model"); ap.add_argument("--out"); ap.add_argument("--quant", default="none", choices=["none", "fp8"])
     ap.add_argument("--ctx", type=int, default=512); ap.add_argument("--gen", type=int, default=128); ap.add_argument("--reps", type=int, default=5)
     ap.add_argument("--util", type=float, default=0.25); ap.add_argument("--max-len", type=int, default=4096)
+    ap.add_argument("--no-inductor", action="store_true")
+    ap.add_argument("--max-batched", type=int, default=0)
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
@@ -62,9 +64,12 @@ def main():
             _T.all_special_tokens_extended = property(lambda self: list(self.all_special_tokens))
     except Exception as e:
         print("tokenizer shim skipped:", e)
+    extra = {"compilation_config": {"use_inductor": False}} if a.no_inductor else {}
+    if a.max_batched > 0:
+        extra["max_num_batched_tokens"] = a.max_batched
     llm = LLM(model=a.model, dtype="bfloat16", quantization=None if a.quant == "none" else a.quant, max_model_len=a.max_len,
-              gpu_memory_utilization=a.util, enforce_eager=False, seed=0, skip_tokenizer_init=True)
-    res = {"model": a.model, "quant": a.quant, "engine": f"vllm {vllm.__version__}", "ctx": a.ctx, "gen": a.gen, "util": a.util,
+              gpu_memory_utilization=a.util, enforce_eager=False, seed=0, skip_tokenizer_init=True, **extra)
+    res = {"model": a.model, "quant": a.quant, "engine": f"vllm {vllm.__version__}", "ctx": a.ctx, "gen": a.gen, "util": a.util, "no_inductor": a.no_inductor, "max_batched": a.max_batched,
            "device": torch.cuda.get_device_name(0), "date": time.strftime("%Y-%m-%d %H:%M:%S")}
     res.update(measure(llm, SamplingParams, ids, a.gen, a.reps))
     json.dump(res, open(a.out, "w"), indent=1)

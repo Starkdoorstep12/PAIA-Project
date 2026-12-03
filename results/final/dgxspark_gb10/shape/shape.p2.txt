@@ -1,0 +1,20 @@
+/home/vedant-tejas/paia/.venv-vllm/lib/python3.12/site-packages/torch/cuda/__init__.py:283: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  warnings.warn(
+INFO 12-03 12:47:04 [__init__.py:216] Automatically detected platform cuda.
+--- per-shape M=1 GEMV, cold weights, CUDA graph over rotated copies (B0 255.9 GB/s)
+  shape         N x K            torch            bf16    scaledmm_fp8             fp8     marlin_int4   tinygemm_int4            int4
+  qkv     6144x4096      301.5us   65%   205.2us   96%   157.4us   62%    99.9us   99%    54.2us   94%    56.7us   92%    51.9us   98%
+  o       4096x4096      200.1us   66%   136.1us   96%   104.6us   63%    67.4us   97%    39.1us   86%    37.6us   93%    35.6us   95%
+  gu     28672x4096      943.8us   97%   948.6us   97%   627.6us   73%   472.0us   97%   254.8us   93%   255.7us   95%   229.4us  103%
+  d       4096x14336     500.2us   92%   489.5us   94%   326.3us   70%   247.9us   93%   130.1us   91%   136.0us   90%   123.6us   96%
+  speed-up of ours over the library (library us / our us), per shape and summed over the four shapes (= one layer):
+  bf16  vs torch          qkv 1.47x  o 1.47x  gu 0.99x  d 1.02x   layer 1.09x
+  fp8   vs scaledmm_fp8   qkv 1.58x  o 1.55x  gu 1.33x  d 1.32x   layer 1.37x
+  int4  vs marlin_int4    qkv 1.04x  o 1.10x  gu 1.11x  d 1.05x   layer 1.09x
+  int4  vs tinygemm_int4  qkv 1.09x  o 1.06x  gu 1.11x  d 1.10x   layer 1.10x
+  layer sum (us): torch 1946  bf16 1779  scaledmm_fp8 1216  fp8 887  marlin_int4 478  tinygemm_int4 486  int4 441
+DONE /home/vedant-tejas/final_dgxspark_gb10/shape/shape.p2.json

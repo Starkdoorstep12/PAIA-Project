@@ -1,0 +1,19 @@
+[12:26:51] start, waiting for an idle GPU
+[12:27:54] metrics: lts__t_sectors_aperture_sysmem_op_read.sum,lts__t_sectors_aperture_sysmem_op_write.sum,lts__t_sectors_op_read_lookup_miss.sum,gpu__time_duration.sum
+[12:28:54] int4: GPU idle, profiling
+[12:28:59] int4: finished rc=0 util_after=2%
+[12:29:59] marlin_int4: GPU idle, profiling
+[12:30:05] marlin_int4: finished rc=0 util_after=0%
+[12:31:05] tinygemm_int4: GPU idle, profiling
+[12:31:09] tinygemm_int4: finished rc=0 util_after=0%
+[12:32:10] fp8: GPU idle, profiling
+[12:32:13] fp8: finished rc=0 util_after=2%
+[12:33:14] scaledmm_fp8: GPU idle, profiling
+[12:33:20] scaledmm_fp8: finished rc=0 util_after=0%
+[12:34:21] bf16: GPU idle, profiling
+[12:34:24] bf16: finished rc=0 util_after=0%
+[12:35:24] torch: GPU idle, profiling
+[12:35:28] torch: finished rc=0 util_after=1%
+[12:36:29] cutlass_fp8: GPU idle, profiling
+[12:36:31] cutlass_fp8: finished rc=1 util_after=0%
+[12:36:31] ALL DONE, table in /home/vedant-tejas/final_dgxspark_gb10/ncu_clknone/ncu_summary.txt

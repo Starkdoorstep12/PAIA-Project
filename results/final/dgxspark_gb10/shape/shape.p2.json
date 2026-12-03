@@ -1,0 +1,214 @@
+{
+ "qkv": {
+  "N": 6144,
+  "K": 4096,
+  "torch": {
+   "us": 301.4724384654652,
+   "gbps": 166.952734572337,
+   "nbytes": 50331648,
+   "copies": 11,
+   "graphed": true
+  },
+  "bf16": {
+   "us": 205.1517139781605,
+   "gbps": 245.33866680420752,
+   "nbytes": 50331648,
+   "copies": 11,
+   "graphed": true
+  },
+  "scaledmm_fp8": {
+   "us": 157.3939005533854,
+   "gbps": 159.89074488603939,
+   "nbytes": 25165828,
+   "copies": 21,
+   "graphed": true
+  },
+  "fp8": {
+   "us": 99.85081808907645,
+   "gbps": 252.28035665694557,
+   "nbytes": 25190400,
+   "copies": 21,
+   "graphed": true
+  },
+  "marlin_int4": {
+   "us": 54.19402704006288,
+   "gbps": 239.4383423547287,
+   "nbytes": 12976128,
+   "copies": 41,
+   "graphed": true
+  },
+  "tinygemm_int4": {
+   "us": 56.74157956751382,
+   "gbps": 235.61811465069493,
+   "nbytes": 13369344,
+   "copies": 41,
+   "graphed": true
+  },
+  "int4": {
+   "us": 51.89155020364901,
+   "gbps": 250.06244656548185,
+   "nbytes": 12976128,
+   "copies": 41,
+   "graphed": true
+  }
+ },
+ "o": {
+  "N": 4096,
+  "K": 4096,
+  "torch": {
+   "us": 200.0917911529541,
+   "gbps": 167.69519532338202,
+   "nbytes": 33554432,
+   "copies": 16,
+   "graphed": true
+  },
+  "bf16": {
+   "us": 136.09620332717896,
+   "gbps": 246.54936125833163,
+   "nbytes": 33554432,
+   "copies": 16,
+   "graphed": true
+  },
+  "scaledmm_fp8": {
+   "us": 104.5928216749622,
+   "gbps": 160.4050806864903,
+   "nbytes": 16777220,
+   "copies": 31,
+   "graphed": true
+  },
+  "fp8": {
+   "us": 67.39463190878591,
+   "gbps": 249.18305099921022,
+   "nbytes": 16793600,
+   "copies": 31,
+   "graphed": true
+  },
+  "marlin_int4": {
+   "us": 39.117108621904926,
+   "gbps": 221.15008764108202,
+   "nbytes": 8650752,
+   "copies": 62,
+   "graphed": true
+  },
+  "tinygemm_int4": {
+   "us": 37.59372772709016,
+   "gbps": 237.08465584213238,
+   "nbytes": 8912896,
+   "copies": 62,
+   "graphed": true
+  },
+  "int4": {
+   "us": 35.61489043697234,
+   "gbps": 242.8970549638285,
+   "nbytes": 8650752,
+   "copies": 62,
+   "graphed": true
+  }
+ },
+ "gu": {
+  "N": 28672,
+  "K": 4096,
+  "torch": {
+   "us": 943.7989552815756,
+   "gbps": 248.8676456840588,
+   "nbytes": 234881024,
+   "copies": 3,
+   "graphed": true
+  },
+  "bf16": {
+   "us": 948.579216003418,
+   "gbps": 247.61350453113204,
+   "nbytes": 234881024,
+   "copies": 3,
+   "graphed": true
+  },
+  "scaledmm_fp8": {
+   "us": 627.5548934936523,
+   "gbps": 187.13982986603529,
+   "nbytes": 117440516,
+   "copies": 5,
+   "graphed": true
+  },
+  "fp8": {
+   "us": 471.9705581665039,
+   "gbps": 249.0731634970509,
+   "nbytes": 117555200,
+   "copies": 5,
+   "graphed": true
+  },
+  "marlin_int4": {
+   "us": 254.80853186713324,
+   "gbps": 237.65006436902118,
+   "nbytes": 60555264,
+   "copies": 9,
+   "graphed": true
+  },
+  "tinygemm_int4": {
+   "us": 255.69741990831164,
+   "gbps": 244.00039711926698,
+   "nbytes": 62390272,
+   "copies": 9,
+   "graphed": true
+  },
+  "int4": {
+   "us": 229.39075893825955,
+   "gbps": 263.98301431270136,
+   "nbytes": 60555264,
+   "copies": 9,
+   "graphed": true
+  }
+ },
+ "d": {
+  "N": 4096,
+  "K": 14336,
+  "torch": {
+   "us": 500.1667022705078,
+   "gbps": 234.802739700341,
+   "nbytes": 117440512,
+   "copies": 5,
+   "graphed": true
+  },
+  "bf16": {
+   "us": 489.52991485595703,
+   "gbps": 239.90466861367725,
+   "nbytes": 117440512,
+   "copies": 5,
+   "graphed": true
+  },
+  "scaledmm_fp8": {
+   "us": 326.34381188286676,
+   "gbps": 179.9337320392526,
+   "nbytes": 58720260,
+   "copies": 9,
+   "graphed": true
+  },
+  "fp8": {
+   "us": 247.92249467637805,
+   "gbps": 236.9153314493346,
+   "nbytes": 58736640,
+   "copies": 9,
+   "graphed": true
+  },
+  "marlin_int4": {
+   "us": 130.09244071112738,
+   "gbps": 232.7393646740169,
+   "nbytes": 30277632,
+   "copies": 18,
+   "graphed": true
+  },
+  "tinygemm_int4": {
+   "us": 135.95440122816296,
+   "gbps": 229.4529321463256,
+   "nbytes": 31195136,
+   "copies": 18,
+   "graphed": true
+  },
+  "int4": {
+   "us": 123.63537682427301,
+   "gbps": 244.89456640743356,
+   "nbytes": 30277632,
+   "copies": 18,
+   "graphed": true
+  }
+ }
+}

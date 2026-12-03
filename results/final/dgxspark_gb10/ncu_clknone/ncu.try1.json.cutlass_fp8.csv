@@ -1,0 +1,4 @@
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 3001290 (/usr/bin/python3.12)
+==PROF== Disconnected from process 3001290
+==ERROR== The application returned an error code (1).

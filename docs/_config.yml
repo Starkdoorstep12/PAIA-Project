@@ -1,5 +1,6 @@
-theme: jekyll-theme-minimal
-title: Fused low-precision GEMV kernels
+theme: jekyll-theme-cayman
+title: Fused low-precision GEMV kernels for batch-1 LLM decode
+description: Fused BF16, FP8 and INT4 kernels reaching the memory ceiling on Blackwell GPUs
 exclude:
   - P2_BRIEF.md
   - PLAN.md

@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | Code | https://github.com/Starkdoorstep12/paia-project |
-| Slides | <your slides link> |
-| Video (10 min) | <your video link> |
+| Slides | https://drive.google.com/file/d/1MEMIrJfRWzM2ZHich7xz_lreZtu3IhrV/view?usp=sharing |
+| Video (10 min) | https://iiithydresearch-my.sharepoint.com/:v:/g/personal/saket_vempaty_research_iiit_ac_in/IQAMEQWEl5_NT69DOCkO_xn4AZouGrpkhYEyXNhMLvHWwGM?e=hXfuiC&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D |
 
 ## In one paragraph
 

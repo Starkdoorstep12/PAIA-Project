@@ -1,0 +1,7 @@
+theme: jekyll-theme-minimal
+title: Fused low-precision GEMV kernels
+exclude:
+  - P2_BRIEF.md
+  - PLAN.md
+  - PROGRESS.md
+  - RESULTS.md
